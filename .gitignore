@@ -8,3 +8,8 @@ data/
 *.sqlite
 *.sqlite-*
 .openai/
+.next/
+out/
+*.tsbuildinfo
+supabase/.temp/
+supabase/.branches/

@@ -3,3 +3,6 @@ data
 outputs
 .env
 node_modules
+.next
+.env.*
+supabase/.temp
