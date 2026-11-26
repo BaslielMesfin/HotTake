@@ -12,11 +12,13 @@
     "start": "node scripts/start.mjs",
     "check": "tsc --noEmit",
     "test": "node --import tsx --test tests/*.test.ts",
-    "db:start": "supabase start -x studio,postgres-meta,logflare,vector,storage-api,imgproxy,edge-runtime,supavisor,mailpit",
-    "db:stop": "supabase stop",
-    "db:reset": "supabase db reset --local",
+    "db:start": "node scripts/supabase.mjs start -x studio,postgres-meta,logflare,vector,storage-api,imgproxy,edge-runtime,supavisor,mailpit",
+    "db:stop": "node scripts/supabase.mjs stop",
+    "db:reset": "node scripts/supabase.mjs db reset --local",
     "db:env": "node scripts/local-env.mjs",
-    "admin": "node scripts/admin.mjs"
+    "admin": "node scripts/admin.mjs",
+    "db:migrate": "node scripts/supabase.mjs migration up --local",
+    "auth:google:enable": "node scripts/google-enable.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "latest",

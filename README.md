@@ -66,3 +66,5 @@ Hosting is still deferred. Next.js can run on Vercel or a Node host; use hosted 
 Dockerfile builds the Next.js standalone runtime. Supply NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY as build arguments and runtime configuration. Never provide the service-role key as a public build argument. The local Supabase CLI stack is for development, not a production deployment.
 
 Photos and fonts retain the previous sources: bundled Unsplash portrait photo-1534528741775-53994a69daeb, Pravatar sample avatars, and Google Fonts with system fallbacks.
+
+Google sign-in setup: see [docs/GOOGLE_AUTH.md](docs/GOOGLE_AUTH.md). The Google button is wired up, but credentials must be configured to enable the provider.
