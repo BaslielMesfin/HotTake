@@ -1,0 +1,129 @@
+[
+  {
+    "id": "t1",
+    "name": "Maya Chen",
+    "handle": "mayachen",
+    "pic": 47,
+    "category": "Dating",
+    "time": "2h",
+    "text": "If you like someone, texting back fast isn’t desperate. It’s attractive.",
+    "a": 842,
+    "d": 613,
+    "viral": true,
+    "replies": [
+      {
+        "id": "r1",
+        "name": "Jules",
+        "side": "agree",
+        "text": "Exactly. Being interested should never be something you have to play cool about.",
+        "likes": 128
+      },
+      {
+        "id": "r2",
+        "name": "Noah",
+        "side": "disagree",
+        "text": "It’s not about playing games. Some of us just don’t want to live on our phones.",
+        "likes": 96
+      }
+    ]
+  },
+  {
+    "id": "t2",
+    "name": "Ethan Brooks",
+    "handle": "ethanb",
+    "pic": 12,
+    "category": "Food",
+    "time": "3h",
+    "text": "The best part of going out for dinner is the fries you steal from someone else.",
+    "a": 563,
+    "d": 184,
+    "replies": [
+      {
+        "id": "r3",
+        "name": "Amira",
+        "side": "agree",
+        "text": "They taste better because I didn’t have to choose them over my own meal.",
+        "likes": 54
+      },
+      {
+        "id": "r4",
+        "name": "Sam",
+        "side": "disagree",
+        "text": "Order your own fries. This is the hill I’m willing to die on.",
+        "likes": 41
+      }
+    ]
+  },
+  {
+    "id": "t3",
+    "name": "Olivia James",
+    "handle": "oliviaj",
+    "pic": 44,
+    "category": "Culture",
+    "time": "4h",
+    "text": "A movie doesn’t need a sequel just because it was good.",
+    "a": 924,
+    "d": 608,
+    "viral": true,
+    "replies": [
+      {
+        "id": "r5",
+        "name": "Leo",
+        "side": "agree",
+        "text": "Let a great ending stay an ending. Some stories are complete.",
+        "likes": 85
+      },
+      {
+        "id": "r6",
+        "name": "Ava",
+        "side": "disagree",
+        "text": "But then we wouldn’t have The Dark Knight. There’s room for a better second chapter.",
+        "likes": 72
+      }
+    ]
+  },
+  {
+    "id": "t4",
+    "name": "Alex Rivera",
+    "handle": "alexr",
+    "pic": 33,
+    "category": "Tech",
+    "time": "5h",
+    "text": "Your phone was more fun before every app became a shopping app.",
+    "a": 424,
+    "d": 210,
+    "replies": [
+      {
+        "id": "r7",
+        "name": "Liv",
+        "side": "agree",
+        "text": "I miss opening an app and actually seeing my friends.",
+        "likes": 28
+      }
+    ]
+  },
+  {
+    "id": "t5",
+    "name": "Sofia Lane",
+    "handle": "sofial",
+    "pic": 49,
+    "category": "Life",
+    "time": "6h",
+    "text": "Doing absolutely nothing on the weekend is a plan.",
+    "a": 710,
+    "d": 294,
+    "replies": []
+  },
+  {
+    "id": "t6",
+    "name": "Daniel Park",
+    "handle": "danpark",
+    "pic": 13,
+    "category": "Music",
+    "time": "7h",
+    "text": "A small concert with 100 people beats a stadium show every time.",
+    "a": 321,
+    "d": 287,
+    "replies": []
+  }
+]

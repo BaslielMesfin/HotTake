@@ -1,0 +1,9 @@
+.glass-filter-defs{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
+@media(max-width:700px){
+.mobile-nav{--light-x:30%;background:linear-gradient(135deg,#ffffff16,#ffffff05 45%,#ffffff12);border-color:#ffffff3d;backdrop-filter:blur(12px) saturate(165%);-webkit-backdrop-filter:blur(12px) saturate(165%);box-shadow:inset 0 1px 1px #ffffff7a,inset 0 -1px 1px #0006,0 9px 30px #0005}
+.mobile-nav:before{background:#1b1d234d}.mobile-nav:after{background:radial-gradient(ellipse at var(--light-x) 0%,#ffffff36,transparent 55%)}
+.nav-lens{overflow:hidden;background:radial-gradient(ellipse at var(--light-x) 5%,#ffffff38,transparent 68%),linear-gradient(145deg,#ffffff12,#ffffff03 50%,#ffffff1b);border:1px solid #ffffff4d;backdrop-filter:blur(1px) saturate(150%) contrast(1.1);-webkit-backdrop-filter:blur(1px) saturate(150%) contrast(1.1);box-shadow:inset 1px 1px 1px #ffffff9e,inset -1px -1px 2px #ffffff3d,inset 2px 0 4px #c0d7ff26,inset -2px 0 4px #f3caff20,0 2px 5px #0003;transform-origin:center}
+.nav-lens:after{content:'';position:absolute;inset:2px;border-radius:inherit;border-top:1px solid #ffffff28;border-bottom:1px solid #ffffff12;pointer-events:none}.lens-glint{position:absolute;inset:-35%;background:linear-gradient(110deg,transparent 35%,#ffffff00 42%,#ffffff4a 49%,#ffffff04 56%,transparent 65%);opacity:.4;transform:rotate(-18deg);pointer-events:none}
+@supports(backdrop-filter:url('#liquid-refraction')){.nav-lens{backdrop-filter:url('#liquid-refraction') blur(.5px) saturate(150%);-webkit-backdrop-filter:url('#liquid-refraction') blur(.5px) saturate(150%)}}
+}
+@media(prefers-reduced-transparency:reduce){.mobile-nav{background:#292b30;backdrop-filter:none;-webkit-backdrop-filter:none}.nav-lens{background:#50535b;backdrop-filter:none;-webkit-backdrop-filter:none}.lens-glint{display:none}}
