@@ -20,7 +20,7 @@ Run with two different registered people, using separate phones/browsers:
 
 - [ ] Create an email account and confirm it signs in immediately, without a verification screen or signup email.
 - [ ] Sign in with email and username. Reset a password through real email and sign in with the new password.
-- [ ] Complete Google sign-in on both phones. A new Google user can review policies and then post.
+- [ ] Complete Google sign-in on both phones. A new Google user can choose a name and handle, then post and upload without a later policy prompt.
 - [ ] Publish a take without a photo and another with a photo. The 4 MB hosted limit is explained before submission.
 - [ ] Upload/change a profile photo, edit name/username/bio, and sign in with the new username.
 - [ ] Vote Agree/Disagree and change sides. Percentages and other people's updates remain correct across phones.

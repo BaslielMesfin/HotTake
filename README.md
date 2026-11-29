@@ -12,11 +12,13 @@ HotTakes is a social app built around bold opinions and readable debates. People
 - **Pick a side:** one changeable vote per account, animated results, and clearly labeled Agree/Disagree groups.
 - **Better arguments:** helpful votes, top-reply previews, and “This changed my mind” credits.
 - **Social interaction:** editable profiles and photo uploads, reposts, follows, saved takes, friend challenges, and an activity inbox.
+- **Private conversations:** messages and shared takes between mutual followers; private groups with admins, direct additions, expiring invitation links and group-only Agree/Disagree polls.
+- **Personal profiles:** choose a name and handle after Google sign-in; use a Google/uploaded photo or a stable personal gradient.
 - **Photo takes:** optional uploaded photos displayed inline in a borderless feed.
 - **Shareable debates:** direct take links and downloadable square or story PNG cards.
 - **Take of the Day:** a daily selection from recent, moderator-approved takes.
 - **Moderation:** reports, decision notes, review requests, blocking, content review, suspension, and an audit log.
-- **Readiness:** cursor-paginated feeds, paged arguments, public pilot policies, versioned policy acceptance, error references and health checks.
+- **Readiness:** cursor-paginated feeds, paged arguments, public pilot policies, signup policy links, error references and health checks.
 - **Live updates:** shared posts, votes, and activity through Supabase Realtime.
 - **Accounts:** email signup with immediate sign-in, email or username sign-in, password recovery, account deletion, and Google sign-in after OAuth configuration.
 
@@ -112,6 +114,7 @@ Moderators can review reports, hide or restore content, approve takes for daily 
 | `npm run db:stop` | Stop Supabase while preserving data |
 | `npm run db:env` | Write the ignored local environment configuration |
 | `npm run db:migrate` | Apply pending local SQL migrations |
+| `npm run test:conversations` | Verify mutual chats, private group polls, invitations and admin permissions |
 | `npm run check` | Check TypeScript |
 | `npm test` | Run unit and configured local integration tests |
 | `npm run build` | Create the production build |
@@ -142,7 +145,7 @@ HotTakes is a **local pilot**, with shared accounts and data. It has not been pu
 
 Feeds and arguments now use bounded server-side pages. See [Phase 3 setup and verification](docs/PHASE_3.md) for pagination, policies, moderation review, diagnostics and automated checks. Before a public launch, configure hosting, HTTPS, backups, production email delivery, operational moderation, finalized hosting and policy details and jurisdiction-specific policy review. Large-community load testing and additional administration/directory pagination remain future work.
 
-Phase 4 deployment preparation is in [DEPLOYMENT.md](docs/DEPLOYMENT.md), with a [beta acceptance checklist](docs/BETA_CHECKLIST.md) and [backup/alerting runbook](docs/OPERATIONS.md). A hosted Supabase project has all 10 migrations applied and its database permissions verified, without local accounts or sample seeds. The app still uses local Supabase until hosted environment values are configured; Vercel deployment remains pending.
+Phase 4 deployment preparation is in [DEPLOYMENT.md](docs/DEPLOYMENT.md), with a [beta acceptance checklist](docs/BETA_CHECKLIST.md) and [backup/alerting runbook](docs/OPERATIONS.md). The beta is hosted at [hot-take-cyan.vercel.app](https://hot-take-cyan.vercel.app/) using Vercel and hosted Supabase. Google sign-in has worked on a real phone. Local development remains connected to local Supabase. Apply every pending migration before deploying application changes; local sample data is not copied to production.
 
 For future hosting, the Dockerfile packages the Next.js standalone runtime. Supply `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` at build time and runtime, and connect to hosted Supabase. The local Supabase CLI stack is for development.
 
@@ -150,6 +153,4 @@ Never commit `.env.local`, database exports, Google client secrets, or the Supab
 
 ## Asset credits
 
-- Bundled sample portrait: Unsplash, `photo-1534528741775-53994a69daeb`.
-- Other sample avatars: Pravatar.
 - Typography: self-hosted IBM Plex Sans, distributed under the SIL Open Font License; see `public/fonts/OFL-IBM-Plex-Sans.txt`.

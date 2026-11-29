@@ -22,6 +22,7 @@ jobs:
       - run: npm test
       - run: npm run test:accounts
       - run: npm run test:profiles
+      - run: npm run test:conversations
       - run: npm run test:readiness
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e

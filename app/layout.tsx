@@ -7,5 +7,6 @@ import '@/styles/social.css';
 import '@/styles/phase-two.css';
 import '@/styles/phase-three.css';
 import '@/styles/feed.css';
+import '@/styles/community.css';
 export const metadata: Metadata = { title:'HotTakes — Pick your side.',description:'A little disagreement. A lot of perspective. Pick your side on HotTakes.' };
 export default function RootLayout({children}:{children:React.ReactNode}) { return <html lang="en"><body>{children}</body></html> }

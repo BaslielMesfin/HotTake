@@ -1,10 +1,10 @@
 # Phase 4 deployment preparation
 
-As of November 29, 2026, the hosted Supabase project is linked and all 10 database migrations have been applied without sample seeds. Read-only checks confirmed RLS on all 15 public tables, server table access, protected private policy records, blocked guest writes, the media bucket and six Realtime tables. The hosted database contains no profiles or takes. Vercel hosting, public app deployment, domain purchase and recurring monitoring have not been configured. The local app environment still points to local Supabase.
+The beta runs at [hot-take-cyan.vercel.app](https://hot-take-cyan.vercel.app/) on Vercel with hosted Supabase in Stockholm (`eu-north-1`). Google sign-in has worked on the owner’s phone. Email confirmation is disabled. Local app configuration remains connected to local Supabase.
 
-Hosted Auth settings were checked on November 29: Google and email sign-in are enabled, and signup email confirmation is disabled. The hosted server key passed the release-readiness probe. The project region is Stockholm (`eu-north-1`). End-to-end Google sign-in still needs the deployed app URL and a browser test.
+Apply all pending migrations before deploying application changes. The November 30 update adds Google profile onboarding, removes later policy gates, and adds five protected conversation tables, invitation controls and private group polling. No local accounts or sample seeds are copied to the hosted database.
 
-The prepared path is **Vercel for Next.js + a separate hosted Supabase project**. also Docker remains an alternative. Your existing local accounts and data are preserved. The first hosted beta should start from migrations, without copying local sample content or user accounts.
+Custom domains, production SMTP, recurring monitoring and a verified backup/restore drill still require operational setup. See [COMMUNITY.md](COMMUNITY.md) for the conversation behavior and limits.
 
 ## 1. Prepare the source and environment
 

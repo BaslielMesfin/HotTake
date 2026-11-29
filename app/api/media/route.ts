@@ -29,12 +29,12 @@ export async function POST(req:NextRequest){
   while(true){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size<=MAX_UPLOAD_BYTES+65536)chunks.push(value)}
   if(size>MAX_UPLOAD_BYTES+65536)return respond({error:'Choose an image under '+MAX_UPLOAD_MB+' MB.'},413);
   const form=await new Response(Buffer.concat(chunks),{headers:{'Content-Type':req.headers.get('content-type')||''}}).formData();const file=form.get('image');
-  if(!(file instanceof File)||file.size>MAX_UPLOAD_BYTES||!['image/jpeg','image/png','image/webp'].includes(file.type))throw Error('Choose a JPG, PNG or WebP image under '+MAX_UPLOAD_MB+' MB.');
+  if(!(file instanceof File)||file.size>MAX_UPLOAD_BYTES||!['image/jpeg','image/jpg','image/png','image/webp',''].includes(file.type))throw Error('Choose a JPG, PNG or WebP image under '+MAX_UPLOAD_MB+' MB.');
   let image:Buffer;try{const decoder=sharp(Buffer.from(await file.arrayBuffer()),{limitInputPixels:40000000,animated:false});const meta=await decoder.metadata();if(!['jpeg','png','webp'].includes(meta.format||''))throw Error('Unsupported image.');image=await decoder.rotate().resize({width:1600,height:1600,fit:'inside',withoutEnlargement:true}).webp({quality:85}).toBuffer()}catch{throw Error('This image could not be read. Try a different JPG, PNG or WebP.')}
   // Sharp can return shared-backed buffers; fetch requires ordinary ArrayBuffer bytes.
   const bytes=new Uint8Array(image.length);bytes.set(image);
   const path=user.id+'/'+randomUUID()+'.webp',admin=supabaseAdmin();const uploaded=await admin.storage.from('media').upload(path,bytes,{contentType:'image/webp',upsert:false});
-  if(uploaded.error){recordError('media_upload',uploaded.error);throw Error('Photo upload failed. Check that Supabase Storage is running.');}
+  if(uploaded.error){recordError('media_upload',uploaded.error);throw Error('Could not save the photo. Please try again.');}
   return respond({path});
  }catch(e){return respond({error:e instanceof Error?e.message:'Upload failed.'},400)}
 }

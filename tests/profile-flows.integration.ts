@@ -18,10 +18,10 @@ test('profile uploads, ownership, renamed login, backgrounds, reposts and media 
  try{
   let ready=false;for(let i=0;i<60;i++){try{if((await fetch(base)).ok){ready=true;break}}catch{}await new Promise(r=>setTimeout(r,200))}assert.ok(ready);
   const bad=new FormData();bad.set('image',new Blob(['not a photo'],{type:'image/png'}),'bad.png');await api(0,'media',bad,401);
-  for(let i=0;i<2;i++){const p=people[i];const created=await admin.auth.admin.createUser({email:p.email,password,email_confirm:true,user_metadata:{policy_version:'2026-11-27',handle:p.handle,name:i?'Reposter':'Photographer'}});assert.ifError(created.error);p.id=created.data.user!.id;await api(i,'account/login',{identifier:p.handle,password})}
+  for(let i=0;i<2;i++){const p=people[i];const created=await admin.auth.admin.createUser({email:p.email,password,email_confirm:true,user_metadata:{handle:p.handle,name:i?'Reposter':'Photographer'}});assert.ifError(created.error);p.id=created.data.user!.id;await api(i,'account/login',{identifier:p.handle,password})}
   await api(0,'media',bad,400);
   const oversized=new FormData();oversized.set('image',new Blob([new Uint8Array(6*1024*1024)],{type:'image/png'}),'large.png');await api(0,'media',oversized,413);
-  const png=await sharp({create:{width:100,height:80,channels:3,background:'#76e4d4'}}).png().toBuffer(),form=new FormData();form.set('image',new Blob([new Uint8Array(png)],{type:'image/png'}),'photo.png');const upload=await api(0,'media',form);images.push(upload.path);assert.ok(upload.path.startsWith(people[0].id+'/'));
+  const png=await sharp({create:{width:100,height:80,channels:3,background:'#76e4d4'}}).jpeg().toBuffer(),form=new FormData();form.set('image',new Blob([new Uint8Array(png)],{type:'image/jpeg'}),'photo.jpg');const upload=await api(0,'media',form);images.push(upload.path);assert.ok(upload.path.startsWith(people[0].id+'/'));
   const publicUrl=url+'/storage/v1/object/public/media/'+upload.path;const photo=await fetch(publicUrl);assert.ok(photo.ok);assert.match(photo.headers.get('content-type')||'',/image\/webp/);
   await api(1,'action',{type:'profile',avatar:upload.path},400);
   await api(0,'action',{type:'profile',handle:people[1].handle,name:'Name collision'},400);

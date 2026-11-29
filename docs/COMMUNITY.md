@@ -1,0 +1,38 @@
+# Profiles, chats and private groups
+
+Google sign-in imports the account photo and suggests a readable handle. A welcome form lets people choose their display name and unique handle, or keep the suggestion with **Later**. This appears once. Email accounts choose these details at signup. An uploaded avatar takes priority over Google; accounts without a usable photo get a stable, personal soft gradient.
+
+Signup includes the existing policy acknowledgement. Google onboarding links to Terms and Privacy. Existing accounts can post, upload and use social features without visiting a separate policy acceptance page. Historical acceptance records remain private.
+
+## Conversations
+
+- The navigation order is Home, Chats, Explore, Post, Profile. Saved takes are accessible in Account settings.
+- A direct conversation can be started, or receive new messages and public takes, only while both people follow each other. Unfollowing preserves history; blocking removes access to the direct conversation.
+- Share a public take with **Share take → Send in chat**, then choose a conversation or mutual follower.
+- Create a private group from Chats. Add mutual followers directly or generate a seven-day invite link. Admins can replace or revoke the link and remove members. Removed members cannot rejoin through an old link unless an admin adds them back.
+- Group members can send text or post a **Private take** with Agree/Disagree voting. Group takes use separate message/poll tables and never enter public feeds, public profiles, public search, reposts or share-card routes.
+- Only the creator can promote/demote admins or delete the whole group. Admins can rename groups and delete messages. Leaving transfers ownership when members remain; empty groups are deleted.
+
+## Limits and privacy
+
+Groups allow up to 100 members; creation can directly add up to 49 mutual followers. The inbox returns the latest 50 conversations and up to 100 mutual contacts. Messages are paginated in pages of 40. Text messages are limited to 1,000 characters; private takes to 200. Server-side rate limits apply.
+
+Current members can read group history, including messages from before they joined. Invite previews reveal only the group name, identifier and member count, after sign-in. Invitation tokens are stored hashed and carried in URL fragments. Messages are stored on the service and are not end-to-end encrypted; members can copy or capture visible content. Individual group vote rows are readable only by their owner; totals are shared with group members.
+
+RLS protects all five conversation tables. Authenticated clients cannot write directly to them. Database functions enforce mutual following, membership, blocking, admin privileges, vote ownership and server-generated authorship. Realtime subscriptions use those permissions; periodic/focus refreshes also remove access after membership changes.
+
+## Verification
+
+```powershell
+npm run db:migrate
+npm run check
+npm run build
+npm test
+npm run test:accounts
+npm run test:profiles
+npm run test:conversations
+npm run test:readiness
+npm run test:e2e
+```
+
+These suites use disposable local fixtures and refuse hosted Supabase URLs. Browser tests cover desktop/mobile JPEG posting, welcome choices, gradient avatars, take sharing, direct messages, group invitations, voting and admin actions. Database tests additionally cover outsider access, denied direct writes, blocked/unfollowed accounts, vote changes, history pagination and group ownership transfer.
