@@ -12,7 +12,7 @@ Review and commit the project changes before importing the GitHub repository int
 
 Copy `.env.production.example` to ignored `.env.production.local` and fill in hosted settings. The public operator is Basliel Mesfin Amare. Support and privacy contact are set to `baslielamare@gmail.com`.
 
-For the current Vercel walkthrough, `.env.vercel.local` holds the hosted connection values privately without changing local app builds. It is ignored by Git and is not a standard Next.js environment filename. Set its canonical app URL before importing the values into Vercel. Never commit this file or paste its contents into chat.
+For the current Vercel walkthrough, `.env.vercel.local` holds the hosted connection values privately without changing local app builds. It is ignored by Git and is not a standard Next.js environment filename. Keep Vercel system environment variables enabled; the app can use Vercel’s assigned domain on its first deployment. Set `HOTTAKES_PUBLIC_URL` explicitly when you want to pin a particular canonical origin. Never commit this file or paste its contents into chat.
 
 Use distinct Supabase projects and environment values for previews and the eventual public release. Do not point branch previews or disposable test suites at production data.
 
@@ -59,7 +59,7 @@ In hosted Supabase Auth:
 
 Do not copy the entire local Auth config into production. Local Mailpit does not deliver real mail. A fresh hosted beta has no legacy alias accounts; keep secure hosted email-change defaults unless you deliberately migrate legacy accounts and test that process separately.
 
-`HOTTAKES_PUBLIC_URL` is the canonical HTTPS app origin. Google sign-in starts on that origin so proxy/internal hostnames do not break verifier cookies. HTTPS session cookies are marked Secure. If you change the canonical domain, update Supabase callback settings and the app environment together.
+`HOTTAKES_PUBLIC_URL` optionally pins the canonical HTTPS app origin. On Vercel, leaving it blank uses the assigned production domain or the preview branch/deployment domain. Local Vercel development keeps the browser hostname. Enable access to Vercel system environment variables for this automatic setup; Docker needs an explicit origin. Google sign-in starts on that origin so proxy/internal hostnames do not break verifier cookies. HTTPS session cookies are marked Secure. If you change the canonical domain, update Supabase callback settings and the app environment together.
 
 ## 4. Import into Vercel
 

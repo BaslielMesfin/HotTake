@@ -1,9 +1,11 @@
 import fs from 'node:fs';
+import {configuredSiteOrigin} from '../../lib/site-origin.mjs';
 export const contactDefaults=JSON.parse(fs.readFileSync(new URL('../../config/public-contact.json',import.meta.url),'utf8'));
 export function deploymentChecks(env){
  const checks=[],add=(name,status,message)=>checks.push({name,status,message});
  const placeholder=value=>!value||/replace[-_ ]|your[-_ ]|changeme|example\.(com|org)|\.invalid/i.test(value);
- function hostedOrigin(name){const value=env[name];if(placeholder(value)){add(name,'fail','Set a real hosted HTTPS origin.');return null}try{const url=new URL(value),host=url.hostname.toLowerCase();if(url.protocol!=='https:'||url.username||url.password||url.search||url.hash||url.pathname!=='/'||host==='localhost'||host.endsWith('.localhost')||host.endsWith('.local')||host==='[::1]'||/^(127\.|0\.|10\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.)/.test(host))throw Error();add(name,'pass','Hosted HTTPS origin configured.');return url}catch{add(name,'fail','Use a public HTTPS origin without a path, query or credentials.');return null}}
+ let siteOrigin;try{siteOrigin=configuredSiteOrigin(env)}catch{}
+ function hostedOrigin(name){const value=name==='HOTTAKES_PUBLIC_URL'?siteOrigin:env[name];if(placeholder(value)){add(name,'fail','Set a real hosted HTTPS origin, or enable Vercel system variables for the app URL.');return null}try{const url=new URL(value),host=url.hostname.toLowerCase();if(url.protocol!=='https:'||url.username||url.password||url.search||url.hash||url.pathname!=='/'||host==='localhost'||host.endsWith('.localhost')||host.endsWith('.local')||host==='[::1]'||/^(127\.|0\.|10\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.)/.test(host))throw Error();add(name,'pass','Hosted HTTPS origin configured.');return url}catch{add(name,'fail','Use a public HTTPS origin without a path, query or credentials.');return null}}
  const stage=env.HOTTAKES_RELEASE_STAGE||'preview',target=env.HOTTAKES_HOSTING_TARGET||'vercel';
  add('release stage',['preview','beta','production'].includes(stage)?'pass':'fail','Use preview, beta or production.');
  add('hosting target',['vercel','docker'].includes(target)?'pass':'fail','Use vercel or docker.');

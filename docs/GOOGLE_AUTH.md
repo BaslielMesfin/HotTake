@@ -16,7 +16,7 @@ https://yvzdbtxfqejptvhwuivv.supabase.co/auth/v1/callback
 4. Create a Web application client, name it `HotTakes Web`, and add the hosted callback above under Authorized redirect URIs. The app uses redirects rather than Google's JavaScript sign-in library; JavaScript origins can remain empty while the hosted app URL is undecided.
 5. In the hosted Supabase dashboard, open Authentication → Sign In / Providers → Google, enable Google, and save the client ID and client secret there. Keep the secret out of chat and Git. Keep nonce checking enabled.
 
-Once Vercel gives the app a stable HTTPS URL, configure Supabase's Site URL and allow that app's `/auth/callback` return URL. Set the app's canonical `HOTTAKES_PUBLIC_URL` to the same origin. A complete Google sign-in test still requires the app to use the hosted Supabase environment; the current local app continues using local Supabase.
+Once Vercel gives the app a stable HTTPS URL, configure Supabase's Site URL and allow that app's `/auth/callback` return URL. The app uses Vercel’s assigned domain automatically when system environment variables are enabled, or you can pin the same origin with `HOTTAKES_PUBLIC_URL`. A complete Google sign-in test still requires the app to use the hosted Supabase environment; the current local app continues using local Supabase.
 
 The following local instructions are optional and use a different callback. They are not needed for the hosted beta.
 
