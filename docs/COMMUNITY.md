@@ -6,7 +6,7 @@ Signup includes the existing policy acknowledgement. Google onboarding links to 
 
 ## Conversations
 
-- The navigation order is Home, Chats, Explore, Post, Profile. Saved takes are accessible in Account settings.
+- The navigation order is Home, Chats, Post, Explore, Profile, with Post centered. Your messages appear on the right; other members appear on the left. Chat timestamps use 12-hour time. Saved takes are accessible in Account settings.
 - A direct conversation can be started, or receive new messages and public takes, only while both people follow each other. Unfollowing preserves history; blocking removes access to the direct conversation.
 - Share a public take with **Share take → Send in chat**, then choose a conversation or mutual follower.
 - Create a private group from Chats. Add mutual followers directly or generate a seven-day invite link. Admins can replace or revoke the link and remove members. Removed members cannot rejoin through an old link unless an admin adds them back.

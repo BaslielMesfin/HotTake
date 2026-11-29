@@ -88,7 +88,7 @@ function Message({message:m,mine,canDelete,busy,onDelete,onVote,openTake}:{messa
  return <article className={'chat-message '+(mine?'mine':'')}>
   <Avatar person={{id:m.userId,name:m.name,handle:m.handle,avatar:m.avatar,googleAvatar:m.googleAvatar}} small/>
   <div className="chat-message-body">
-   <div className="chat-message-byline"><strong>{m.name}</strong><time dateTime={m.createdAt}>{new Date(m.createdAt).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</time>{canDelete&&!m.deleted&&<button className="chat-delete" aria-label="Delete message" disabled={busy} onClick={onDelete}><Icon name="trash"/></button>}</div>
+   <div className="chat-message-byline"><strong>{m.name}</strong><time dateTime={m.createdAt}>{new Date(m.createdAt).toLocaleTimeString([],{hour:'numeric',minute:'2-digit',hour12:true})}</time>{canDelete&&!m.deleted&&<button className="chat-delete" aria-label="Delete message" disabled={busy} onClick={onDelete}><Icon name="trash"/></button>}</div>
    {m.deleted?<p className="muted">Message deleted</p>:<>
     {m.kind==='poll'?<>
      <span className="private-take-label"><Icon name="lock"/>Group take</span><h2>{m.text}</h2>

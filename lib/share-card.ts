@@ -18,10 +18,10 @@ export async function drawShareCard(canvas:HTMLCanvasElement,p:Take,format:"squa
  const w=1080,h=format==='story'?1920:1080;canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d')!;const c=counts(p,votes);
  ctx.fillStyle='#121315';ctx.fillRect(0,0,w,h);
  ctx.fillStyle='#1b1c20';ctx.fillRect(0,0,w,h);
- if(image){const scale=Math.max(w/image.naturalWidth,h/image.naturalHeight),sw=w/scale,sh=h/scale;ctx.drawImage(image,(image.naturalWidth-sw)/2,(image.naturalHeight-sh)/2,sw,sh,0,0,w,h);const shade=ctx.createLinearGradient(0,0,0,h);shade.addColorStop(0,'rgba(10,11,15,.78)');shade.addColorStop(.2,'rgba(10,11,15,.35)');shade.addColorStop(.65,'rgba(10,11,15,.72)');shade.addColorStop(1,'rgba(10,11,15,.97)');ctx.fillStyle=shade;ctx.fillRect(0,0,w,h)}
+ if(image){const x=76,y=format==='story'?810:510,pw=928,ph=format==='story'?490:260;ctx.save();ctx.beginPath();ctx.roundRect(x,y,pw,ph,22);ctx.clip();const scale=Math.max(pw/image.naturalWidth,ph/image.naturalHeight),sw=pw/scale,sh=ph/scale;ctx.drawImage(image,(image.naturalWidth-sw)/2,(image.naturalHeight-sh)/2,sw,sh,x,y,pw,ph);ctx.restore()}
  const titleGradient=ctx.createLinearGradient(76,0,320,0);titleGradient.addColorStop(0,'#b96682');titleGradient.addColorStop(1,'#ffb2ac');ctx.fillStyle=titleGradient;ctx.font='700 45px "IBM Plex Sans",sans-serif';ctx.fillText('hot takes',76,115);
  ctx.fillStyle='#b4b1bc';ctx.font='500 24px "IBM Plex Sans",sans-serif';ctx.textAlign='right';ctx.fillText(p.category.toUpperCase(),1004,110);ctx.textAlign='left';
- const top=format==='story'?420:230,maxHeight=format==='story'?690:410;let fontSize=format==='story'?86:70,lines:string[]=[];
+ const top=image?(format==='story'?250:200):(format==='story'?420:230),maxHeight=image?(format==='story'?410:220):(format==='story'?690:410);let fontSize=image?(format==='story'?70:50):(format==='story'?86:70),lines:string[]=[];
  function wrap(text:string,maxWidth:number){const result=[];let line='';for(const char of Array.from(text)){if(char==='\n'){result.push(line);line='';continue}const next=line+char;if(ctx.measureText(next).width>maxWidth&&line){const space=line.lastIndexOf(' ');if(space>line.length*.4){result.push(line.slice(0,space));line=line.slice(space+1)+char}else{result.push(line);line=char}}else line=next}if(line)result.push(line);return result}
  do{ctx.font=`600 ${fontSize}px "IBM Plex Sans",sans-serif`;lines=wrap(p.text,928);if(lines.length*fontSize*1.22<=maxHeight)break;fontSize-=2}while(fontSize>32);
  ctx.fillStyle='#f6f5f1';lines.forEach((line,i)=>ctx.fillText(line,76,top+i*fontSize*1.22));
