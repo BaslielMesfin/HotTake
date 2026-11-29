@@ -28,6 +28,10 @@ Discarded uploads are removed on a best-effort basis if they have not been attac
 
 The `media` bucket and all new schema changes are provisioned by the migration. Enable Storage and apply these migrations on a hosted project too. Public image URLs remain accessible to anyone with the URL; blocking and moderation hide app content, rather than making public files private.
 
+## Shared photos
+
+Square and story exports draw the uploaded take photo behind a readable dark overlay. Export waits for the image to load; a failed photo load offers a retry. Chat shares retain a visible public take’s photo. Public take links publish Open Graph/Twitter metadata and a generated PNG preview. Those previews use anonymous database permissions and cannot show hidden, deleted or private-group takes. Accounts use their real uploaded/Google photo or a personal gradient; sample profiles always use gradients.
+
 ## Checks
 
 ```powershell

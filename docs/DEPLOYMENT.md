@@ -2,7 +2,7 @@
 
 The beta runs at [hot-take-cyan.vercel.app](https://hot-take-cyan.vercel.app/) on Vercel with hosted Supabase in Stockholm (`eu-north-1`). Google sign-in has worked on the owner’s phone. Email confirmation is disabled. Local app configuration remains connected to local Supabase.
 
-Apply all pending migrations before deploying application changes. The November 30 update adds Google profile onboarding, removes later policy gates, and adds five protected conversation tables, invitation controls and private group polling. No local accounts or sample seeds are copied to the hosted database.
+Apply all pending migrations before deploying application changes. The November 30 update adds Google profile onboarding, removes later policy gates, and adds five protected conversation tables, invitation controls and private group polling. Real local accounts are not copied. At the owner’s request, the November 30 sample-content migration restores the original 30 fictional takes and their sample arguments in the hosted beta. They remain labeled as samples, and their authors have no Auth accounts.
 
 Custom domains, production SMTP, recurring monitoring and a verified backup/restore drill still require operational setup. See [COMMUNITY.md](COMMUNITY.md) for the conversation behavior and limits.
 

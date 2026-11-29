@@ -15,7 +15,7 @@ HotTakes is a social app built around bold opinions and readable debates. People
 - **Private conversations:** messages and shared takes between mutual followers; private groups with admins, direct additions, expiring invitation links and group-only Agree/Disagree polls.
 - **Personal profiles:** choose a name and handle after Google sign-in; use a Google/uploaded photo or a stable personal gradient.
 - **Photo takes:** optional uploaded photos displayed inline in a borderless feed.
-- **Shareable debates:** direct take links and downloadable square or story PNG cards.
+- **Shareable debates:** direct links with social preview images, photo-bearing square/story PNG cards, and photo previews in chat shares.
 - **Take of the Day:** a daily selection from recent, moderator-approved takes.
 - **Moderation:** reports, decision notes, review requests, blocking, content review, suspension, and an audit log.
 - **Readiness:** cursor-paginated feeds, paged arguments, public pilot policies, signup policy links, error references and health checks.
@@ -145,7 +145,7 @@ HotTakes is a **local pilot**, with shared accounts and data. It has not been pu
 
 Feeds and arguments now use bounded server-side pages. See [Phase 3 setup and verification](docs/PHASE_3.md) for pagination, policies, moderation review, diagnostics and automated checks. Before a public launch, configure hosting, HTTPS, backups, production email delivery, operational moderation, finalized hosting and policy details and jurisdiction-specific policy review. Large-community load testing and additional administration/directory pagination remain future work.
 
-Phase 4 deployment preparation is in [DEPLOYMENT.md](docs/DEPLOYMENT.md), with a [beta acceptance checklist](docs/BETA_CHECKLIST.md) and [backup/alerting runbook](docs/OPERATIONS.md). The beta is hosted at [hot-take-cyan.vercel.app](https://hot-take-cyan.vercel.app/) using Vercel and hosted Supabase. Google sign-in has worked on a real phone. Local development remains connected to local Supabase. Apply every pending migration before deploying application changes; local sample data is not copied to production.
+Phase 4 deployment preparation is in [DEPLOYMENT.md](docs/DEPLOYMENT.md), with a [beta acceptance checklist](docs/BETA_CHECKLIST.md) and [backup/alerting runbook](docs/OPERATIONS.md). The beta is hosted at [hot-take-cyan.vercel.app](https://hot-take-cyan.vercel.app/) using Vercel and hosted Supabase. Google sign-in has worked on a real phone. Local development remains connected to local Supabase. Apply every pending migration before deploying application changes; the hosted beta includes the same 30 clearly labeled fictional takes through an idempotent content migration. Real local accounts are not copied.
 
 For future hosting, the Dockerfile packages the Next.js standalone runtime. Supply `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` at build time and runtime, and connect to hosted Supabase. The local Supabase CLI stack is for development.
 

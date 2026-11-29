@@ -3,7 +3,6 @@
     "id": "t1",
     "name": "Maya Chen",
     "handle": "mayachen",
-    "pic": 47,
     "category": "Dating",
     "time": "2h",
     "text": "If you like someone, texting back fast isn’t desperate. It’s attractive.",
@@ -31,7 +30,6 @@
     "id": "t2",
     "name": "Ethan Brooks",
     "handle": "ethanb",
-    "pic": 12,
     "category": "Food",
     "time": "3h",
     "text": "The best part of going out for dinner is the fries you steal from someone else.",
@@ -58,7 +56,6 @@
     "id": "t3",
     "name": "Olivia James",
     "handle": "oliviaj",
-    "pic": 44,
     "category": "Culture",
     "time": "4h",
     "text": "A movie doesn’t need a sequel just because it was good.",
@@ -86,7 +83,6 @@
     "id": "t4",
     "name": "Alex Rivera",
     "handle": "alexr",
-    "pic": 33,
     "category": "Tech",
     "time": "5h",
     "text": "Your phone was more fun before every app became a shopping app.",
@@ -106,7 +102,6 @@
     "id": "t5",
     "name": "Sofia Lane",
     "handle": "sofial",
-    "pic": 49,
     "category": "Life",
     "time": "6h",
     "text": "Doing absolutely nothing on the weekend is a plan.",
@@ -118,7 +113,6 @@
     "id": "t6",
     "name": "Daniel Park",
     "handle": "danpark",
-    "pic": 13,
     "category": "Music",
     "time": "7h",
     "text": "A small concert with 100 people beats a stadium show every time.",
@@ -127,8 +121,7 @@
     "replies": []
   },
   {
-    "id": "t7", "name": "Maya Chen", "handle": "mayachen", "pic": 47,
-    "category": "Dating", "time": "1h",
+    "id": "t7", "name": "Maya Chen", "handle": "mayachen", "category": "Dating", "time": "1h",
     "text": "If you’re still ‘seeing where it goes’ after three months, you’re keeping your options open.",
     "a": 683, "d": 611,
     "replies": [
@@ -137,8 +130,7 @@
     ]
   },
   {
-    "id": "t8", "name": "Olivia James", "handle": "oliviaj", "pic": 44,
-    "category": "Dating", "time": "2h",
+    "id": "t8", "name": "Olivia James", "handle": "oliviaj", "category": "Dating", "time": "2h",
     "text": "Going on dates with multiple people is fine until you’ve explicitly agreed to be exclusive.",
     "a": 724, "d": 809,
     "replies": [
@@ -147,8 +139,7 @@
     ]
   },
   {
-    "id": "t9", "name": "Ethan Brooks", "handle": "ethanb", "pic": 12,
-    "category": "Dating", "time": "3h",
+    "id": "t9", "name": "Ethan Brooks", "handle": "ethanb", "category": "Dating", "time": "3h",
     "text": "Staying close friends with an ex is a red flag.",
     "a": 587, "d": 642,
     "replies": [
@@ -157,8 +148,7 @@
     ]
   },
   {
-    "id": "t10", "name": "Sofia Lane", "handle": "sofial", "pic": 49,
-    "category": "Dating", "time": "4h",
+    "id": "t10", "name": "Sofia Lane", "handle": "sofial", "category": "Dating", "time": "4h",
     "text": "Your partner is allowed to have close friends you find attractive.",
     "a": 756, "d": 681,
     "replies": [
@@ -167,8 +157,7 @@
     ]
   },
   {
-    "id": "t11", "name": "Daniel Park", "handle": "danpark", "pic": 13,
-    "category": "Dating", "time": "5h",
+    "id": "t11", "name": "Daniel Park", "handle": "danpark", "category": "Dating", "time": "5h",
     "text": "If you invite someone on a first date, you should pay.",
     "a": 534, "d": 577,
     "replies": [
@@ -177,8 +166,7 @@
     ]
   },
   {
-    "id": "t12", "name": "Alex Rivera", "handle": "alexr", "pic": 33,
-    "category": "Dating", "time": "6h",
+    "id": "t12", "name": "Alex Rivera", "handle": "alexr", "category": "Dating", "time": "6h",
     "text": "Checking your partner’s phone is a bigger betrayal than flirting with someone else.",
     "a": 698, "d": 833,
     "replies": [
@@ -187,8 +175,7 @@
     ]
   },
   {
-    "id": "t13", "name": "Olivia James", "handle": "oliviaj", "pic": 44,
-    "category": "Dating", "time": "7h",
+    "id": "t13", "name": "Olivia James", "handle": "oliviaj", "category": "Dating", "time": "7h",
     "text": "You can love someone and still leave because they don’t make enough money.",
     "a": 873, "d": 921,
     "replies": [
@@ -197,8 +184,7 @@
     ]
   },
   {
-    "id": "t14", "name": "Maya Chen", "handle": "mayachen", "pic": 47,
-    "category": "Dating", "time": "8h",
+    "id": "t14", "name": "Maya Chen", "handle": "mayachen", "category": "Dating", "time": "8h",
     "text": "A ‘work spouse’ is emotional cheating with better branding.",
     "a": 671, "d": 626,
     "replies": [
@@ -207,8 +193,7 @@
     ]
   },
   {
-    "id": "t15", "name": "Sofia Lane", "handle": "sofial", "pic": 49,
-    "category": "Dating", "time": "9h",
+    "id": "t15", "name": "Sofia Lane", "handle": "sofial", "category": "Dating", "time": "9h",
     "text": "Couples who share all their passwords don’t trust each other more. They just have less privacy.",
     "a": 488, "d": 537,
     "replies": [
@@ -217,8 +202,7 @@
     ]
   },
   {
-    "id": "t16", "name": "Alex Rivera", "handle": "alexr", "pic": 33,
-    "category": "Culture", "time": "2h",
+    "id": "t16", "name": "Alex Rivera", "handle": "alexr", "category": "Culture", "time": "2h",
     "text": "Abortion should be legal in the first trimester, even when the reason is simply not wanting to become a parent.",
     "a": 936, "d": 884,
     "replies": [
@@ -227,8 +211,7 @@
     ]
   },
   {
-    "id": "t17", "name": "Ethan Brooks", "handle": "ethanb", "pic": 12,
-    "category": "Culture", "time": "3h",
+    "id": "t17", "name": "Ethan Brooks", "handle": "ethanb", "category": "Culture", "time": "3h",
     "text": "Respecting a religion does not mean its beliefs should be protected from criticism.",
     "a": 809, "d": 713,
     "replies": [
@@ -237,8 +220,7 @@
     ]
   },
   {
-    "id": "t18", "name": "Sofia Lane", "handle": "sofial", "pic": 49,
-    "category": "Culture", "time": "4h",
+    "id": "t18", "name": "Sofia Lane", "handle": "sofial", "category": "Culture", "time": "4h",
     "text": "The internet should let a public figure move on after a sincere apology, even if some people never forgive them.",
     "a": 644, "d": 706,
     "replies": [
@@ -247,8 +229,7 @@
     ]
   },
   {
-    "id": "t19", "name": "Olivia James", "handle": "oliviaj", "pic": 44,
-    "category": "Culture", "time": "5h",
+    "id": "t19", "name": "Olivia James", "handle": "oliviaj", "category": "Culture", "time": "5h",
     "text": "You can enjoy someone’s art without defending the person who made it.",
     "a": 732, "d": 785,
     "replies": [
@@ -257,8 +238,7 @@
     ]
   },
   {
-    "id": "t20", "name": "Maya Chen", "handle": "mayachen", "pic": 47,
-    "category": "Culture", "time": "6h",
+    "id": "t20", "name": "Maya Chen", "handle": "mayachen", "category": "Culture", "time": "6h",
     "text": "Parents should not post their children on public social media before they can consent.",
     "a": 567, "d": 493,
     "replies": [
@@ -267,8 +247,7 @@
     ]
   },
   {
-    "id": "t21", "name": "Daniel Park", "handle": "danpark", "pic": 13,
-    "category": "Life", "time": "3h",
+    "id": "t21", "name": "Daniel Park", "handle": "danpark", "category": "Life", "time": "3h",
     "text": "Adult children don’t owe their parents money just because they were raised by them.",
     "a": 812, "d": 879,
     "replies": [
@@ -277,8 +256,7 @@
     ]
   },
   {
-    "id": "t22", "name": "Ethan Brooks", "handle": "ethanb", "pic": 12,
-    "category": "Life", "time": "4h",
+    "id": "t22", "name": "Ethan Brooks", "handle": "ethanb", "category": "Life", "time": "4h",
     "text": "Having a child when you can’t afford basic necessities is an unfair choice to make for someone else.",
     "a": 709, "d": 768,
     "replies": [
@@ -287,8 +265,7 @@
     ]
   },
   {
-    "id": "t23", "name": "Alex Rivera", "handle": "alexr", "pic": 33,
-    "category": "Life", "time": "5h",
+    "id": "t23", "name": "Alex Rivera", "handle": "alexr", "category": "Life", "time": "5h",
     "text": "Being a parent doesn’t automatically make your time more valuable than a coworker’s.",
     "a": 612, "d": 573,
     "replies": [
@@ -297,8 +274,7 @@
     ]
   },
   {
-    "id": "t24", "name": "Sofia Lane", "handle": "sofial", "pic": 49,
-    "category": "Life", "time": "6h",
+    "id": "t24", "name": "Sofia Lane", "handle": "sofial", "category": "Life", "time": "6h",
     "text": "Cutting someone off without explaining why is cruel, even if you call it ‘protecting your peace’.",
     "a": 631, "d": 692,
     "replies": [
@@ -307,8 +283,7 @@
     ]
   },
   {
-    "id": "t25", "name": "Daniel Park", "handle": "danpark", "pic": 13,
-    "category": "Tech", "time": "2h",
+    "id": "t25", "name": "Daniel Park", "handle": "danpark", "category": "Tech", "time": "2h",
     "text": "Using AI to write your essay is no more dishonest than paying a tutor to help you write it.",
     "a": 778, "d": 842,
     "replies": [
@@ -317,8 +292,7 @@
     ]
   },
   {
-    "id": "t26", "name": "Alex Rivera", "handle": "alexr", "pic": 33,
-    "category": "Tech", "time": "3h",
+    "id": "t26", "name": "Alex Rivera", "handle": "alexr", "category": "Tech", "time": "3h",
     "text": "Anonymous accounts make online discussion more honest, even if they also make it uglier.",
     "a": 549, "d": 604,
     "replies": [
@@ -327,8 +301,7 @@
     ]
   },
   {
-    "id": "t27", "name": "Maya Chen", "handle": "mayachen", "pic": 47,
-    "category": "Tech", "time": "4h",
+    "id": "t27", "name": "Maya Chen", "handle": "mayachen", "category": "Tech", "time": "4h",
     "text": "Dating apps should have to show you how their matching algorithms rank you.",
     "a": 678, "d": 721,
     "replies": [
@@ -337,8 +310,7 @@
     ]
   },
   {
-    "id": "t28", "name": "Ethan Brooks", "handle": "ethanb", "pic": 12,
-    "category": "Food", "time": "2h",
+    "id": "t28", "name": "Ethan Brooks", "handle": "ethanb", "category": "Food", "time": "2h",
     "text": "Adults who refuse to try any unfamiliar food are exhausting to travel with.",
     "a": 432, "d": 481,
     "replies": [
@@ -347,8 +319,7 @@
     ]
   },
   {
-    "id": "t29", "name": "Olivia James", "handle": "oliviaj", "pic": 44,
-    "category": "Food", "time": "3h",
+    "id": "t29", "name": "Olivia James", "handle": "oliviaj", "category": "Food", "time": "3h",
     "text": "Restaurants should ban filming other diners, even if it ruins your content.",
     "a": 513, "d": 468,
     "replies": [
@@ -357,8 +328,7 @@
     ]
   },
   {
-    "id": "t30", "name": "Daniel Park", "handle": "danpark", "pic": 13,
-    "category": "Music", "time": "4h",
+    "id": "t30", "name": "Daniel Park", "handle": "danpark", "category": "Music", "time": "4h",
     "text": "If you need a backing track for every chorus, you’re selling a show, not a live performance.",
     "a": 689, "d": 744,
     "replies": [

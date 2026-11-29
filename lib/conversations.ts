@@ -1,7 +1,7 @@
 import type {AvatarPerson} from './avatar';
 export interface ChatPerson extends AvatarPerson {id:string;name:string;handle:string;role?:'admin'|'member'}
 export interface ChatRoom {id:string;kind:'direct'|'group';name:string;person?:ChatPerson|null;updatedAt:string;unread:number;preview?:string}
-export interface ChatMessage {id:string;kind:'text'|'share'|'poll';text:string;deleted:boolean;userId:string;name:string;handle:string;avatar?:string;googleAvatar?:string;createdAt:string;sharedTake?:{id:string;text:string;name:string;category:string}|null;poll?:{id:string;agree:number;disagree:number;side?:'agree'|'disagree'}|null}
+export interface ChatMessage {id:string;kind:'text'|'share'|'poll';text:string;deleted:boolean;userId:string;name:string;handle:string;avatar?:string;googleAvatar?:string;createdAt:string;sharedTake?:{id:string;text:string;name:string;category:string;background?:string|null}|null;poll?:{id:string;agree:number;disagree:number;side?:'agree'|'disagree'}|null}
 export interface ChatCursor {time:string;id:string}
 export interface ChatThread {id:string;kind:'direct'|'group';name:string;createdBy:string;admin:boolean;canSend:boolean;members:ChatPerson[];messages:ChatMessage[];hasMore:boolean;nextCursor?:ChatCursor}
 export interface ChatState {rooms:ChatRoom[];mutuals:ChatPerson[];selected:ChatThread|null}

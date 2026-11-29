@@ -1,10 +1,10 @@
 export type Side='agree'|'disagree';
 export type Page='feed'|'explore'|'saved'|'profile'|'detail'|'activity'|'challenges'|'moderation'|'people'|'settings'|'chats';
 export type FeedTab='For you'|'Following'|'Trending'|'Newest';
-export interface User {id:string;handle:string;name:string;bio:string;role:'user'|'admin';sample:boolean;suspended?:boolean;avatar?:string;googleAvatar?:string;onboardingRequired?:boolean;mutual?:boolean;pic?:number}
+export interface User {id:string;handle:string;name:string;bio:string;role:'user'|'admin';sample:boolean;suspended?:boolean;avatar?:string;googleAvatar?:string;onboardingRequired?:boolean;mutual?:boolean}
 export interface PageCursor {score:number;time:string;id:string}
 export interface Reply {id:string;name:string;side:Side;text:string;userId:string;likes:number;convinced:number;cursor?:PageCursor}
-export interface Take {id:string;handle:string;name:string;text:string;category:string;created:number;time:string;sample:boolean;pic?:number;a:number;d:number;viral:boolean;replies:Reply[];flips:number;avatar?:string;googleAvatar?:string;background?:string;replyCount?:number;replyCounts?:Record<Side,number>;repostCount?:number;reposted?:boolean;repostedBy?:{id:string;handle:string;name:string;created:number}[]}
+export interface Take {id:string;authorId?:string;handle:string;name:string;text:string;category:string;created:number;time:string;sample:boolean;a:number;d:number;viral:boolean;replies:Reply[];flips:number;avatar?:string;googleAvatar?:string;background?:string;replyCount?:number;replyCounts?:Record<Side,number>;repostCount?:number;reposted?:boolean;repostedBy?:{id:string;handle:string;name:string;created:number}[]}
 export interface Notice {id:string;text:string;kind:string;seen:boolean;created:number;post_id:string|null}
 export interface Challenge {id:string;sender_id:string;recipient_id:string;post_id:string;sender:string;recipient:string;sender_side:Side|null;recipient_side:Side|null;created:number}
 export interface Report {id:string;post_id:string;reply_id:string|null;handle:string;text:string;reason:string;status:string;resolution_note?:string;resolved_at?:string;created_at?:string;appeal?:string|null}

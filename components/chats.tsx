@@ -4,6 +4,7 @@ import {createBrowserClient} from '@supabase/ssr';
 import {useApp} from './app-context';
 import {Avatar} from './take-card';
 import {Icon} from './icons';
+import {mediaUrl} from '@/lib/media';
 import {chatRequest,type ChatState,type ChatResult,type ChatCursor,type ChatPerson,type ChatMessage} from '@/lib/conversations';
 
 const empty:ChatState={rooms:[],mutuals:[],selected:null};
@@ -93,7 +94,7 @@ function Message({message:m,mine,canDelete,busy,onDelete,onVote,openTake}:{messa
      <span className="private-take-label"><Icon name="lock"/>Group take</span><h2>{m.text}</h2>
      {m.poll&&<><div className="votes">{(['agree','disagree']as const).map(side=><button key={side} className={'vote '+side+(m.poll?.side===side?' selected':'')} aria-pressed={m.poll?.side===side} disabled={busy} onClick={()=>onVote(side)}><span>{side==='agree'?'Agree':'Disagree'}</span><small>{total?(side==='agree'?pct:100-pct):0}%</small></button>)}</div><p className="chat-poll-total">{total} {total===1?'vote':'votes'}</p></>}
     </>:m.text&&<p>{m.text}</p>}
-    {m.kind==='share'&&(m.sharedTake?<button className="chat-shared-take" onClick={()=>openTake(m.sharedTake!.id)}><small>{m.sharedTake.name} · {m.sharedTake.category}</small><strong>{m.sharedTake.text}</strong><span>Open debate <Icon name="chevron"/></span></button>:<p className="muted">Take unavailable.</p>)}
+    {m.kind==='share'&&(m.sharedTake?<button className="chat-shared-take" onClick={()=>openTake(m.sharedTake!.id)}><small>{m.sharedTake.name} · {m.sharedTake.category}</small><strong>{m.sharedTake.text}</strong>{m.sharedTake.background&&<img className="chat-shared-photo" src={mediaUrl(m.sharedTake.background)} alt="Shared take photo" loading="lazy"/>}<span>Open debate <Icon name="chevron"/></span></button>:<p className="muted">Take unavailable.</p>)}
    </>}
   </div>
  </article>;

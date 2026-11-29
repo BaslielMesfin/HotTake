@@ -7,6 +7,9 @@ if(fs.existsSync('.env.local'))process.loadEnvFile('.env.local');
 test('avatars use trusted Google photos and deterministic soft gradients',()=>{
  assert.equal(avatarSource({googleAvatar:'https://lh3.googleusercontent.com/a/example'}),'https://lh3.googleusercontent.com/a/example');
  assert.equal(avatarSource({googleAvatar:'https://evil.example/photo'}),undefined);
+ assert.equal(avatarSource({sample:true,googleAvatar:'https://lh3.googleusercontent.com/a/example'}),undefined);
+ assert.equal(avatarSource({avatar:'https://i.pravatar.cc/150?img=47'}),undefined);
+ assert.equal(avatarSource({id:'11111111-1111-4111-8111-111111111111',avatar:'22222222-2222-4222-8222-222222222222/33333333-3333-4333-8333-333333333333.webp'}),undefined);
  assert.equal(avatarGradient({id:'account-one',handle:'old'}),avatarGradient({id:'account-one',handle:'renamed'}));
  assert.notEqual(avatarGradient({id:'account-one'}),avatarGradient({id:'account-two'}));
 });
