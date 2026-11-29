@@ -4,5 +4,8 @@ import '@/styles/refinements.css';
 import '@/styles/glass-nav.css';
 import '@/styles/liquid-glass.css';
 import '@/styles/social.css';
+import '@/styles/phase-two.css';
+import '@/styles/phase-three.css';
+import '@/styles/feed.css';
 export const metadata: Metadata = { title:'HotTakes — Pick your side.',description:'A little disagreement. A lot of perspective. Pick your side on HotTakes.' };
 export default function RootLayout({children}:{children:React.ReactNode}) { return <html lang="en"><body>{children}</body></html> }

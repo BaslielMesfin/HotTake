@@ -1,0 +1,23 @@
+name: Hosted readiness check
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: beta
+    env:
+      HOTTAKES_PUBLIC_URL: ${{ vars.HOTTAKES_MONITOR_URL }}
+      NEXT_PUBLIC_SUPABASE_URL: ${{ vars.BETA_SUPABASE_URL }}
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.BETA_SUPABASE_ANON_KEY }}
+      VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.18.0'
+      - name: Verify hosted app and Auth settings
+        run: node scripts/launch-check.mjs
+# Manual until a hosted beta URL and notification recipients have been configured.

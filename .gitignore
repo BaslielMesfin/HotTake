@@ -5,11 +5,15 @@ data/
 .env
 .env.*
 !.env.example
+!.env.production.example
+.vercel/
 *.sqlite
 *.sqlite-*
 .openai/
 .next/
 out/
 *.tsbuildinfo
+test-results/
+playwright-report/
 supabase/.temp/
 supabase/.branches/

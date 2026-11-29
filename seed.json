@@ -125,5 +125,245 @@
     "a": 321,
     "d": 287,
     "replies": []
+  },
+  {
+    "id": "t7", "name": "Maya Chen", "handle": "mayachen", "pic": 47,
+    "category": "Dating", "time": "1h",
+    "text": "If you’re still ‘seeing where it goes’ after three months, you’re keeping your options open.",
+    "a": 683, "d": 611,
+    "replies": [
+      {"id": "r8", "name": "Jules", "side": "agree", "text": "You don’t need a wedding date. You do need to know whether you’re building anything together.", "likes": 147},
+      {"id": "r9", "name": "Noah", "side": "disagree", "text": "Three months is an arbitrary deadline. Moving slowly can be intentional, especially after a bad relationship.", "likes": 139}
+    ]
+  },
+  {
+    "id": "t8", "name": "Olivia James", "handle": "oliviaj", "pic": 44,
+    "category": "Dating", "time": "2h",
+    "text": "Going on dates with multiple people is fine until you’ve explicitly agreed to be exclusive.",
+    "a": 724, "d": 809,
+    "replies": [
+      {"id": "r10", "name": "Amira", "side": "agree", "text": "Exclusivity is a conversation, not a rule one person silently decides for both of you.", "likes": 186},
+      {"id": "r11", "name": "Sam", "side": "disagree", "text": "A technical loophole doesn’t make it considerate. Say you’re dating other people instead of waiting to be asked.", "likes": 202}
+    ]
+  },
+  {
+    "id": "t9", "name": "Ethan Brooks", "handle": "ethanb", "pic": 12,
+    "category": "Dating", "time": "3h",
+    "text": "Staying close friends with an ex is a red flag.",
+    "a": 587, "d": 642,
+    "replies": [
+      {"id": "r12", "name": "Leo", "side": "agree", "text": "Occasional contact is one thing. Making an ex your main emotional support keeps a door open.", "likes": 121},
+      {"id": "r13", "name": "Ava", "side": "disagree", "text": "Sometimes people are better friends than partners. How they handle boundaries matters more than their history.", "likes": 134}
+    ]
+  },
+  {
+    "id": "t10", "name": "Sofia Lane", "handle": "sofial", "pic": 49,
+    "category": "Dating", "time": "4h",
+    "text": "Your partner is allowed to have close friends you find attractive.",
+    "a": 756, "d": 681,
+    "replies": [
+      {"id": "r14", "name": "Liv", "side": "agree", "text": "Finding someone attractive isn’t an action. If trust depends on everyone else being unattractive, it isn’t trust.", "likes": 173},
+      {"id": "r15", "name": "Noah", "side": "disagree", "text": "Not every friendship is innocent just because it has that label. Discomfort can point to real boundary problems.", "likes": 159}
+    ]
+  },
+  {
+    "id": "t11", "name": "Daniel Park", "handle": "danpark", "pic": 13,
+    "category": "Dating", "time": "5h",
+    "text": "If you invite someone on a first date, you should pay.",
+    "a": 534, "d": 577,
+    "replies": [
+      {"id": "r16", "name": "Jules", "side": "agree", "text": "You picked the place and the budget. Paying is part of hosting, regardless of gender.", "likes": 114},
+      {"id": "r17", "name": "Amira", "side": "disagree", "text": "Both people are choosing to be there. Splitting removes the expectation that anyone owes anything afterward.", "likes": 127}
+    ]
+  },
+  {
+    "id": "t12", "name": "Alex Rivera", "handle": "alexr", "pic": 33,
+    "category": "Dating", "time": "6h",
+    "text": "Checking your partner’s phone is a bigger betrayal than flirting with someone else.",
+    "a": 698, "d": 833,
+    "replies": [
+      {"id": "r18", "name": "Leo", "side": "agree", "text": "Secretly searching someone’s private conversations is a deliberate violation, including the privacy of their friends.", "likes": 164},
+      {"id": "r19", "name": "Sam", "side": "disagree", "text": "Both can break trust. But pursuing someone outside the relationship isn’t the smaller betrayal just because no phone was opened.", "likes": 193}
+    ]
+  },
+  {
+    "id": "t13", "name": "Olivia James", "handle": "oliviaj", "pic": 44,
+    "category": "Dating", "time": "7h",
+    "text": "You can love someone and still leave because they don’t make enough money.",
+    "a": 873, "d": 921,
+    "replies": [
+      {"id": "r20", "name": "Ava", "side": "agree", "text": "Love doesn’t erase incompatible plans for housing, children or financial responsibility. Leaving isn’t always a judgment of their worth.", "likes": 212},
+      {"id": "r21", "name": "Noah", "side": "disagree", "text": "Income can change overnight. If a good partner becomes replaceable when their salary drops, what exactly was the commitment?", "likes": 229}
+    ]
+  },
+  {
+    "id": "t14", "name": "Maya Chen", "handle": "mayachen", "pic": 47,
+    "category": "Dating", "time": "8h",
+    "text": "A ‘work spouse’ is emotional cheating with better branding.",
+    "a": 671, "d": 626,
+    "replies": [
+      {"id": "r22", "name": "Jules", "side": "agree", "text": "If the joke comes with private intimacy you hide from your actual partner, the cute nickname isn’t the issue.", "likes": 145},
+      {"id": "r23", "name": "Liv", "side": "disagree", "text": "Sometimes it just means the person who gets you through a terrible shift. Closeness outside a relationship isn’t automatically cheating.", "likes": 132}
+    ]
+  },
+  {
+    "id": "t15", "name": "Sofia Lane", "handle": "sofial", "pic": 49,
+    "category": "Dating", "time": "9h",
+    "text": "Couples who share all their passwords don’t trust each other more. They just have less privacy.",
+    "a": 488, "d": 537,
+    "replies": [
+      {"id": "r24", "name": "Amira", "side": "agree", "text": "Being together shouldn’t mean handing over every private thought or every conversation a friend trusted you with.", "likes": 106},
+      {"id": "r25", "name": "Sam", "side": "disagree", "text": "Sharing access voluntarily can be practical and comfortable. The problem is demanding it, not having it.", "likes": 119}
+    ]
+  },
+  {
+    "id": "t16", "name": "Alex Rivera", "handle": "alexr", "pic": 33,
+    "category": "Culture", "time": "2h",
+    "text": "Abortion should be legal in the first trimester, even when the reason is simply not wanting to become a parent.",
+    "a": 936, "d": 884,
+    "replies": [
+      {"id": "r26", "name": "Liv", "side": "agree", "text": "I don’t think someone should have to prove a tragedy to decide whether to continue a pregnancy. That decision should remain theirs.", "likes": 218},
+      {"id": "r27", "name": "Leo", "side": "disagree", "text": "I see the developing life as having moral value too. Not wanting parenthood doesn’t, for me, settle whether ending a pregnancy is justified.", "likes": 207}
+    ]
+  },
+  {
+    "id": "t17", "name": "Ethan Brooks", "handle": "ethanb", "pic": 12,
+    "category": "Culture", "time": "3h",
+    "text": "Respecting a religion does not mean its beliefs should be protected from criticism.",
+    "a": 809, "d": 713,
+    "replies": [
+      {"id": "r28", "name": "Noah", "side": "agree", "text": "People deserve dignity and freedom to worship. Ideas still need to be open to questions, especially when they influence public rules.", "likes": 178},
+      {"id": "r29", "name": "Amira", "side": "disagree", "text": "Criticism is sometimes used as cover for humiliating believers. Respect should include limits on how sacred beliefs are treated.", "likes": 163}
+    ]
+  },
+  {
+    "id": "t18", "name": "Sofia Lane", "handle": "sofial", "pic": 49,
+    "category": "Culture", "time": "4h",
+    "text": "The internet should let a public figure move on after a sincere apology, even if some people never forgive them.",
+    "a": 644, "d": 706,
+    "replies": [
+      {"id": "r30", "name": "Jules", "side": "agree", "text": "If change never counts, accountability becomes a permanent sentence. People can stop supporting them without demanding everyone else does.", "likes": 152},
+      {"id": "r31", "name": "Ava", "side": "disagree", "text": "Who decides the apology is sincere? Returning to fame can happen long before the people harmed get any repair.", "likes": 168}
+    ]
+  },
+  {
+    "id": "t19", "name": "Olivia James", "handle": "oliviaj", "pic": 44,
+    "category": "Culture", "time": "5h",
+    "text": "You can enjoy someone’s art without defending the person who made it.",
+    "a": 732, "d": 785,
+    "replies": [
+      {"id": "r32", "name": "Leo", "side": "agree", "text": "A song can mean something to you that has nothing to do with its creator. Enjoying it isn’t endorsing their behavior.", "likes": 184},
+      {"id": "r33", "name": "Liv", "side": "disagree", "text": "When your streams and purchases fund their career, the separation isn’t only an idea. Your support still has a material effect.", "likes": 197}
+    ]
+  },
+  {
+    "id": "t20", "name": "Maya Chen", "handle": "mayachen", "pic": 47,
+    "category": "Culture", "time": "6h",
+    "text": "Parents should not post their children on public social media before they can consent.",
+    "a": 567, "d": 493,
+    "replies": [
+      {"id": "r34", "name": "Amira", "side": "agree", "text": "A child shouldn’t inherit a searchable public life they never chose. Family memories don’t need a public audience.", "likes": 126},
+      {"id": "r35", "name": "Sam", "side": "disagree", "text": "A normal family photo isn’t the same as turning a child into content. Parents can make reasonable choices without a blanket ban.", "likes": 112}
+    ]
+  },
+  {
+    "id": "t21", "name": "Daniel Park", "handle": "danpark", "pic": 13,
+    "category": "Life", "time": "3h",
+    "text": "Adult children don’t owe their parents money just because they were raised by them.",
+    "a": 812, "d": 879,
+    "replies": [
+      {"id": "r36", "name": "Noah", "side": "agree", "text": "Raising a child is a responsibility you choose, not a loan they signed. Support should come from care, not a debt collector’s logic.", "likes": 194},
+      {"id": "r37", "name": "Jules", "side": "disagree", "text": "Family responsibility can go both ways. When parents sacrificed what little they had, helping them later can be an obligation worth honoring.", "likes": 209}
+    ]
+  },
+  {
+    "id": "t22", "name": "Ethan Brooks", "handle": "ethanb", "pic": 12,
+    "category": "Life", "time": "4h",
+    "text": "Having a child when you can’t afford basic necessities is an unfair choice to make for someone else.",
+    "a": 709, "d": 768,
+    "replies": [
+      {"id": "r38", "name": "Sam", "side": "agree", "text": "Wanting a child doesn’t answer how that child will eat or be housed. Their needs should weigh more than an adult’s wish to be a parent.", "likes": 167},
+      {"id": "r39", "name": "Ava", "side": "disagree", "text": "Financial security is fragile, and poverty shouldn’t decide who deserves a family. Better support matters more than judging individual parents.", "likes": 183}
+    ]
+  },
+  {
+    "id": "t23", "name": "Alex Rivera", "handle": "alexr", "pic": 33,
+    "category": "Life", "time": "5h",
+    "text": "Being a parent doesn’t automatically make your time more valuable than a coworker’s.",
+    "a": 612, "d": 573,
+    "replies": [
+      {"id": "r40", "name": "Liv", "side": "agree", "text": "People without children still have families, health needs and lives. They shouldn’t become the default cover for everyone else.", "likes": 141},
+      {"id": "r41", "name": "Amira", "side": "disagree", "text": "A dependent child’s needs aren’t just another plan. A fair workplace sometimes has to prioritize care over treating every conflict identically.", "likes": 132}
+    ]
+  },
+  {
+    "id": "t24", "name": "Sofia Lane", "handle": "sofial", "pic": 49,
+    "category": "Life", "time": "6h",
+    "text": "Cutting someone off without explaining why is cruel, even if you call it ‘protecting your peace’.",
+    "a": 631, "d": 692,
+    "replies": [
+      {"id": "r42", "name": "Leo", "side": "agree", "text": "Outside an unsafe situation, people deserve a chance to understand what happened. Silence can be punishment disguised as a boundary.", "likes": 146},
+      {"id": "r43", "name": "Ava", "side": "disagree", "text": "An explanation can become another exhausting argument. You don’t always owe access to someone who repeatedly ignores your limits.", "likes": 161}
+    ]
+  },
+  {
+    "id": "t25", "name": "Daniel Park", "handle": "danpark", "pic": 13,
+    "category": "Tech", "time": "2h",
+    "text": "Using AI to write your essay is no more dishonest than paying a tutor to help you write it.",
+    "a": 778, "d": 842,
+    "replies": [
+      {"id": "r44", "name": "Sam", "side": "agree", "text": "We already accept help with structure, wording and research. Be transparent about the tool and judge whether the student understands the work.", "likes": 191},
+      {"id": "r45", "name": "Noah", "side": "disagree", "text": "A tutor should help you develop your own thinking. Handing in a generated essay can replace the exact skill the assignment is meant to assess.", "likes": 207}
+    ]
+  },
+  {
+    "id": "t26", "name": "Alex Rivera", "handle": "alexr", "pic": 33,
+    "category": "Tech", "time": "3h",
+    "text": "Anonymous accounts make online discussion more honest, even if they also make it uglier.",
+    "a": 549, "d": 604,
+    "replies": [
+      {"id": "r46", "name": "Liv", "side": "agree", "text": "People can discuss work, religion or relationships without risking their job or family. Requiring a real name silences more than trolls.", "likes": 124},
+      {"id": "r47", "name": "Jules", "side": "disagree", "text": "No consequences also means more lies and cruelty. Saying something you’d never stand behind isn’t always honesty.", "likes": 138}
+    ]
+  },
+  {
+    "id": "t27", "name": "Maya Chen", "handle": "mayachen", "pic": 47,
+    "category": "Tech", "time": "4h",
+    "text": "Dating apps should have to show you how their matching algorithms rank you.",
+    "a": 678, "d": 721,
+    "replies": [
+      {"id": "r48", "name": "Amira", "side": "agree", "text": "If a hidden score affects who ever sees your profile, you deserve to know what you’re being judged on.", "likes": 153},
+      {"id": "r49", "name": "Leo", "side": "disagree", "text": "Making a dating score visible would turn insecurity into a leaderboard and encourage people to game the system.", "likes": 166}
+    ]
+  },
+  {
+    "id": "t28", "name": "Ethan Brooks", "handle": "ethanb", "pic": 12,
+    "category": "Food", "time": "2h",
+    "text": "Adults who refuse to try any unfamiliar food are exhausting to travel with.",
+    "a": 432, "d": 481,
+    "replies": [
+      {"id": "r50", "name": "Sam", "side": "agree", "text": "If every meal has to work around one person’s refusal to try anything, everyone else loses part of the trip.", "likes": 97},
+      {"id": "r51", "name": "Ava", "side": "disagree", "text": "Food can involve sensory issues, allergies or religious limits you don’t know about. Separate meals beat pressuring someone to eat.", "likes": 108}
+    ]
+  },
+  {
+    "id": "t29", "name": "Olivia James", "handle": "oliviaj", "pic": 44,
+    "category": "Food", "time": "3h",
+    "text": "Restaurants should ban filming other diners, even if it ruins your content.",
+    "a": 513, "d": 468,
+    "replies": [
+      {"id": "r52", "name": "Jules", "side": "agree", "text": "Paying for dinner shouldn’t mean becoming an extra in a stranger’s video. Ask permission or keep the camera on your own table.", "likes": 116},
+      {"id": "r53", "name": "Noah", "side": "disagree", "text": "A person briefly in the background isn’t the same as someone being targeted. Ban intrusive filming, not every shot with another diner in it.", "likes": 103}
+    ]
+  },
+  {
+    "id": "t30", "name": "Daniel Park", "handle": "danpark", "pic": 13,
+    "category": "Music", "time": "4h",
+    "text": "If you need a backing track for every chorus, you’re selling a show, not a live performance.",
+    "a": 689, "d": 744,
+    "replies": [
+      {"id": "r54", "name": "Leo", "side": "agree", "text": "I bought a ticket to hear you sing, including the imperfect parts. A recording doing the hardest lines feels like a different product.", "likes": 157},
+      {"id": "r55", "name": "Liv", "side": "disagree", "text": "Choreography, production and crowd energy are live skills too. A concert can be worth it without pretending it’s an acoustic vocal exam.", "likes": 174}
+    ]
   }
 ]

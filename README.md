@@ -2,7 +2,7 @@
 
 **Post a take. Pick a side. Hear the other argument.**
 
-HotTakes is a social app built around bold opinions and readable debates. People post short takes, vote Agree or Disagree, and explore replies grouped by side. The interface combines lime and violet side colors, smooth animations, and a compact glass navigation bar.
+HotTakes is a social app built around bold opinions and readable debates. People post short takes, vote Agree or Disagree, and explore replies grouped by side. The interface combines deep sea blue and burgundy side colors, smooth animations, and a compact glass navigation bar.
 
 <img src="docs/images/preview.png" alt="HotTakes mobile Explore screen with category cards and glass navigation" width="320" />
 
@@ -11,12 +11,14 @@ HotTakes is a social app built around bold opinions and readable debates. People
 - **Post and discover:** short takes, topic filters, search, ranked feeds, newest posts, and a Following feed.
 - **Pick a side:** one changeable vote per account, animated results, and clearly labeled Agree/Disagree groups.
 - **Better arguments:** helpful votes, top-reply previews, and “This changed my mind” credits.
-- **Social interaction:** profiles, follows, saved takes, friend challenges, and an activity inbox.
+- **Social interaction:** editable profiles and photo uploads, reposts, follows, saved takes, friend challenges, and an activity inbox.
+- **Photo takes:** optional uploaded photos displayed inline in a borderless feed.
 - **Shareable debates:** direct take links and downloadable square or story PNG cards.
 - **Take of the Day:** a daily selection from recent, moderator-approved takes.
-- **Moderation:** reports, blocking, content review, suspension, and an audit log.
+- **Moderation:** reports, decision notes, review requests, blocking, content review, suspension, and an audit log.
+- **Readiness:** cursor-paginated feeds, paged arguments, public pilot policies, versioned policy acceptance, error references and health checks.
 - **Live updates:** shared posts, votes, and activity through Supabase Realtime.
-- **Authentication:** username/password accounts and a Google sign-in integration that requires OAuth configuration.
+- **Accounts:** email signup with immediate sign-in, email or username sign-in, password recovery, account deletion, and Google sign-in after OAuth configuration.
 
 ## Tech stack
 
@@ -56,6 +58,8 @@ npm run dev
 Open **http://127.0.0.1:4173**.
 
 The first Supabase start initializes the database and sample content. Later starts preserve local data. `db:env` writes the local keys to an ignored `.env.local` file without printing them and preserves existing OAuth settings.
+
+The demo includes 30 fictional takes and 55 sample arguments across dating, culture, life, tech, food and music. Sample vote/helpful totals are simulated, samples are labeled in the app, and sample profiles cannot sign in. The source is `seed.json`; `node scripts/seed.mjs` regenerates `supabase/seed.sql` without changing a running database.
 
 Choose **Sign in → Create an account** to get started. Sample authors cannot sign in; their takes and initial engagement are labeled.
 
@@ -134,9 +138,11 @@ docs/                  Setup guides and screenshots
 
 ## Current status
 
-HotTakes is a **local pilot**, with shared accounts and data. It has not been publicly deployed. Username/password accounts currently use internal email aliases; real email verification and recovery remain future work. Google login becomes available after its credentials are configured.
+HotTakes is a **local pilot**, with shared accounts and data. It has not been publicly deployed. Email signup signs in immediately without email verification. Password recovery and account deletion are implemented. Existing username-only accounts can attach a verified recovery email without losing their profiles. See [account setup and testing](docs/ACCOUNTS.md). Google login becomes available after its credentials are configured.
 
-Before a public launch, configure hosting, HTTPS, backups, account recovery, operational moderation, and appropriate policy/consent flows. The current full-state API targets a small pilot; larger communities will need pagination and more efficient data delivery.
+Feeds and arguments now use bounded server-side pages. See [Phase 3 setup and verification](docs/PHASE_3.md) for pagination, policies, moderation review, diagnostics and automated checks. Before a public launch, configure hosting, HTTPS, backups, production email delivery, operational moderation, finalized hosting and policy details and jurisdiction-specific policy review. Large-community load testing and additional administration/directory pagination remain future work.
+
+Phase 4 deployment preparation is in [DEPLOYMENT.md](docs/DEPLOYMENT.md), with a [beta acceptance checklist](docs/BETA_CHECKLIST.md) and [backup/alerting runbook](docs/OPERATIONS.md). A hosted Supabase project has all 10 migrations applied and its database permissions verified, without local accounts or sample seeds. The app still uses local Supabase until hosted environment values are configured; Vercel deployment remains pending.
 
 For future hosting, the Dockerfile packages the Next.js standalone runtime. Supply `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` at build time and runtime, and connect to hosted Supabase. The local Supabase CLI stack is for development.
 
@@ -146,4 +152,4 @@ Never commit `.env.local`, database exports, Google client secrets, or the Supab
 
 - Bundled sample portrait: Unsplash, `photo-1534528741775-53994a69daeb`.
 - Other sample avatars: Pravatar.
-- Typography: Google Fonts, with system font fallbacks.
+- Typography: self-hosted IBM Plex Sans, distributed under the SIL Open Font License; see `public/fonts/OFL-IBM-Plex-Sans.txt`.

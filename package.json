@@ -12,22 +12,31 @@
     "start": "node scripts/start.mjs",
     "check": "tsc --noEmit",
     "test": "node --import tsx --test tests/*.test.ts",
-    "db:start": "node scripts/supabase.mjs start -x studio,postgres-meta,logflare,vector,storage-api,imgproxy,edge-runtime,supavisor,mailpit",
+    "test:accounts": "node --import tsx --test tests/account-flows.integration.ts",
+    "test:profiles": "node --import tsx --test tests/profile-flows.integration.ts",
+    "test:e2e": "playwright test",
+    "test:readiness": "node --import tsx --test tests/readiness.integration.ts",
+    "db:start": "node scripts/supabase.mjs start -x studio,postgres-meta,logflare,vector,imgproxy,edge-runtime,supavisor",
     "db:stop": "node scripts/supabase.mjs stop",
     "db:reset": "node scripts/supabase.mjs db reset --local",
     "db:env": "node scripts/local-env.mjs",
     "admin": "node scripts/admin.mjs",
     "db:migrate": "node scripts/supabase.mjs migration up --local",
-    "auth:google:enable": "node scripts/google-enable.mjs"
+    "auth:google:enable": "node scripts/google-enable.mjs",
+    "deploy:check": "node scripts/deploy-check.mjs",
+    "launch:check": "node scripts/launch-check.mjs",
+    "media:backup": "node scripts/media-backup.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "latest",
     "@supabase/supabase-js": "2.119.2",
     "next": "16.4.6",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "sharp": "0.35.5"
   },
   "devDependencies": {
+    "@playwright/test": "1.65.1",
     "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",

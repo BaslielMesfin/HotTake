@@ -1,0 +1,5 @@
+'use client';
+import {useState} from 'react';
+import {useApp} from './app-context';
+import {POLICY_VERSION} from '@/lib/policies';
+export default function PolicyConsent(){const{state,act,busy,toast}=useApp();const[agreed,setAgreed]=useState(false);if(!state.needsConsent)return null;return <form className="consent-box" onSubmit={async e=>{e.preventDefault();if(agreed&&await act({type:'accept-policies',version:POLICY_VERSION}))toast('Policies accepted.')}}><h2>Before you post</h2><p>Review our <a href="/community" target="_blank" rel="noreferrer">community guidelines</a>, <a href="/terms" target="_blank" rel="noreferrer">pilot terms</a> and <a href="/privacy" target="_blank" rel="noreferrer">privacy notice</a>.</p><label className="check-label"><input type="checkbox" checked={agreed} onChange={e=>setAgreed(e.target.checked)} required/>I meet the minimum age and agree to the pilot terms and community guidelines.</label><button className="primary" disabled={!agreed||busy}>Accept and continue</button></form>}

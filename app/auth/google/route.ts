@@ -5,6 +5,7 @@ import {authOrigin} from '@/lib/auth-origin';
 export const dynamic='force-dynamic';
 export async function GET(req:NextRequest){
  const origin=authOrigin(req);
+ if(process.env.HOTTAKES_PUBLIC_URL&&req.headers.get('host')!==new URL(origin).host)return NextResponse.redirect(new URL('/auth/google'+req.nextUrl.search,origin));
  const failure=(error:string)=>NextResponse.redirect(new URL('/?auth_error='+error,origin));
  try{
  const db=await supabaseServer();

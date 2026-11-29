@@ -1,0 +1,1 @@
+export function mediaUrl(path:string|null|undefined){if(!path)return undefined;return process.env.NEXT_PUBLIC_SUPABASE_URL+'/storage/v1/object/public/media/'+path.split('/').map(encodeURIComponent).join('/')}

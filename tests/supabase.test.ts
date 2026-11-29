@@ -8,10 +8,10 @@ const url=process.env.NEXT_PUBLIC_SUPABASE_URL,key=process.env.NEXT_PUBLIC_SUPAB
 test('Supabase auth, RLS, transactional actions, hidden challenge picks, and realtime', {skip:!url||!key||!service},async()=>{
  assert.ok(url!.includes('127.0.0.1')||url!.includes('localhost'),'Integration test requires local Supabase.');
  const admin=createClient(url!,service!,{auth:{persistSession:false,autoRefreshToken:false}}),a=createClient(url!,key!,{auth:{persistSession:false,autoRefreshToken:false}}),b=createClient(url!,key!,{auth:{persistSession:false,autoRefreshToken:false}}),guest=createClient(url!,key!,{auth:{persistSession:false,autoRefreshToken:false}});const suffix=Date.now().toString(36),ha='alice_'+suffix,hb='bob_'+suffix;let aid='',bid='',postId='';
- async function state(client=guest){const r=await client.rpc('app_state');assert.ifError(r.error);return r.data as AppState}
+ async function state(client=guest){const r=await client.rpc('app_snapshot',{options:{query:'Integration '+suffix,limit:40}});assert.ifError(r.error);return r.data as AppState}
  async function act(client:typeof a,body:Record<string,unknown>,fail=false){const r=await client.rpc('app_action',{body});if(!fail)assert.ifError(r.error);else assert.ok(r.error);return r}
  try{
- for(const[c,h,name]of [[a,ha,'Alice'],[b,hb,'Bob']]as const){const r=await c.auth.signUp({email:h+'@accounts.hottakes.test',password:'test-only-password-2026',options:{data:{handle:h,name}}});assert.ifError(r.error);assert.ok(r.data.session);if(c===a)aid=r.data.user!.id;else bid=r.data.user!.id}
+ for(const[c,h,name]of [[a,ha,'Alice'],[b,hb,'Bob']]as const){const email=h+'@example.test',password='test-only-password-2026';const created=await admin.auth.admin.createUser({email,password,email_confirm:true,user_metadata:{policy_version:'2026-11-27',handle:h,name}});assert.ifError(created.error);if(c===a)aid=created.data.user!.id;else bid=created.data.user!.id;const r=await c.auth.signInWithPassword({email,password});assert.ifError(r.error);assert.ok(r.data.session)}
  await act(guest,{type:'vote',postId:'t1',side:'agree'},true);
  const tamper=await a.from('profiles').update({role:'admin'}).eq('id',aid);assert.ok(tamper.error);
  await act(a,{type:'moderate',decision:'hide',targetId:'t1'},true);
@@ -27,12 +27,12 @@ test('Supabase auth, RLS, transactional actions, hidden challenge picks, and rea
  await act(b,{type:'follow',handle:ha,enabled:true});assert.ok((await state(a)).notifications.some(n=>n.kind==='follow'));
  await act(b,{type:'report',postId,reason:'Spam'});assert.ifError((await admin.from('profiles').update({role:'admin'}).eq('id',aid)).error);
  s=await state(a);const report=s.moderation!.reports.find(r=>r.post_id===postId)!;
- await act(a,{type:'moderate',decision:'hide',targetId:postId,reportId:report.id});assert.ok(!(await state()).posts.some(p=>p.id===postId));
+ await act(a,{type:'moderate',decision:'hide',targetId:postId,reportId:report.id,note:'Reviewed test report.'});assert.ok(!(await state()).posts.some(p=>p.id===postId));
  await act(a,{type:'moderate',decision:'restore',targetId:postId});assert.ok((await state()).posts.some(p=>p.id===postId));
  await act(b,{type:'block',handle:ha,enabled:true});assert.ok(!(await state(b)).posts.some(p=>p.id===postId));await act(a,{type:'challenge',postId:'t1',handle:hb},true);await act(b,{type:'block',handle:ha,enabled:false});
  const visible=await b.from('posts').select('id').eq('id',postId);assert.ifError(visible.error);assert.equal(visible.data?.length,1,'RLS allows this post after unblock');
  await b.realtime.setAuth((await b.auth.getSession()).data.session!.access_token);
- const channel=b.channel('test-'+suffix);let received=false;channel.on('postgres_changes',{event:'UPDATE',schema:'public',table:'posts',filter:'id=eq.'+postId},()=>{received=true});await new Promise<void>((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('Realtime connection timed out')),10000);channel.subscribe(status=>{if(status==='SUBSCRIBED'){clearTimeout(timer);resolve()}})});
+ const channel=b.channel('test-'+suffix);let received=false;channel.on('postgres_changes',{event:'UPDATE',schema:'public',table:'posts',filter:'id=eq.'+postId},()=>{received=true});await new Promise<void>((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('Realtime database subscription timed out')),10000);channel.on('system',{},payload=>{if(payload.extension==='postgres_changes'&&payload.status==='ok'){clearTimeout(timer);resolve()}});channel.subscribe(status=>{if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'){clearTimeout(timer);reject(Error('Realtime connection failed: '+status))}})});
  await act(a,{type:'vote',postId,side:'agree'});const deadline=Date.now()+8000;while(!received&&Date.now()<deadline)await new Promise(r=>setTimeout(r,100));assert.ok(received,'A vote invalidates the public post through Realtime');await b.removeChannel(channel);
  await act(a,{type:'moderate',decision:'suspend',targetId:bid});await act(b,{type:'vote',postId,side:'agree'},true);const suspended=await b.from('posts').select('id');assert.equal(suspended.data?.length,0);
  await act(a,{type:'moderate',decision:'unsuspend',targetId:bid});await act(b,{type:'read'});assert.ok((await state(b)).notifications.every(n=>n.seen));

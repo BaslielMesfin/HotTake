@@ -1,0 +1,128 @@
+/* Conversations share the page surface; rules mark where the next take begins. */
+.take-card,
+.take-card.has-cover {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
+  margin: 0;
+  padding: 28px 0;
+  overflow: visible;
+}
+
+.take-card:hover {
+  border-color: var(--line);
+}
+
+.take-card h2 {
+  font-size: 25px;
+  line-height: 1.32;
+  letter-spacing: -.35px;
+  margin: 18px 0;
+}
+
+.take-card .argument-previews {
+  gap: 18px;
+}
+
+.take-card .argument-preview,
+.take-card.has-cover .argument-preview {
+  background: transparent;
+  border: 0;
+  border-left: 2px solid #8bbbd84d;
+  border-radius: 0;
+  padding: 2px 0 2px 12px;
+}
+
+.take-card .argument-preview.disagree {
+  border-left-color: #dca0b54d;
+}
+
+.take-card .card-footer {
+  margin-top: 18px;
+}
+
+/* Uploaded images become part of the post rather than a surrounding panel. */
+.take-card .take-cover {
+  position: relative;
+  inset: auto;
+  z-index: auto;
+  display: block;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  max-height: 320px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.take-card.has-cover::before {
+  display: none;
+}
+
+.take-card.has-cover .tag,
+.take-card.has-cover .author small {
+  color: var(--muted);
+}
+
+.take-card.has-cover .card-footer {
+  color: #a7a8ae;
+}
+
+.hero {
+  background: transparent;
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 18px 0 26px;
+  min-height: 0;
+}
+
+.hero::after {
+  display: none;
+}
+
+.hero-label {
+  color: var(--disagree);
+}
+
+.hero h2 {
+  max-width: 100%;
+  line-height: 1.2;
+}
+
+.skeleton-card {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  padding: 26px 0;
+  margin: 0;
+}
+
+@media (max-width: 700px) {
+  .take-card,
+  .take-card.has-cover {
+    padding: 24px 0;
+  }
+
+  .take-card h2 {
+    font-size: 23px;
+  }
+
+  .take-card .argument-previews {
+    gap: 14px;
+  }
+
+  .take-card .argument-preview {
+    padding-left: 10px;
+  }
+
+  .hero {
+    padding: 12px 0 22px;
+  }
+
+  .hero h2 {
+    font-size: 28px;
+    letter-spacing: -.6px;
+  }
+}
