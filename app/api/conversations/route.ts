@@ -26,6 +26,7 @@ async function handle(req:NextRequest){
    if(!types.includes(body.type)||body.conversationId&&!uuid(body.conversationId)||body.userId&&!uuid(body.userId))return json({error:'Invalid conversation action.'},400);
    if(body.members!==undefined&&(!Array.isArray(body.members)||body.members.length>49||!body.members.every(uuid)))return json({error:'Choose up to 49 mutual followers.'},400);
    const action=await db.rpc('conversation_action',{body});if(action.error){if(['P0001','22P02','23514'].includes(action.error.code))return json({error:action.error.code==='P0001'?action.error.message:'Check the message details.'},400);throw action.error}
+   if(body.type==='read')return json({ok:true});
    result=action.data||{};selected=typeof result.conversationId==='string'?result.conversationId:null;
   }
   const state=await db.rpc('conversation_snapshot',{selected,before_cursor:cursor});if(state.error){if(state.error.code==='P0001')return json({error:state.error.message},403);throw state.error}

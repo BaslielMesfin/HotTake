@@ -22,6 +22,7 @@ test('mutual-only chats, private group polls, invites, admin boundaries and hist
   await action(2,{type:'send',conversationId:direct,text:'Intrusion'},true);
   assert.ok((await people[0].client.from('conversation_messages').insert({conversation_id:direct,user_id:ids[0],kind:'text',body:'Bypass'})).error);
   assert.ok((await guest.from('conversation_messages').select('id')).error);
+  const retryId=crypto.randomUUID();await action(0,{type:'send',conversationId:direct,text:'Retry safe',clientId:retryId});await action(0,{type:'send',conversationId:direct,text:'Retry safe',clientId:retryId});assert.equal((await snapshot(0,direct)).selected.messages.filter((m:{id:string})=>m.id===retryId).length,1);
   await follow(0,1,false);await action(0,{type:'send',conversationId:direct,text:'Not mutual anymore'},true);assert.equal((await snapshot(0,direct)).selected.canSend,false);await follow(0,1);
   const posted=await people[0].client.rpc('app_action',{body:{type:'post',text:'Public share '+suffix,category:'Life'}});assert.ifError(posted.error);
   const posts=await people[0].client.rpc('app_snapshot',{options:{query:'Public share '+suffix}});assert.ifError(posts.error);const publicId=posts.data.posts[0].id;

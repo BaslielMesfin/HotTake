@@ -36,3 +36,7 @@ npm run test:e2e
 ```
 
 These suites use disposable local fixtures and refuse hosted Supabase URLs. Browser tests cover desktop/mobile JPEG posting, welcome choices, gradient avatars, take sharing, direct messages, group invitations, voting and admin actions. Database tests additionally cover outsider access, denied direct writes, blocked/unfollowed accounts, vote changes, history pagination and group ownership transfer.
+
+## Responsiveness
+
+Search waits 300 ms after typing, retains focus and existing content, cancels obsolete requests, and prevents loading more pages against an outdated query. Background feed updates keep the current screen mounted. Chats render outgoing text immediately with Sending or Retry status, use stable client IDs to prevent duplicate retries, retain drafts during incoming updates, and refresh the newest messages without re-fetching loaded history. Read receipts return a small acknowledgement and do not trigger membership-update refresh loops. Incoming messages use authenticated Realtime with a 15-second fallback when needed. Activity includes current follower profiles and Follow back actions.
