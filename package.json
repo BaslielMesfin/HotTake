@@ -26,7 +26,8 @@
     "deploy:check": "node scripts/deploy-check.mjs",
     "launch:check": "node scripts/launch-check.mjs",
     "media:backup": "node scripts/media-backup.mjs",
-    "test:conversations": "node --import tsx --test tests/conversations.integration.ts"
+    "test:conversations": "node --import tsx --test tests/conversations.integration.ts",
+    "test:connections": "node --import tsx --test tests/connections.integration.ts"
   },
   "dependencies": {
     "@supabase/ssr": "latest",

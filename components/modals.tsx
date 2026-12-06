@@ -4,11 +4,13 @@ import {useApp} from './app-context';
 import {Icon} from './icons';
 import {motion} from '@/lib/motion';
 import {drawShareCard} from '@/lib/share-card';
+import ConnectionList from './connection-list';
 import AccountForm from './account-form';
 import {PostForm,ProfileForm,BackgroundForm,WelcomeForm} from './editor-forms';
 export default function AppModal(){const{modal,setModal,act,busy}=useApp();const dismiss=()=>{if(busy)return;if(modal?.type==='welcome')void act({type:'finish-profile',skip:true}).then(ok=>{if(ok)setModal(null)});else setModal(null)};const ref=useRef<HTMLDialogElement>(null);useEffect(()=>{const el=ref.current;if(!el)return;if(modal){if(!el.open)el.showModal();motion(el,[{opacity:0,transform:'translateY(18px) scale(.97)'},{opacity:1,transform:'translateY(0) scale(1)'}],{duration:320})}else if(el.open)el.close()},[modal?.type,modal?.postId,modal]);return <dialog ref={ref} id="modal" onCancel={e=>{e.preventDefault();dismiss()}} onClick={e=>{if(e.target===e.currentTarget){const r=e.currentTarget.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dismiss()}}}>{modal&&<ModalContents key={modal.type+modal.postId+modal.replyId+modal.email}/>}</dialog>}
 function Header({title}:{title:string}){const{setModal}=useApp();return <div className="modal-header"><h2>{title}</h2><button type="button" className="circle" aria-label="Close" onClick={()=>setModal(null)}><Icon name="cross"/></button></div>}
 function ModalContents(){const{modal,state,setModal,act,navigate,toast,busy}=useApp();if(!modal)return null;
+ if(modal.type==='followers'||modal.type==='following')return <ConnectionList/>;
  if(modal.type==='share')return <ShareCard/>;
  if(modal.type==='welcome')return <WelcomeForm/>;
  if(['login','signup','recover','reset','verify-email','delete-account'].includes(modal.type))return <AccountForm/>;

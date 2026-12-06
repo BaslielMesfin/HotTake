@@ -48,3 +48,9 @@ Profiles use the account’s own photo as a clear full-width backdrop with a gla
 In-app Back restores the prior screen, feed filters, loaded pages and scroll position. Opening an activity item marks only that notification read. Activity is grouped by date and labeled by type. Chat history has date separators, Sent/Sending/Retry states and a New messages button while reading older messages.
 
 Unfinished take text, topic and uploaded-photo paths, plus per-conversation text/private-take drafts, are stored in this browser tab’s session storage under the account ID. They survive screen changes and refreshes in that tab, clear after successful posting/sending or explicit discard, and clear on sign-out. Drafts are not synced between devices; closing the tab clears this storage. Unused retained uploads can remain until account deletion unless explicitly discarded.
+
+## Profile connections and compact framing
+
+The profile stats are Takes, Followers and Following. Followers/Following open a paginated list (50 accounts per page), with profile links and follow controls. The public list API omits suspended accounts and profiles blocked by the viewer. Unfollowing from your own Following list removes that row immediately.
+
+The centered photo has a shorter header and fades into the profile surface at the bottom of the action row. The photo boundary is measured from the rendered buttons so it stays aligned after resizing. Mobile navigation is 54 pixels high and positioned above the browser’s reported bottom safe area; content padding leaves room for it. Page/content entrance animations remain disabled.
