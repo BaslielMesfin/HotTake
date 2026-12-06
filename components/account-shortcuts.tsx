@@ -1,0 +1,5 @@
+'use client';
+import {useApp} from './app-context';
+import {Icon} from './icons';
+import type {Page} from '@/lib/types';
+export default function AccountShortcuts(){const{state,navigate,page:currentPage}=useApp(),unread=state.notifications.filter(n=>!n.seen).length;const links:Array<[Page,string,string]>=[['activity','heart','Activity'],['people','group','People'],['saved','bookmark','Saved takes'],['challenges','chat','Challenges'],['settings','settings','Account']];return <nav className="account-shortcuts" aria-label="Community">{links.filter(([page])=>page!==currentPage).map(([page,icon,label])=><button key={page} aria-label={label} aria-describedby={page==='activity'&&unread>0?'activity-unread-count':undefined} onClick={()=>navigate(page)}><Icon name={icon}/><span>{label}</span>{page==='activity'&&unread>0&&<span className="count-badge" id="activity-unread-count" aria-label={unread+' unread notifications'}>{unread>99?'99+':unread}</span>}<Icon name="chevron"/></button>)}{state.user?.role==='admin'&&<button onClick={()=>navigate('moderation')}><Icon name="shield"/><span>Review</span><Icon name="chevron"/></button>}</nav>}

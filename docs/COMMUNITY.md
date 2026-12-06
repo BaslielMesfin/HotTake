@@ -40,3 +40,11 @@ These suites use disposable local fixtures and refuse hosted Supabase URLs. Brow
 ## Responsiveness
 
 Search waits 300 ms after typing, retains focus and existing content, cancels obsolete requests, and prevents loading more pages against an outdated query. Background feed updates keep the current screen mounted. Chats render outgoing text immediately with Sending or Retry status, use stable client IDs to prevent duplicate retries, retain drafts during incoming updates, and refresh the newest messages without re-fetching loaded history. Read receipts return a small acknowledgement and do not trigger membership-update refresh loops. Incoming messages use authenticated Realtime with a 15-second fallback when needed. Activity includes current follower profiles and Follow back actions.
+
+## Profile and navigation polish
+
+Profiles use the account’s own photo as a clear full-width backdrop with a glass overlay; accounts without a usable photo retain their personal gradient. Icon-labeled account shortcuts provide Activity, People, Saved takes, Challenges and Account, with unread activity counts. Background loading uses a fixed 24-pixel indicator; account details reserve their space.
+
+In-app Back restores the prior screen, feed filters, loaded pages and scroll position. Opening an activity item marks only that notification read. Activity is grouped by date and labeled by type. Chat history has date separators, Sent/Sending/Retry states and a New messages button while reading older messages.
+
+Unfinished take text, topic and uploaded-photo paths, plus per-conversation text/private-take drafts, are stored in this browser tab’s session storage under the account ID. They survive screen changes and refreshes in that tab, clear after successful posting/sending or explicit discard, and clear on sign-out. Drafts are not synced between devices; closing the tab clears this storage. Unused retained uploads can remain until account deletion unless explicitly discarded.

@@ -13,7 +13,8 @@ HotTakes is a social app built around bold opinions and readable debates. People
 - **Better arguments:** helpful votes, top-reply previews, and “This changed my mind” credits.
 - **Social interaction:** editable profiles and photo uploads, reposts, follows, saved takes, friend challenges, and an activity inbox.
 - **Private conversations:** messages and shared takes between mutual followers; private groups with admins, direct additions, expiring invitation links and group-only Agree/Disagree polls.
-- **Personal profiles:** choose a name and handle after Google sign-in; use a Google/uploaded photo or a stable personal gradient.
+- **Personal profiles:** choose a name and handle after Google sign-in; display your Google/uploaded photo in a glass profile header, or use a stable personal gradient. Icon shortcuts link to account actions and unread activity.
+- **Everyday polish:** tab-local take/chat drafts, return-to-feed scroll restoration, individually read notifications, chat date separators and a new-message jump button.
 - **Photo takes:** optional uploaded photos displayed inline in a borderless feed.
 - **Shareable debates:** direct links with social preview images, photo-bearing square/story PNG cards, and photo previews in chat shares.
 - **Take of the Day:** a daily selection from recent, moderator-approved takes.
