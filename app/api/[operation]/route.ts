@@ -3,11 +3,13 @@ import {supabaseServer} from '@/lib/supabase-server';
 import {accountApi} from '@/lib/account-api';
 import {pageCursor,viewOptions} from '@/lib/view-options';
 import {recordError} from '@/lib/monitoring';
+import {requestTiming} from '@/lib/request-timing';
 export const dynamic='force-dynamic';
-const json=(data:unknown,status=200)=>NextResponse.json(data,{status,headers:{'Cache-Control':'no-store'}});
 export async function GET(req:NextRequest,{params}:{params:Promise<{operation:string}>}){return handle(req,(await params).operation)}
 export async function POST(req:NextRequest,{params}:{params:Promise<{operation:string}>}){const{operation}=await params;if(operation==='login'||operation==='signup')return accountApi(req,operation);return handle(req,operation)}
 async function handle(req:NextRequest,operation:string){
+ const timing=requestTiming();
+ const json=(data:unknown,status=200)=>NextResponse.json(data,{status,headers:{'Cache-Control':'no-store','Server-Timing':timing.header()}});
  try{
   if(!['state','action','logout','replies'].includes(operation))return json({error:'Not found.'},404);
   if((req.method==='GET')!==['state','replies'].includes(operation))return json({error:'Method not allowed.'},405);
@@ -30,7 +32,7 @@ async function handle(req:NextRequest,operation:string){
    const {view:_,...action}=body;const {error}=await db.rpc('app_action',{body:action});
    if(error){if(error.code==='P0001')return json({error:error.message},error.message.includes('Moderator')||error.message.includes('own take')?403:400);if(error.code==='23505')return json({error:'That value is already in use.'},400);throw error}
   }
-  let {data,error}=await db.rpc('app_snapshot',{options:operation==='logout'?{}:view});
+  let {data,error}=await timing.measure('snapshot',()=>db.rpc('app_snapshot',{options:operation==='logout'?{}:view}));
   if(error?.message==='Account suspended.'){
    await db.auth.signOut({scope:'local'});if(operation==='action')return json({error:'Account suspended.'},403);
    const anonymous=await db.rpc('app_snapshot',{options:view});data=anonymous.data;error=anonymous.error;

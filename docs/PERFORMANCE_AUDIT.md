@@ -143,3 +143,19 @@ The first follow-up live benchmark confirmed one initial state request in all fi
 The navigation now uses the same precomputed refraction pixels and CSS grid positioning, removing its canvas generation and synchronous startup geometry reads. Button-triggered lens motion remains. Nine desktop/mobile browser checks pass; the desktop-only skip covers the hidden mobile lens. The profile, centered create button, refraction and resizing behavior are retained.
 
 Next batch: complete private-group isolation checks, optimize chat snapshot/send behavior, then add complete people search, older-inbox pagination and conversation controls. The initial audit findings are not all fixed by these first performance changes.
+
+## Chat delivery and private-group event batch
+
+- Ordinary text sends use small, authoritative acknowledgments rather than a complete conversation snapshot. This is opt-in so older open browser tabs retain their expected response contract.
+- Up to ten outgoing messages can queue while a request is pending. Text appears immediately; retries keep the same client ID. Acknowledgments preserve older loaded history and cannot replace a newer inbox preview with older content.
+- Authorized incoming text updates the selected thread and inbox directly. Timestamp-only conversation events do not reload the snapshot. Polling is a fallback when Realtime is disconnected; reconnect and focus still reconcile state.
+- Account changes remount Chat to discard the previous account's in-memory conversation state.
+- Membership rows are removed from the Realtime publication. A separate, row-protected signal table notifies affected accounts about membership/role changes. Its primary key does not reveal a group/user relationship.
+
+Verification: 24 app tests, the existing conversation integration suite, compact-send HTTP integration, release-readiness integration, and four rapid-send/retry desktop/mobile checks pass. The local Realtime privacy test includes a positive member control: the member receives permitted messages and signals, the outsider receives neither, and removal immediately prevents subsequent message delivery and snapshot access. Publication metadata confirms that only the signal table, not membership rows, is published. These local results are not a measurement of real-phone production delivery time.
+
+The live loading target remains open: follow-up timings after the navigation change were still slow and variable under throttling (about 20-21 s on the three mobile samples). Do not infer a speedup from the download reduction or code changes alone. Current production routing also places functions in `iad1` while the verified database region is `eu-north-1`; co-location and server timing are the next performance checks.
+
+The next deployment pins the single function region to Stockholm (`arn1`), matching the database's verified `eu-north-1` region. The original install/build commands and framework settings remain intact. Static resources continue to use Vercel's CDN. Feed responses expose aggregate `Server-Timing` durations to separate database/authentication work from network and rendering delays; no account IDs or message text enter these headers. Region guidance: [Vercel function regions](https://vercel.com/docs/functions/configuring-functions/region), [region codes](https://vercel.com/docs/regions).
+
+Deployment status: the chat and private-membership batch above is tested locally but not yet deployed. Supabase returned HostedMutationConsentRequiredError and requires explicit confirmation before applying migration 202612120001 to production. Nothing was changed by that attempted production command. The function-region and feed-timing changes can deploy independently; chat timing ships with the pending chat batch.
