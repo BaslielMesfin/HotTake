@@ -1,0 +1,107 @@
+/* Feed typography and touch targets */
+.brand h1,.brand span{font:inherit;margin:0;letter-spacing:inherit}
+.brand h1{background:linear-gradient(105deg,#b96682 5%,#df8797 50%,#ffb2ac 95%);background-clip:text;color:transparent}
+.layout .sidebar .brand{width:max-content}
+.layout .sidebar .nav{margin-top:36px}
+.layout .feed-heading{margin-bottom:6px}
+.layout main .tabs{margin-top:4px;gap:clamp(15px,5vw,32px)}
+.layout main .tabs button{padding:13px 0 12px;min-height:44px}
+.layout main .tabs button:not(.active){color:#b9bac2}
+.layout main .chips{padding:14px 0 6px}
+.chip{min-height:36px}
+.take-card .author{font-size:15px}
+.take-card .author small,.take-card .tag{color:#b7b8be;font-weight:400}
+.take-card .card-header>div{min-width:0;overflow-wrap:anywhere}
+.take-card .card-header .more{width:44px;min-width:44px;height:44px;margin-right:-10px}
+.close-split{color:#edafbc}
+.take-card .take-title{display:block;text-align:left;padding:0;font:inherit;letter-spacing:inherit;overflow-wrap:anywhere;width:100%;text-wrap:pretty}
+.take-card .argument-preview{display:flex;flex-direction:column;justify-content:flex-start}
+.take-card .argument-label{width:100%;align-items:baseline;font-size:13px}
+.argument-label .argument-byline{opacity:1;display:flex;align-items:baseline;gap:8px;min-width:0}
+.argument-byline small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#bcbec5}
+.argument-label>span:last-child{white-space:nowrap}
+.take-card .argument-preview p{margin:4px 0 0;color:#e0e0e4;line-height:1.43;-webkit-line-clamp:3}
+.take-card .card-footer{margin-top:11px;gap:10px;color:#bcbec6}
+.take-card .card-footer button{min-width:44px;min-height:44px;justify-content:center;gap:6px}
+.take-card .card-footer .save{margin-right:-10px}
+.take-card .card-footer svg{width:19px;height:19px}
+.take-card .card-footer .saved svg{fill:currentColor}
+.take-card .card-footer .reposted{color:#9ed3ee}
+.take-card .card-footer button:disabled{opacity:.5}
+.layout .take-card{padding-bottom:12px}
+.take-card .vote[aria-pressed=true]{outline:2px solid var(--agree);outline-offset:2px}
+.take-card .vote.disagree[aria-pressed=true]{outline-color:var(--disagree)}
+.take-card .vote:focus-visible{outline:2px solid white;outline-offset:3px}
+.clear-feed{display:block;margin:12px auto 0}
+.new-takes{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;translate:-50% 0;z-index:8;display:flex;align-items:center;gap:8px;padding:11px 18px;border-radius:30px;background:#81364f;color:white;border:1px solid #db90a365;font-weight:600}
+.new-takes svg{width:16px;height:16px}
+.rail .rail-panel{padding:22px 0 12px}
+.rail .rail-title{margin:0 0 10px}
+.rail .rail-debate{width:100%;text-align:left;padding:11px 0;display:grid;gap:7px}
+.rail-debate strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-weight:500;font-size:15px;line-height:1.4;overflow-wrap:anywhere}
+.rail-debate span{font-size:13px;color:#aeadb4}
+.rail-debate b{color:var(--agree)}
+.rail-debate b+b{color:var(--disagree)}
+.rail-debate small{font-size:12px;margin-left:8px}
+.rail .trend{margin:0;padding:10px 0;overflow-wrap:anywhere}
+.rail .trend>div{min-width:0}
+.rail .policy-links{margin-top:18px}
+.notification-target time{display:block;color:#bfc0c7;font-size:12px;margin-top:4px}
+.notification-target .notice-icon{display:grid;place-items:center;border-radius:50%;width:40px;height:40px;flex-shrink:0;color:#efa9bc;background:#38212a}
+.notification-target .notice-icon svg{width:19px;height:19px}
+.notification-target>span:last-child{min-width:0;overflow-wrap:anywhere}
+.notification-row.unread{border-left:3px solid #e294a9}
+.profile-tile footer span{display:flex;gap:5px;align-items:center}
+.profile-post-tabs button,.profile-stats button{min-height:44px}
+.profile-post-tabs button[aria-pressed=true]{font-weight:600}
+.layout :is(button,a){scroll-margin-block:16px 100px}
+@media(min-width:701px){
+ .layout .feed-heading h1{display:none}
+ .layout .feed-heading{justify-content:flex-end}
+ .layout .account-bar{margin-bottom:12px}
+}
+@media(min-width:1181px){.layout .feed-heading{display:none}}
+@media(max-width:700px){
+ .layout .take-card h2{margin:13px 0 16px;font-size:22px;letter-spacing:-.4px}
+ .layout .take-card .argument-previews{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:15px}
+ .layout .take-card .argument-preview p{font-size:14px;-webkit-line-clamp:3}
+ .layout .take-card .card-footer{gap:4px;justify-content:space-between;font-size:12px}
+ .layout .take-card .card-footer .save{margin-left:0}
+ .layout .take-card{padding-top:19px}
+ .layout main .tabs{justify-content:space-between;gap:12px}
+ .layout main .tabs button{font-size:14px}
+}
+@media(max-width:360px){
+ .layout .take-card .card-footer{gap:2px}
+ .layout .take-card .card-footer button{min-width:38px}
+ .layout main .tabs button{font-size:13px}
+}
+@media(hover:hover){
+ .rail-debate:hover strong,.take-title:hover,.argument-preview:hover p,.card-footer button:enabled:hover{color:#fff}
+ .take-card .argument-preview:hover{border-left-color:var(--agree)}
+ .take-card .argument-preview.disagree:hover{border-left-color:var(--disagree)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .card-footer button svg,.take-card .argument-preview,.profile-tile,.profile-stats button{transition:transform 160ms ease,color 160ms ease,border-color 160ms ease}
+ .card-footer button:active svg{transform:scale(.88)}
+ .card-footer button[aria-pressed=true] svg{transform:scale(1.08)}
+ .card-footer .reposted svg{transform:rotate(180deg)}
+}
+
+/* Defer layout and painting for distant takes, retaining measured height on return. */
+@supports (content-visibility:auto){
+ main > .take-card:nth-of-type(n+5){content-visibility:auto;contain-intrinsic-block-size:auto 440px}
+ main > .take-card.has-cover:nth-of-type(n+5){contain-intrinsic-block-size:auto 700px}
+}
+@media(min-width:701px) and (max-width:1180px){
+ .layout main:has(.feed-heading) .tabs{padding-right:50px}
+ .layout .feed-heading{float:right;margin:0}
+ .layout main:has(.feed-heading) .chips{clear:both}
+}
+@media(max-width:700px){
+ .layout .chips{mask-image:linear-gradient(to right,#000 95%,transparent);padding-right:20px}
+}
+
+.notice-filters{display:flex;gap:8px;margin:10px 0 18px}
+.notice-filters button[aria-pressed=true]{background:#f4f2ef;color:#161617}
+.layout .notification-target time{font-variant-numeric:tabular-nums}

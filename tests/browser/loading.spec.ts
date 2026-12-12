@@ -16,7 +16,7 @@ async function realtime(page:Page){
    }else if(event==='heartbeat'||event==='phx_leave')ws.send(JSON.stringify([jr,ref,t,'phx_reply',{status:'ok',response:{}}]));
   });
  });
- return {joins:()=>joins,reconnect:()=>socket!.send(JSON.stringify([joinRef,null,topic,'phx_error',{}]))};
+ return {joins:()=>joins,insert:()=>socket!.send(JSON.stringify([joinRef,null,topic,'postgres_changes',{ids:[1],data:{schema:'public',table:'posts',type:'INSERT',commit_timestamp:new Date().toISOString(),columns:[],record:{id:'new-post',category:'Life'},old_record:{}}}])),reconnect:()=>socket!.send(JSON.stringify([joinRef,null,topic,'phx_error',{}]))};
 }
 
 test('first subscription does not reload the feed; reconnect still catches up',async({page})=>{
@@ -123,4 +123,47 @@ test('independent votes survive reverse response order',async({page})=>{
  await expect(first).toHaveAttribute('aria-busy','false');
  await expect(first).toHaveAttribute('aria-pressed','true');
  await expect(second).toHaveAttribute('aria-pressed','true');
+});
+
+test('feed holds incoming takes while reading, and titles open the debate',async({page,isMobile})=>{
+ const live=await realtime(page);
+ let calls=0;
+ const posts=Array.from({length:10},(_,i)=>({...take,id:'demo-'+i,text:'A debate about music '+i,
+  replies:[{id:'r'+i,name:'Avery',text:'This argument should have room to breathe.',side:'agree',userId:person.id,likes:7,convinced:0}]}));
+ await page.route('**/api/state?**',route=>{
+  calls++;
+  return route.fulfill({json:{...snapshot,posts:calls===1?posts:[{...take,text:'A new debate'},...posts]}});
+ });
+ await page.goto('/');
+ await expect.poll(live.joins).toBe(1);
+ const previews=page.locator('.argument-previews').first();
+ await expect(previews).toBeVisible();
+ expect(await previews.evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length)).toBe(isMobile?1:2);
+ await page.evaluate(()=>window.scrollTo(0,600));
+ live.insert();
+ const show=page.getByRole('button',{name:'New takes'});
+ await expect(show).toBeVisible();
+ expect(calls).toBe(1);
+ expect(await page.evaluate(()=>scrollY)).toBeGreaterThan(500);
+ await show.click();
+ const title=page.locator('.take-title').first();
+ await expect(title).toHaveText('A new debate');
+ await title.click();
+ await expect(page.getByRole('heading',{name:'The debate'})).toBeVisible();
+ await page.getByRole('button',{name:'Back',exact:true}).click();
+ const first=page.getByRole('tab',{name:'For you'});
+ await first.focus();await first.press('ArrowRight');
+ await expect(page.getByRole('tab',{name:'Following'})).toHaveAttribute('aria-selected','true');
+});
+
+test('retry restores a failed feed without a document reload',async({page})=>{
+ await realtime(page);
+ let calls=0;
+ await page.route('**/api/state?**',route=>route.fulfill(++calls===1?{status:503,json:{error:'Temporary error'}}:{json:snapshot}));
+ await page.goto('/');
+ await expect(page.getByRole('main').getByRole('alert')).toHaveText('Temporary error');
+ await page.evaluate(()=>document.body.dataset.probe='mounted');
+ await page.getByRole('button',{name:'Try again'}).click();
+ await expect(page.locator('.take-title')).toHaveText(take.text);
+ await expect(page.locator('body')).toHaveAttribute('data-probe','mounted');
 });
