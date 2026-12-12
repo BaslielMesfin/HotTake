@@ -13,6 +13,10 @@ test('health, diagnostics origin checks and invalid pagination fail safely',{tim
   const snapshot=await fetch(base+'/api/state');assert.equal(snapshot.status,200);assert.match(snapshot.headers.get('server-timing')||'',/snapshot;dur=[\d.]+, total;dur=[\d.]+/);
   const chat=await fetch(base+'/api/conversations');assert.equal(chat.status,401);assert.match(chat.headers.get('server-timing')||'',/auth;dur=[\d.]+, total;dur=[\d.]+/);
   async function diagnostic(body:string,origin=base,contentType='application/json'){return fetch(base+'/api/diagnostics',{method:'POST',headers:{Origin:origin,'Content-Type':contentType},body})}
+  assert.equal((await diagnostic(JSON.stringify({kind:'first-take',ms:1120,mobile:true}))).status,204);
+  assert.equal((await diagnostic(JSON.stringify({kind:'first-take',ms:-5,mobile:true}))).status,400);
+  assert.equal((await fetch(base+'/api/people?q=abc')).status,200);
+  assert.equal((await fetch(base+'/api/people?q=abc&after=bad')).status,400);
   const accepted=await diagnostic(JSON.stringify({kind:'runtime'}));assert.equal(accepted.status,200);const data=await accepted.json();assert.match(data.reference,/^[a-f0-9-]{36}$/);assert.deepEqual(Object.keys(data),['reference']);
   assert.equal((await diagnostic('{"kind":"runtime"}','https://other.example')).status,403);
   assert.equal((await diagnostic('{"kind":"runtime","secret":"'+'x'.repeat(200)+'"}')).status,413);

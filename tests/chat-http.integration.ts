@@ -11,6 +11,12 @@ test('compact send acknowledgments are authoritative, retry-safe and compatible 
   assert.ifError((await admin.from('follows').insert([{user_id:ids[0],target_id:ids[1]},{user_id:ids[1],target_id:ids[0]}])).error);
   await api('/api/account/login',{identifier:'httpchat_'+suffix+'_0',password});
   const {conversationId}=await api('/api/conversations',{type:'start-direct',userId:ids[1]}),id=crypto.randomUUID();
+  const setting={type:'mute',conversationId,enabled:true};
+  const muted=await api('/api/conversations',setting);
+  assert.equal(muted.snapshot.selected.muted,true);
+  assert.equal(muted.snapshot.rooms[0].muted,true);
+  assert.equal((await api('/api/conversations',{...setting,enabled:false})).snapshot.selected.muted,false);
+  await api('/api/conversations',{...setting,conversationId:crypto.randomUUID()},403);
   const body={type:'send',conversationId,text:'Compact message',clientId:id,response:'message'};
   const first=await api('/api/conversations',body),retry=await api('/api/conversations',body);
   assert.equal(first.snapshot,undefined);assert.equal(first.message.id,id);assert.equal(first.message.text,body.text);assert.equal(first.message.userId,ids[0]);assert.equal(retry.message.createdAt,first.message.createdAt);

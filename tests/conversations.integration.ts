@@ -13,6 +13,22 @@ test('mutual-only chats, private group polls, invites, admin boundaries and hist
  async function follow(a:number,b:number,enabled=true){const result=await people[a].client.rpc('app_action',{body:{type:'follow',handle:'convo_'+suffix+'_'+b,enabled}});assert.ifError(result.error)}
  try{
   for(let i=0;i<4;i++){const handle='convo_'+suffix+'_'+i,email=handle+'@example.test',created=await admin.auth.admin.createUser({email,password,email_confirm:true,user_metadata:{handle,name:'Conversation '+i}});assert.ifError(created.error);const id=created.data.user!.id;ids.push(id);const client=createClient(url,process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,options);assert.ifError((await client.auth.signInWithPassword({email,password})).error);people.push({id,client})}
+  const rooms=Array.from({length:53},()=>({id:crypto.randomUUID(),kind:'group',name:'Paging fixture',created_by:ids[0]}));
+  try{
+   assert.ifError((await admin.from('conversations').insert(rooms)).error);
+   assert.ifError((await admin.from('conversation_members').insert(rooms.flatMap((r,i)=>(i?[ids[0]]:ids.slice(0,2)).map(user_id=>({conversation_id:r.id,user_id}))))).error);
+   const args={room_id:rooms[0].id,enabled:true};
+   assert.ifError((await people[0].client.rpc('mute_conversation',args)).error);
+   assert.ok((await people[2].client.rpc('mute_conversation',args)).error);
+   const first=await people[0].client.rpc('conversation_snapshot',{});assert.ifError(first.error);
+   assert.equal(first.data.rooms.length,50);
+   const next=await people[0].client.rpc('conversation_snapshot',{before_cursor:first.data.inboxCursor});
+   assert.ifError(next.error);assert.equal(next.data.rooms.length,3);assert.ok(!next.data.inboxCursor);
+   const all=[...first.data.rooms,...next.data.rooms];
+   assert.equal(new Set(all.map(r=>r.id)).size,53);
+   assert.equal(all.filter(r=>r.muted).length,1);
+   assert.equal((await people[1].client.rpc('conversation_snapshot',{})).data.rooms[0].muted,false);
+  }finally{assert.ifError((await admin.from('conversations').delete().in('id',rooms.map(r=>r.id))).error)}
   await follow(0,1);await follow(1,0);
   const activity=await people[0].client.rpc('app_snapshot',{options:{}});assert.ifError(activity.error);const notice=activity.data.notifications.find((n:{kind:string})=>n.kind==='follow');assert.ok(notice);assert.equal(notice.actor.id,people[1].id);assert.ifError((await people[2].client.rpc('app_action',{body:{type:'read-notification',targetId:notice.id}})).error);assert.equal((await admin.from('notifications').select('seen').eq('id',notice.id).single()).data?.seen,false);assert.ifError((await people[0].client.rpc('app_action',{body:{type:'read-notification',targetId:notice.id}})).error);assert.equal((await admin.from('notifications').select('seen').eq('id',notice.id).single()).data?.seen,true);
   await action(0,{type:'start-direct',userId:ids[2]},true);

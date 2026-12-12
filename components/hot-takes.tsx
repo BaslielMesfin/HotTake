@@ -19,13 +19,26 @@ const Profile=dynamic(()=>import('./profile'),{loading:ScreenLoading});
 const Chats=dynamic(()=>import('./chats'),{loading:ScreenLoading});
 const SocialPages=dynamic(()=>import('./social-pages'),{loading:ScreenLoading});
 const AppModal=dynamic(()=>import('./modals'),{loading:ScreenLoading});
-async function request(op:string,body?:Record<string,unknown>,view?:ViewOptions,signal?:AbortSignal):Promise<AppState>{const suffix=!body&&view?'?view='+encodeURIComponent(JSON.stringify(view)):'';const response=await fetch('/api/'+op+suffix,{method:body?'POST':'GET',headers:body?{'Content-Type':'application/json'}:undefined,body:body?JSON.stringify(body):undefined,cache:'no-store',signal:signal?AbortSignal.any([signal,AbortSignal.timeout(15000)]):AbortSignal.timeout(15000)});let data;try{data=await response.json()}catch{throw new Error('Server unavailable. Please refresh.')}if(!response.ok)throw new Error((data.error||'Request failed.')+(data.reference?' Reference: '+data.reference:''));return data}
+declare global { interface Window {hotTakesFirst?:{url:string;response:Promise<Response|null>}} }
+async function request(op:string,body?:Record<string,unknown>,view?:ViewOptions,signal?:AbortSignal):Promise<AppState>{const suffix=!body&&view?'?view='+encodeURIComponent(JSON.stringify(view)):'';const url='/api/'+op+suffix;
+ const early=window.hotTakesFirst;delete window.hotTakesFirst;
+ const response=(early?.url===url?await early.response:null)??await fetch(url,{method:body?'POST':'GET',headers:body?{'Content-Type':'application/json'}:undefined,body:body?JSON.stringify(body):undefined,cache:'no-store',signal:signal?AbortSignal.any([signal,AbortSignal.timeout(15000)]):AbortSignal.timeout(15000)});let data;try{data=await response.json()}catch{throw new Error('Server unavailable. Please refresh.')}if(!response.ok)throw new Error((data.error||'Request failed.')+(data.reference?' Reference: '+data.reference:''));return data}
 export default function HotTakes({initialTake}:{initialTake?:string}){
  const[state,setState]=useState<AppState>(emptyState),[page,setPage]=useState<Page>(initialTake?'detail':'feed'),[tab,setTab]=useState<FeedTab>('For you'),[category,setCategory]=useState('All takes'),[query,setQuery]=useState(''),[searchQuery,setSearchQuery]=useState(''),[camp,setCamp]=useState<Side>('agree'),[profile,setProfile]=useState('me'),[selected,setSelected]=useState(initialTake||''),[modal,setModal]=useState<ModalState|null>(null),[busy,setBusy]=useState(false),[loaded,setLoaded]=useState(false),[error,setError]=useState(''),[message,setMessage]=useState(''),[profileMode,setProfileMode]=useState<'takes'|'reposts'>('takes'),[fetching,setFetching]=useState(false),[loadingMore,setLoadingMore]=useState(false),[feedError,setFeedError]=useState(''),[offline,setOffline]=useState(false),[actionError,setActionError]=useState(''),[chatTarget,setChatTarget]=useState(''),[sharedTake,setSharedTake]=useState<Take|null>(null),[inviteToken,setInviteToken]=useState('');
  useEffect(()=>{const timer=setTimeout(()=>setSearchQuery(query),300);return()=>clearTimeout(timer)},[query]);
  const view=useMemo<ViewOptions>(()=>({scope:page==='detail'?'detail':page==='profile'?'profile':page==='saved'?'saved':page==='explore'?'explore':'feed',sort:page==='feed'?tab:page==='explore'?'Trending':'Newest',category:page==='feed'?category:'All takes',query:page==='feed'||page==='explore'?searchQuery:'',postId:page==='detail'?selected:undefined,handle:page==='profile'?(profile==='me'?state.user?.handle||'':profile):undefined,profileMode:page==='profile'?profileMode:undefined}),[page,tab,category,searchQuery,selected,profile,state.user?.handle,profileMode]);
  const viewKey=JSON.stringify(view),viewRef=useRef(view),requestGeneration=useRef(0),stateRef=useRef(state),morePending=useRef(false),renderedViewKey=useRef(''),pageAbort=useRef<AbortController|null>(null);viewRef.current=view;stateRef.current=state;const activePage=useRef(page);activePage.current=page;
  const trail=useRef<Array<{page:Page;tab:FeedTab;category:string;query:string;profile:string;profileMode:'takes'|'reposts';selected:string;y:number;snapshot:AppState;key:string}>>([]),restoring=useRef<number|null>(null),restorePages=useRef(1);
+ useEffect(()=>{
+  if(!loaded||!state.posts.length||performance.getEntriesByName('first-take').length)return;
+  const frame=requestAnimationFrame(()=>{const ms=Math.round(performance.now());
+   performance.measure('first-take',{start:0,end:ms});
+   if(process.env.NEXT_PUBLIC_ERROR_REPORTING==='true'&&ms<120000&&Math.random()<0.1){
+    void fetch('/api/diagnostics',{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json'},
+     body:JSON.stringify({kind:'first-take',ms,mobile:matchMedia('(max-width: 760px)').matches})}).catch(()=>{});
+   }});
+  return()=>cancelAnimationFrame(frame);
+ },[loaded,state.posts.length]);
  const remember=()=>{trail.current.push({page,tab,category,query,profile,profileMode,selected,y:window.scrollY,snapshot:stateRef.current,key:renderedViewKey.current});if(trail.current.length>20)trail.current.shift()};
  const root=useRef<HTMLDivElement>(null),pending=useRef(false),toastTimer=useRef<ReturnType<typeof setTimeout>|null>(null),interaction=useRef({modal:false,busy:false});interaction.current={modal:!!modal,busy};
  const toast=useCallback((s:string)=>{setMessage(s);if(toastTimer.current)clearTimeout(toastTimer.current);toastTimer.current=setTimeout(()=>setMessage(''),3000)},[]);
@@ -51,7 +64,25 @@ export default function HotTakes({initialTake}:{initialTake?:string}){
  const sendTakeToChat=(take:Take)=>{setSharedTake(take);setModal(null);openChats()};
  const openTake=(id:string,side?:Side)=>{remember();if(side)setCamp(side);setSelected(id);setPage('detail');history.replaceState(null,'','/#take/'+encodeURIComponent(id));window.scrollTo(0,0)};
  const openProfile=(handle:string)=>{remember();setProfile(handle);setProfileMode('takes');setPage('profile');setSelected('');history.replaceState(null,'','/');window.scrollTo(0,0)};
- const act=async(body:Action)=>{if(!requireAccount()||pending.current)return false;pending.current=true;setBusy(true);setActionError('');try{const next=await request('action',{...body,view:viewRef.current});if(body.postId){let changed=next.posts.find(p=>p.id===body.postId);if(!changed&&body.type!=='delete'&&!(body.type==='save'&&!body.enabled)){const detail=await request('state',undefined,{scope:'detail',postId:body.postId});changed=detail.posts[0]}setState(prev=>({...next,pageInfo:prev.pageInfo,posts:prev.posts.flatMap(p=>p.id===body.postId?changed?[changed]:[]:[p])}))}else setState(next);return true}catch(e){setActionError((e as Error).message);toast((e as Error).message);return false}finally{pending.current=false;setBusy(false)}};
+ const voting=useRef(new Set<string>());
+ const act=async(body:Action)=>{
+  if(!requireAccount())return false;
+  // Votes on different takes can settle independently, even after navigation.
+  if(body.type==='vote'&&body.postId&&!body.replyId){
+   const id=body.postId,viewer=state.user?.id;
+   if(voting.current.has(id))return false;
+   voting.current.add(id);
+   try{
+    const next=await request('action',{...body,view:{scope:'detail',postId:id}});
+    const post=next.posts.find(p=>p.id===id),side=next.votes[id];
+    if(!post||!side||next.user?.id!==viewer)throw Error('Could not confirm your vote. Try again.');
+    setState(prev=>prev.user?.id!==viewer?prev:{...prev,votes:{...prev.votes,[id]:side},
+     posts:prev.posts.map(p=>p.id===id?{...p,a:post.a,d:post.d,flips:post.flips}:p)});
+    return true;
+   }catch(e){toast((e as Error).message);return false}
+   finally{voting.current.delete(id)}
+  }
+  if(pending.current)return false;pending.current=true;setBusy(true);setActionError('');try{const next=await request('action',{...body,view:viewRef.current});if(body.postId){let changed=next.posts.find(p=>p.id===body.postId);if(!changed&&body.type!=='delete'&&!(body.type==='save'&&!body.enabled)){const detail=await request('state',undefined,{scope:'detail',postId:body.postId});changed=detail.posts[0]}setState(prev=>({...next,pageInfo:prev.pageInfo,posts:prev.posts.flatMap(p=>p.id===body.postId?changed?[changed]:[]:[p])}))}else setState(next);return true}catch(e){setActionError((e as Error).message);toast((e as Error).message);return false}finally{pending.current=false;setBusy(false)}};
  const authenticate=async(mode:'login',body:Record<string,string>)=>{await request(mode,body);setState(await request('state',undefined,viewRef.current));setModal(null);toast('Signed in.')};
  const finishAuthentication=async()=>{setState(await request('state',undefined,viewRef.current));setModal(null)};
  const logout=async()=>{try{setState(await request('logout',{}));clearDrafts();trail.current=[];navigate('feed');trail.current=[]}catch(e){toast((e as Error).message)}};

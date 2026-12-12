@@ -20,6 +20,12 @@ async function handle(req:NextRequest){
    if(!req.headers.get('content-type')?.startsWith('application/json'))return json({error:'JSON required.'},415);
    const raw=await req.text();if(raw.length>8000)return json({error:'Message is too large.'},413);let body;
    try{body=JSON.parse(raw);if(!body||typeof body!=='object'||Array.isArray(body))throw Error()}catch{return json({error:'Invalid request.'},400)}
+   if(body.type==='mute'){
+    if(!uuid(body.conversationId)||typeof body.enabled!=='boolean')return json({error:'Invalid mute setting.'},400);
+    const muted=await db.rpc('mute_conversation',{room_id:body.conversationId,enabled:body.enabled});
+    if(muted.error){if(muted.error.code==='P0001')return json({error:'Conversation unavailable.'},403);throw muted.error}
+    selected=body.conversationId;result={conversationId:selected};
+   }else{
    if(body.type==='preview-invite'){
     if(typeof body.token!=='string'||!/^[a-f0-9]{64}$/.test(body.token))return json({error:'This invite is invalid or expired.'},400);
     const preview=await db.rpc('conversation_invite',{token:body.token});if(preview.error)return json({error:preview.error.message},400);return json(preview.data);
@@ -37,6 +43,7 @@ async function handle(req:NextRequest){
     return json({conversationId:sent.data.conversation_id,message:{id:sent.data.id,kind:'text',text:sent.data.body,deleted:sent.data.deleted,userId:sent.data.user_id,createdAt:sent.data.created_at}});
    }
    result=action.data||{};selected=typeof result.conversationId==='string'?result.conversationId:null;
+   }
   }
   const state=await timing.measure('snapshot',()=>db.rpc('conversation_snapshot',{selected,before_cursor:cursor}));if(state.error){if(state.error.code==='P0001')return json({error:state.error.message},403);throw state.error}
   return json({...result,snapshot:state.data});

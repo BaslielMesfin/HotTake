@@ -85,3 +85,42 @@ test('WOFF2 preserves the original font metrics across weights and scripts',asyn
  });
  expect(Math.max(...metrics)).toBeLessThan(.01);
 });
+
+test('vote updates before server completion and rolls back on failure',async({page})=>{
+ await realtime(page);
+ await page.route('**/api/state?**',route=>route.fulfill({json:{...snapshot,user:person}}));
+ let finish!:()=>void;
+ const gate=new Promise<void>(resolve=>{finish=resolve});
+ await page.route('**/api/action',async route=>{await gate;await route.fulfill({status:503,json:{error:'Vote failed'}})});
+ await page.goto('/');
+ const button=page.locator('.vote.agree').first();
+ await button.click();
+ await expect(button).toHaveAttribute('aria-pressed','true');
+ await expect(button).toContainText('52%');
+ finish();
+ await expect(button).toHaveAttribute('aria-pressed','false');
+ await expect(button).toContainText('50%');
+ await expect(page.locator('#toast')).toContainText('Vote failed');
+});
+
+test('independent votes survive reverse response order',async({page})=>{
+ await realtime(page);
+ const posts=[take,{...take,id:'second',text:'Second debate'}];
+ await page.route('**/api/state?**',route=>route.fulfill({json:{...snapshot,user:person,posts}}));
+ let finish!:()=>void;
+ const gate=new Promise<void>(resolve=>{finish=resolve});
+ await page.route('**/api/action',async route=>{
+  const {postId,side}=route.request().postDataJSON();
+  if(postId===take.id)await gate;
+  await route.fulfill({json:{...snapshot,user:person,posts:posts.filter(p=>p.id===postId),votes:{[postId]:side}}});
+ });
+ await page.goto('/');
+ const first=page.locator('.vote.agree').first(),second=page.locator('.vote.disagree').last();
+ await first.click();await second.click();
+ await expect(second).toHaveAttribute('aria-busy','false');
+ await expect(second).toHaveAttribute('aria-pressed','true');
+ finish();
+ await expect(first).toHaveAttribute('aria-busy','false');
+ await expect(first).toHaveAttribute('aria-pressed','true');
+ await expect(second).toHaveAttribute('aria-pressed','true');
+});
