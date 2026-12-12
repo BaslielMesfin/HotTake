@@ -10,6 +10,13 @@ test('compact send acknowledgments are authoritative, retry-safe and compatible 
   for(let i=0;i<2;i++){const handle='httpchat_'+suffix+'_'+i,r=await admin.auth.admin.createUser({email:handle+'@example.test',password,email_confirm:true,user_metadata:{handle,name:'HTTP chat '+i}});assert.ifError(r.error);ids.push(r.data.user!.id)}
   assert.ifError((await admin.from('follows').insert([{user_id:ids[0],target_id:ids[1]},{user_id:ids[1],target_id:ids[0]}])).error);
   await api('/api/account/login',{identifier:'httpchat_'+suffix+'_0',password});
+  const signing=await api('/api/push',{op:'key'});
+  assert.deepEqual(Object.keys(signing),['key']);assert.equal(signing.key.length,87);
+  await api('/api/push',{op:'enable',endpoint:'https://example.invalid/placeholder'},400);
+  const endpoint='https://fcm.googleapis.com/fcm/send/fixture-'+suffix;
+  assert.equal((await api('/api/push',{op:'enable',endpoint,keys:{auth:'a'.repeat(22),p256dh:'B'.repeat(87)}})).enabled,true);
+  assert.equal((await api('/api/push',{op:'status',endpoint})).enabled,true);
+  assert.equal((await api('/api/push',{op:'disable',endpoint})).enabled,false);
   const {conversationId}=await api('/api/conversations',{type:'start-direct',userId:ids[1]}),id=crypto.randomUUID();
   const setting={type:'mute',conversationId,enabled:true};
   const muted=await api('/api/conversations',setting);

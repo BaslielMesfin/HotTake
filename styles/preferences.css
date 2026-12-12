@@ -1,0 +1,36 @@
+.daily-debate{
+ display:grid;gap:9px;width:100%;padding:16px 0 19px;text-align:left;
+ border-block:1px solid var(--line);margin:12px 0 4px
+}
+.daily-title,.daily-footer,.daily-footer b{display:flex;align-items:center;gap:6px}
+.daily-title{font-size:13px;color:#eba3b6;font-weight:600}
+.daily-title time,.daily-footer{font-size:12px;font-weight:400;color:#bcbcc4}
+.daily-title time,.daily-footer b{margin-left:auto}
+.daily-debate strong{font-size:21px;line-height:1.27;text-wrap:pretty;overflow-wrap:anywhere}
+.daily-footer b{font-size:13px;color:#f3b8c5}
+.daily-debate svg,.pref-row svg,.topic-settings svg{width:17px;height:17px}
+.daily-footer b svg{width:13px}
+.interests{padding:0;border:0;margin:14px 0;min-width:0}
+.interests legend{font-size:14px;margin-bottom:10px}
+.interests>div{display:flex;flex-wrap:wrap;gap:7px}
+.interests .chip{padding:8px 12px;font-size:13px}
+.interests .chip[aria-pressed=true]{background:#733048;border-color:#e399ac;color:white}
+.preferences{padding:16px 0 20px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.preferences h2{margin:0;font-size:20px}
+.preferences p{color:#bebec6;font-size:14px;line-height:1.45;margin:7px 0 10px}
+.preferences .pref-row{display:flex;align-items:center;gap:10px;min-height:50px;font-size:15px;margin:0;color:#faf8fa}
+.preferences .pref-row svg{color:#eaa3b5}
+.pref-row :is(select,input,button){margin:0 0 0 auto;width:auto}
+.preferences select{padding:8px 12px;background:#222328;color:white;border:1px solid #434349;border-radius:12px;font-size:14px}
+.preferences input[type=checkbox]{width:22px;height:22px;accent-color:#a24b67}
+.preferences summary{cursor:pointer;padding:16px 0;color:#f0b6c4}
+.preferences details,.push-choice{border-top:1px solid var(--line);margin-top:10px}
+.preferences .primary{width:100%}
+.push-choice{padding-top:10px}
+.topic-settings{display:flex;align-items:center;gap:7px;margin:12px auto}
+@media(max-width:700px){
+ .daily-debate{padding:12px 0;margin:6px 0 0;gap:6px}
+ .daily-debate strong{font-size:18px}
+ .daily-title,.daily-footer b{font-size:12px}
+ .daily-title time{font-size:11px}
+}

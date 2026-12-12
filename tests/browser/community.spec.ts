@@ -20,6 +20,7 @@ async function login(page:Page,index:number){const r=await page.request.post('/a
 test('welcome choice, JPEG posting and personal gradient without policy prompts',async({page},info)=>{
  expect((await admin.from('profiles').update({onboarding_required:true}).eq('id',people[0].id)).error).toBeNull();
  await login(page,0);await expect(page.getByRole('heading',{name:'Make it yours'})).toBeVisible();
+ await page.getByRole('dialog').getByRole('button',{name:'Music',exact:true}).click();
  await page.getByLabel('Display name',{exact:true}).fill('Alex Fixture');await page.getByRole('button',{name:'Continue',exact:true}).click();await expect(page.getByRole('dialog')).not.toBeVisible();
  await page.getByRole('button',{name:'Profile',exact:true}).click();await expect(page.locator('.profile-identity-avatar .gradient-avatar')).toBeVisible();expect(await page.locator('.photo-profile img').count()).toBe(0);
  await page.screenshot({path:'outputs/profile-'+info.project.name+'.png',fullPage:true});
@@ -79,4 +80,37 @@ test('new messages wait while reading history and keep date separators',async({p
 test('profile connections, shorter centered photo and compact safe navigation',async({page},info)=>{
  await login(page,0);const png=await sharp({create:{width:600,height:800,channels:3,background:'#673c54'}}).png().toBuffer();const photo=await page.request.post('/api/media',{multipart:{image:{name:'own-photo.png',mimeType:'image/png',buffer:png}}});expect(photo.ok()).toBeTruthy();const {path}=await photo.json();expect((await page.request.post('/api/action',{data:{type:'profile',name:people[0].name,handle:people[0].handle,avatar:path}})).ok()).toBeTruthy();await page.getByRole('button',{name:'Profile',exact:true}).click();const stats=page.locator('.profile-stats');expect(await stats.locator('button>span').allTextContents()).toEqual(['Takes','Followers','Following']);await expect(page.getByText('Votes received',{exact:true})).toHaveCount(0);await stats.getByRole('button',{name:'View followers',exact:true}).click();await expect(page.getByRole('dialog').getByRole('heading',{name:'Followers',exact:true})).toBeVisible();await expect(page.locator('.connection-person').filter({hasText:'Robin Fixture'})).toBeVisible();await page.locator('.connection-person').filter({hasText:'Robin Fixture'}).click();await expect(page.locator('.profile-name h1')).toHaveText('Robin Fixture');await page.getByRole('button',{name:'Back',exact:true}).click();await expect(page.locator('.profile-name h1')).toHaveText('Alex Fixture');await stats.getByRole('button',{name:'View following',exact:true}).click();await expect(page.getByRole('dialog').getByRole('heading',{name:'Following',exact:true})).toBeVisible();await expect(page.locator('.connection-person').filter({hasText:'Robin Fixture'})).toBeVisible();await page.getByRole('button',{name:'Unfollow Robin Fixture',exact:true}).click();await expect(page.locator('.connection-person').filter({hasText:'Robin Fixture'})).toHaveCount(0);expect((await page.request.post('/api/action',{data:{type:'follow',handle:people[1].handle,enabled:true}})).ok()).toBeTruthy();await page.getByRole('button',{name:'Close',exact:true}).click();
  const caption=await page.locator('.profile-photo-caption').boundingBox(),image=await page.locator('.profile-photo').boundingBox(),actions=await page.locator('.profile-actions').boundingBox();expect(Math.abs(image!.y+image!.height-(actions!.y+actions!.height))).toBeLessThan(3);expect(image!.height).toBeLessThan(470);await expect(page.locator('.profile-photo')).toHaveCSS('object-position','50% 50%');if(info.project.name==='mobile'){const nav=await page.locator('.mobile-nav').boundingBox(),height=await page.evaluate(()=>innerHeight);expect(nav!.height).toBe(54);expect(height-nav!.y-nav!.height).toBeGreaterThanOrEqual(5);expect(height-nav!.y-nav!.height).toBeLessThan(15);await page.getByRole('button',{name:'Explore',exact:true}).click();await expect(page.locator('.mobile-nav [data-page=explore]')).toHaveAttribute('aria-current','page');await page.getByRole('button',{name:'Profile',exact:true}).click()}await page.screenshot({path:'outputs/compact-profile-'+info.project.name+'.png',fullPage:true});
+});
+
+test('daily debate and private topic preferences persist and can be reversed',async({page},info)=>{
+ await login(page,1);
+ const daily=page.locator('.daily-debate');
+ await expect(daily).toBeVisible();
+ const headline=await daily.locator('strong').innerText();
+ await daily.click();
+ await expect(page.locator('.take-card h2')).toHaveText(headline);
+ await page.getByRole('button',{name:'Back',exact:true}).click();
+ async function settings(){
+  await page.getByRole('button',{name:'Explore',exact:true}).click();
+  await page.getByRole('button',{name:'Manage topics'}).click();
+ }
+ await settings();
+ await page.getByLabel('Food preference').selectOption('Mute');
+ await page.getByLabel('Tech preference').selectOption('Follow');
+ await page.getByText('Activity alerts',{exact:true}).click();
+ await page.getByLabel('New followers',{exact:true}).uncheck();
+ await page.getByRole('button',{name:'Save preferences'}).click();
+ await expect(page.getByText('Preferences saved.')).toBeVisible();
+ await page.goto('/');
+ await expect(page.locator('.chips')).toBeVisible();
+ await expect(page.locator('.chips')).not.toContainText('Food');
+ await settings();
+ await expect(page.getByLabel('Tech preference')).toHaveValue('Follow');
+ await page.getByText('Activity alerts',{exact:true}).click();
+ await expect(page.getByLabel('New followers',{exact:true})).not.toBeChecked();
+ await page.getByLabel('New followers',{exact:true}).check();
+ await page.getByLabel('Tech preference').selectOption('Default');
+ await page.getByLabel('Food preference').selectOption('Default');
+ await page.getByRole('button',{name:'Save preferences'}).click();
+ await expect(page.getByText('Preferences saved.')).toBeVisible();
 });

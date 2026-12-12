@@ -17,7 +17,14 @@ test('flat cards, readable heading, signed-out profile and policies',async({page
  await page.getByRole('link',{name:'Community guidelines',exact:true}).click();await expect(page.getByRole('heading',{name:'Community guidelines',exact:true})).toBeVisible();await expect(page.getByRole('heading',{name:'Report and block'})).toBeVisible();
 });
 test('server-paginated search loads additional takes once',async({page})=>{
- await page.goto('/');await expect(page.locator('.take-card')).toHaveCount(20);
+ const first=page.waitForResponse(r=>r.url().includes('/api/state?'));
+ await page.goto('/');
+ const data=await (await first).json();
+ expect(data.posts).toHaveLength(20);
+ // The daily debate has its own entry, so it never appears twice.
+ const dailyOnPage=data.posts.some((p:{id:string})=>p.id===data.daily?.id);
+ await expect(page.locator('.take-card')).toHaveCount(dailyOnPage?19:20);
+ if(data.daily)await expect(page.locator('.daily-debate strong')).toHaveText(data.daily.text);
  // Hold a background refresh while loading page two, then let its stale response arrive.
  let held=false,release!:()=>void;const gate=new Promise<void>(resolve=>{release=resolve});
  await page.route('**/api/state?**',async route=>{const view=JSON.parse(new URL(route.request().url()).searchParams.get('view')||'{}');if(!held&&!view.cursor){held=true;await gate}await route.continue()});

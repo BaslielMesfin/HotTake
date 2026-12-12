@@ -4,6 +4,7 @@ import {useState} from 'react';
 import {useApp} from './app-context';
 import {Icon} from './icons';
 import {Avatar} from './take-card';
+import {PreferencesPanel} from './preferences';
 import AccountSettings from './account-settings';
 import ReportStatus from './report-status';
 import ReviewQueue from './review-queue';
@@ -12,7 +13,7 @@ export default function SocialPages(){
  const{state,page,openProfile,openTake,act,logout,setModal,goBack,markNotice}=useApp();
  if(page==='people')return <><div className="topline"><h1>People</h1></div><Directory><div className="people-list">{state.users.filter(u=>u.id!==state.user?.id).map(u=><button key={u.id} onClick={()=>openProfile(u.handle)}><Avatar person={u}/><div><strong>{u.name}</strong><p className="muted">@{u.handle}{u.sample?' · Sample':''}</p></div><span>{state.following.includes(u.handle)?'Following':'View'}</span></button>)}</div></Directory></>;
  if(!state.user)return <div className="empty"><button onClick={()=>setModal({type:'login'})}>Sign in to continue</button></div>;
- if(page==='settings')return <><div className="topline"><div className="section-back"><button aria-label="Back" onClick={goBack}><Icon name="back"/></button><h1>Your account</h1></div></div><AccountSettings/><ReportStatus/><nav className="policy-links" aria-label="Policies"><a href="/community">Guidelines</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav><h2 className="section-title">Blocked accounts</h2>{state.blocked.map(h=><div key={h} className="activity-row"><strong>@{h}</strong><button onClick={()=>void act({type:'block',handle:h,enabled:false})}>Unblock</button></div>)}{!state.blocked.length&&<p className="muted">No blocked accounts.</p>}</>;
+ if(page==='settings')return <><div className="topline"><div className="section-back"><button aria-label="Back" onClick={goBack}><Icon name="back"/></button><h1>Your account</h1></div></div><PreferencesPanel key={state.user.id}/><AccountSettings/><ReportStatus/><nav className="policy-links" aria-label="Policies"><a href="/community">Guidelines</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav><h2 className="section-title">Blocked accounts</h2>{state.blocked.map(h=><div key={h} className="activity-row"><strong>@{h}</strong><button onClick={()=>void act({type:'block',handle:h,enabled:false})}>Unblock</button></div>)}{!state.blocked.length&&<p className="muted">No blocked accounts.</p>}</>;
  const notices=unreadOnly?state.notifications.filter(n=>!n.seen):state.notifications;
  if(page==='activity')return <><div className="topline"><h1>Activity</h1>{state.notifications.some(n=>!n.seen)&&<button className="secondary" onClick={()=>void act({type:'read'})}>Mark all read</button>}</div>
  {!!state.notifications.length&&<div className="notice-filters" role="group" aria-label="Filter notifications">
@@ -25,4 +26,4 @@ export default function SocialPages(){
 }
 
 function noticeDay(time:number){const date=new Date(time),now=new Date();if(date.toDateString()===now.toDateString())return 'Today';const yesterday=new Date(now);yesterday.setDate(now.getDate()-1);if(date.toDateString()===yesterday.toDateString())return 'Yesterday';return now.getTime()-time<7*86400000?'This week':'Earlier'}
-function noticeKind(kind:string){return ({follow:'New follower',reply:'Argument',like:'Helpful vote',challenge:'Challenge',featured:'Take of the Day',repost:'Repost'} as Record<string,string>)[kind]||'Update'}
+function noticeKind(kind:string){return ({challenge_result:'Challenge answered',mind_changed:'Mind changed',follow:'New follower',reply:'Argument',like:'Helpful vote',challenge:'Challenge',featured:'Take of the Day',repost:'Repost'} as Record<string,string>)[kind]||'Update'}

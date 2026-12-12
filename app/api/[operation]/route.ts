@@ -1,4 +1,4 @@
-import {NextRequest,NextResponse} from 'next/server';
+import {after,NextRequest,NextResponse} from 'next/server';
 import {supabaseServer} from '@/lib/supabase-server';
 import {accountApi} from '@/lib/account-api';
 import {pageCursor,viewOptions} from '@/lib/view-options';
@@ -7,6 +7,7 @@ import {requestTiming} from '@/lib/request-timing';
 export const dynamic='force-dynamic';
 export async function GET(req:NextRequest,{params}:{params:Promise<{operation:string}>}){return handle(req,(await params).operation)}
 export async function POST(req:NextRequest,{params}:{params:Promise<{operation:string}>}){const{operation}=await params;if(operation==='login'||operation==='signup')return accountApi(req,operation);return handle(req,operation)}
+let lastDaily='';
 async function handle(req:NextRequest,operation:string){
  const timing=requestTiming();
  const json=(data:unknown,status=200)=>NextResponse.json(data,{status,headers:{'Cache-Control':'no-store','Server-Timing':timing.header()}});
@@ -37,6 +38,11 @@ async function handle(req:NextRequest,operation:string){
    await db.auth.signOut({scope:'local'});if(operation==='action')return json({error:'Account suspended.'},403);
    const anonymous=await db.rpc('app_snapshot',{options:view});data=anonymous.data;error=anonymous.error;
   }
-  if(error)throw error;return json(data);
+  if(error)throw error;
+  if(operation==='action'||(data?.daily&&data.daily.id!==lastDaily)){
+   if(data?.daily)lastDaily=data.daily.id;
+   after(async()=>{const {deliverActivity}=await import('@/lib/push');await deliverActivity()});
+  }
+  return json(data);
  }catch(error){const reference=recordError('api_'+operation,error);return json({error:'Service unavailable. Please try again.',reference},503)}
 }

@@ -155,3 +155,11 @@ Never commit `.env.local`, database exports, Google client secrets, or the Supab
 ## Asset credits
 
 - Typography: self-hosted IBM Plex Sans, distributed under the SIL Open Font License; see `public/fonts/OFL-IBM-Plex-Sans.txt`.
+
+### Feed preferences and alerts
+
+- Choose interests at signup or in Profile → Account. Follow boosts a topic and Mute removes it from home and suggested Explore results. Explicit searches, direct links, saved takes and profiles still work.
+- For you scores recent public activity, vote balance, follows, topic choices, prior votes and saves. Repeat authors and categories receive diminishing weight. Sample accounts are discounted and their seeded vote totals do not boost ranking. For you uses a heuristic, with no external recommendation service.
+- The first feed request each UTC day selects a reviewed public debate. The selection rotates away from recent picks, prefers real authors and can fall back to labeled sample content. Votes stay open on the original post.
+- Activity alerts control future notifications. Push is optional per browser, requires HTTPS or localhost, and uses a generic lock-screen message. A service-only database record stores the automatically generated VAPID key pair. Keep the pair stable across restores.
+- Delivery runs after app actions. It is best effort, with no durable retry on transport failure. The Activity inbox is authoritative. To test on a physical device, opt in on a test account, follow it from a second test account, then open the notification and confirm Activity opens. Disable push afterward.
