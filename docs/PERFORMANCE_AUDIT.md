@@ -123,3 +123,19 @@ The three connection failures are not evidence that those features fail in produ
 6. Add full people search, inbox pagination and conversation controls as a small feature batch.
 
 Maintain the existing design throughout. Keep page-load/content entrance animations disabled and keep the intended button, vote, modal and glass-navigation interactions.
+
+## Implementation progress: first performance batch
+
+The initial audit above describes revision `3a24f72`; it is retained as the baseline. The following changes are now implemented:
+
+- The first successful Realtime subscription no longer repeats the initial feed request. A channel rejoin still refreshes missed changes.
+- Simultaneous focus/event refreshes do not cancel and restart an already running page fetch. Cancellation also reaches additional pages, and requests retain a timeout.
+- A signed-in handle no longer changes the feed request key. Chats and account settings do not trigger unrelated public-feed reads.
+- Profile, Chat, supporting screens and modals are loaded on demand. The existing application chrome stays visible with a small static loading indicator.
+- The same complete variable font is served as a preloaded WOFF2: 229,740 bytes versus the original 537,244-byte TTF. This is a 57% reduction in file size; the original TTF's observed encoded network size was already smaller, so the wire saving is lower. No glyphs or axes were removed.
+
+Eight isolated browser checks pass across desktop and mobile: initial request count, reconnect catch-up, no feed read on opening Chats, deferred Profile/sign-in, coalesced focus updates, retained content and matching original/converted font metrics across weights and scripts. These use controlled API/Realtime fixtures and do not substitute for database integration tests. The production build and TypeScript pass.
+
+Database-dependent privacy and chat changes remain pending. Docker Desktop fails before starting its Linux engine because Windows cannot access its stale `sailor-ingest.sock` file. Restarting the failed processes and attempting to move/remove that temporary socket did not repair it; no containers or database data were reset or deleted. Database integration tests must run after this host issue is repaired. The private-group event concern is still unconfirmed.
+
+Next batch: verify private-group event isolation, optimize chat snapshot/send behavior, then add complete people search, older-inbox pagination and conversation controls. The initial audit findings are not all fixed by this first batch.

@@ -10,4 +10,4 @@ import '@/styles/feed.css';
 import '@/styles/community.css';
 import '@/styles/polish.css';
 export const metadata: Metadata = { title:'HotTakes — Pick your side.',description:'A little disagreement. A lot of perspective. Pick your side on HotTakes.' };
-export default function RootLayout({children}:{children:React.ReactNode}) { return <html lang="en"><body>{children}</body></html> }
+export default function RootLayout({children}:{children:React.ReactNode}) { return <html lang="en"><head><link rel="preload" href="/fonts/IBMPlexSans-Variable.woff2" as="font" type="font/woff2" crossOrigin="anonymous"/></head><body>{children}</body></html> }
