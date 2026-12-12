@@ -53,6 +53,23 @@ test('focus refreshes are coalesced while keeping the existing screen visible',a
  expect(calls).toBe(2);release();
 });
 
+test('glass lens stays aligned on navigation and resize without an entrance animation',async({page,isMobile})=>{
+ test.skip(!isMobile,'Mobile navigation is hidden on desktop.');
+ await realtime(page);await page.route('**/api/state?**',route=>route.fulfill({json:snapshot}));
+ await page.goto('/');await expect(page.locator('.take-card')).toHaveCount(1);
+ const lens=page.locator('.nav-lens');
+ expect(await lens.evaluate(el=>el.getAnimations().length)).toBe(0);
+ for(const label of ['Home','Chats','Explore','Profile']){
+  await page.getByRole('button',{name:label,exact:true}).click();
+  await expect.poll(()=>lens.evaluate(el=>el.getAnimations().filter(a=>a.playState==='running').length)).toBe(0);
+  const selected=await page.locator('.mobile-nav [aria-current="page"]').boundingBox(),glass=await lens.boundingBox();
+  expect(Math.abs(selected!.x-glass!.x)).toBeLessThan(1);expect(Math.abs(selected!.width-glass!.width)).toBeLessThan(1);
+ }
+ await page.setViewportSize({width:360,height:800});
+ const selected=await page.locator('.mobile-nav [aria-current="page"]').boundingBox(),glass=await lens.boundingBox();
+ expect(Math.abs(selected!.x-glass!.x)).toBeLessThan(1);expect(Math.abs(selected!.width-glass!.width)).toBeLessThan(1);
+});
+
 test('WOFF2 preserves the original font metrics across weights and scripts',async({page})=>{
  await realtime(page);await page.route('**/api/state?**',route=>route.fulfill({json:snapshot}));
  await page.goto('/');await expect(page.locator('.take-card')).toHaveCount(1);
