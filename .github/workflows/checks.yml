@@ -23,6 +23,8 @@ jobs:
       - run: npm run test:accounts
       - run: npm run test:profiles
       - run: npm run test:conversations
+      - run: npm run test:privacy
+      - run: npm run test:chat-http
       - run: npm run test:connections
       - run: npm run test:readiness
       - run: npx playwright install --with-deps chromium

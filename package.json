@@ -27,7 +27,9 @@
     "launch:check": "node scripts/launch-check.mjs",
     "media:backup": "node scripts/media-backup.mjs",
     "test:conversations": "node --import tsx --test tests/conversations.integration.ts",
-    "test:connections": "node --import tsx --test tests/connections.integration.ts"
+    "test:connections": "node --import tsx --test tests/connections.integration.ts",
+    "test:privacy": "node --import tsx --test tests/realtime-privacy.integration.ts",
+    "test:chat-http": "node --import tsx --test tests/chat-http.integration.ts"
   },
   "dependencies": {
     "@supabase/ssr": "latest",
