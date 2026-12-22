@@ -30,17 +30,17 @@ async function handle(req:NextRequest){
     if(typeof body.token!=='string'||!/^[a-f0-9]{64}$/.test(body.token))return json({error:'This invite is invalid or expired.'},400);
     const preview=await db.rpc('conversation_invite',{token:body.token});if(preview.error)return json({error:preview.error.message},400);return json(preview.data);
    }
-   const types=['start-direct','create-group','join-group','send','share','poll','vote','read','delete-message','leave-group','rename-group','add-member','remove-member','set-admin','invite-link','revoke-invite','delete-group'];
+   const types=['edit-message','start-direct','create-group','join-group','send','share','poll','vote','read','delete-message','leave-group','rename-group','add-member','remove-member','set-admin','invite-link','revoke-invite','delete-group'];
    if(!types.includes(body.type)||body.conversationId&&!uuid(body.conversationId)||body.userId&&!uuid(body.userId))return json({error:'Invalid conversation action.'},400);
    if(body.members!==undefined&&(!Array.isArray(body.members)||body.members.length>49||!body.members.every(uuid)))return json({error:'Choose up to 49 mutual followers.'},400);
-   if(body.clientId!==undefined&&!uuid(body.clientId))return json({error:'Invalid message ID.'},400);
+   if(body.replyTo!==undefined&&!uuid(body.replyTo)||body.clientId!==undefined&&!uuid(body.clientId))return json({error:'Invalid message ID.'},400);
    const action=await timing.measure('mutation',()=>db.rpc('conversation_action',{body}));if(action.error){if(['P0001','22P02','23514'].includes(action.error.code))return json({error:action.error.code==='P0001'?action.error.message:'Check the message details.'},400);throw action.error}
    if(body.type==='read')return json({ok:true});
    // New clients opt in; older open tabs still receive their expected snapshot.
    if(body.type==='send'&&body.response==='message'&&uuid(body.clientId)){
-    const sent=await timing.measure('ack',()=>db.from('conversation_messages').select('id,conversation_id,user_id,body,created_at,deleted').eq('id',body.clientId).eq('user_id',user.id).single());
+    const sent=await timing.measure('ack',()=>db.from('conversation_messages').select('id,conversation_id,user_id,body,created_at,deleted,reply_to').eq('id',body.clientId).eq('user_id',user.id).single());
     if(sent.error)throw sent.error;
-    return json({conversationId:sent.data.conversation_id,message:{id:sent.data.id,kind:'text',text:sent.data.body,deleted:sent.data.deleted,userId:sent.data.user_id,createdAt:sent.data.created_at}});
+    return json({conversationId:sent.data.conversation_id,message:{id:sent.data.id,replyTo:sent.data.reply_to,kind:'text',text:sent.data.body,deleted:sent.data.deleted,userId:sent.data.user_id,createdAt:sent.data.created_at}});
    }
    result=action.data||{};selected=typeof result.conversationId==='string'?result.conversationId:null;
    }

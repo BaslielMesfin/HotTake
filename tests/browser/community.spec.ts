@@ -229,3 +229,26 @@ test('pin, archive and restore a conversation',async({page})=>{
  await expect(select).toHaveValue('clear');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
 });
+
+test('reply and edit keep chat context and update the quote',async({page},info)=>{
+ await login(page,0);
+ const result=await page.request.post('/api/conversations',{data:{type:'start-direct',userId:people[1].id}});
+ expect(result.ok()).toBeTruthy();
+ const button=(name:string)=>page.getByRole('button',{name,exact:true});
+ await button('Chats').click();await button('Open Robin Fixture').click();
+ const field=page.getByLabel('Message',{exact:true});
+ await field.fill('First thought');await button('Send message').click();
+ const first=page.locator('.chat-message').filter({hasText:'First thought'}).first();
+ await first.getByLabel('Message options').click();
+ await button('Reply').click();
+ await field.fill('Second thought');await button('Send message').click();
+ await expect(page.locator('.chat-quote')).toContainText('First thought');
+ await first.getByLabel('Message options').click();
+ await button('Edit').click();
+ await page.getByLabel('Edit text').fill('Revised thought');await button('Save edit').click();
+ await expect(page.locator('.chat-quote')).toContainText('Revised thought');
+ await page.reload();
+ await button('Chats').click();
+ await expect(page.locator('.chat-quote')).toContainText('Revised thought');
+ await page.screenshot({path:'outputs/chat-context-'+info.project.name+'.png'});
+});

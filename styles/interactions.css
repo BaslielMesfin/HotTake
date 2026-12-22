@@ -1,0 +1,50 @@
+/* The bar has its own blurred backing. The lens samples content separately. */
+@media(max-width:700px){
+ .mobile-nav{background:transparent;border-color:#ffffff27;box-shadow:0 5px 16px #0003;backdrop-filter:none;-webkit-backdrop-filter:none}
+ .mobile-nav::before{background:#191a20a6;backdrop-filter:blur(7px) saturate(1.45);-webkit-backdrop-filter:blur(7px) saturate(1.45)}
+ .mobile-nav::after,.mobile-nav button::after,.mobile-nav button::before{content:none}
+ .mobile-nav button,.mobile-nav .add,.mobile-nav button.active{box-shadow:none;text-shadow:none;filter:none;-webkit-tap-highlight-color:transparent}
+ .mobile-nav .nav-lens{background:#ffffff17;box-shadow:none;border:1px solid #ffffff3b;backdrop-filter:blur(2px) saturate(1.65);-webkit-backdrop-filter:blur(2px) saturate(1.65)}
+ @supports(backdrop-filter:url('#liquid-refraction')){
+  .mobile-nav .nav-lens{backdrop-filter:url('#liquid-refraction') saturate(1.7)}
+ }
+}
+@media(prefers-reduced-transparency:reduce){
+ .mobile-nav::before,.mobile-nav .nav-lens{backdrop-filter:none;-webkit-backdrop-filter:none;background:#292b30}
+ .mobile-nav .nav-lens{background:#51515b}
+}
+nav.account-shortcuts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:18px 0 8px;padding:6px;border-radius:22px;background:#ffffff06;border:1px solid #ffffff0d}
+nav.account-shortcuts>button{grid-column:span 3;min-width:0;position:relative;display:flex;background:none;border:none;padding:9px;justify-content:center;gap:6px;border-radius:15px;color:#e7e2e6;font-size:12px}
+nav.account-shortcuts>button:is(:nth-child(-n+3)){grid-column:span 2;flex-direction:column;gap:8px;min-height:72px;background:#ffffff06}
+nav.account-shortcuts>button:nth-child(-n+3)>svg:first-child{width:23px;height:23px;color:#ffb5c5}
+nav.account-shortcuts>button>svg:last-child{display:none}
+nav.account-shortcuts>button .count-badge{position:absolute;left:calc(50% + 6px);top:5px;margin:0;background:#ae415e;color:#fff;min-width:16px;height:16px;line-height:16px;border-radius:12px;font-size:10px;text-align:center}
+.profile-glass>nav.account-shortcuts{order:0}
+nav.account-shortcuts>button:last-child:nth-child(4),nav.account-shortcuts>button:last-child:nth-child(6){grid-column:1/-1}
+.feed-heading .refresh-feed{margin-left:auto;color:#d9c9d1;background:none;display:grid;place-items:center;width:40px;height:40px}
+.refresh-feed svg{width:20px;height:20px}
+@media(min-width:701px){.layout .feed-heading{display:flex;float:right;margin:0;gap:3px}.layout main:has(.feed-heading) .tabs{padding-right:6px}.layout .daily-debate{clear:both}}
+@media(min-width:1181px){.layout .feed-heading button:last-child{display:none}}
+.hide-undo{position:fixed;z-index:60;bottom:calc(80px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:20px;padding:4px 16px;border-radius:30px;background:#29272d;color:white;box-shadow:0 5px 20px #0005;white-space:nowrap;font-size:14px}
+.hide-undo button{font-weight:600;color:#ffb1c1;padding:12px}
+.chat-person>.avatar,.chat-contact>.avatar,.chat-member-choice>.avatar{flex:none;aspect-ratio:1;min-width:0}
+.chat-message-byline{flex-wrap:wrap}
+.chat-message-byline .message-more{display:grid;place-items:center;width:30px;height:28px;color:inherit}
+.message-more svg{width:19px;height:19px;stroke-width:3}
+.message-tools,.reply-bar{display:flex;align-items:center;gap:12px}
+.message-tools{border-top:1px solid #ffffff18;margin-top:6px;flex-wrap:wrap;gap:6px}
+.message-tools button,.chat-edit button{display:inline-flex;align-items:center;gap:4px;padding:9px 5px;font-size:13px;color:#fbd5df}
+.message-tools svg,.reply-bar svg{width:16px;height:16px}
+.chat-quote,.reply-bar{padding:8px 12px;background:#0002;border-left:2px solid #e694a8;border-radius:5px 12px 12px 5px;font-size:13px;color:#f7d7e1;margin-bottom:6px}
+.chat-quote span,.reply-bar small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:min(55vw,350px);color:#dfd7dd}
+.reply-bar{justify-content:space-between}
+.reply-bar button{padding:8px}
+.chat-edit textarea{width:100%;min-height:68px;color:inherit;background:#0003;border-radius:10px;padding:8px;font:inherit}
+@media(prefers-reduced-motion:no-preference){
+ nav.account-shortcuts>button,.message-more,.refresh-feed,.mobile-nav button{transition:transform .22s cubic-bezier(.2,.9,.4,1.4),background-color .2s}
+ nav.account-shortcuts>button:active,.message-more:active,.refresh-feed:active,.mobile-nav button:active{transform:scale(.93)}
+ .refresh-feed:disabled svg{animation:turn-refresh .75s linear infinite}
+ .message-tools,.reply-bar,.hide-undo{animation:open-tools .18s ease-out}
+ @keyframes turn-refresh{to{transform:rotate(360deg)}}
+ @keyframes open-tools{from{opacity:0;translate:0 5px}}
+}

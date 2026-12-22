@@ -167,3 +167,19 @@ test('retry restores a failed feed without a document reload',async({page})=>{
  await expect(page.locator('.take-title')).toHaveText(take.text);
  await expect(page.locator('body')).toHaveAttribute('data-probe','mounted');
 });
+
+test('For you refresh favors unread takes and supports undo',async({page})=>{
+ await realtime(page);
+ const demo={...snapshot,user:{...person,handle:'reader',sample:false},posts:[take,{...take,id:'second',text:'Another opinion'}]};
+ await page.route('**/api/state?**',route=>route.fulfill({json:demo}));
+ await page.goto('/');
+ await expect(page.locator('.take-card').first()).toContainText('A test debate');
+ await page.evaluate(()=>localStorage.setItem('hottakes:discover:00000000-0000-4000-8000-000000000001',JSON.stringify([{id:'loading-fixture',topic:'Life',kind:'read',at:Date.now()}])));
+ await page.getByRole('button',{name:'Refresh feed'}).click();
+ await expect(page.locator('.take-card').first()).toContainText('Another opinion');
+ await page.getByRole('button',{name:'Options for take'}).first().click();
+ await page.getByRole('button',{name:'Not interested'}).click();
+ await expect(page.locator('.take-card')).toHaveCount(1);
+ await page.getByRole('button',{name:'Undo',exact:true}).click();
+ await expect(page.locator('.take-card')).toHaveCount(2);
+});

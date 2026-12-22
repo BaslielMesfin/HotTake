@@ -16,5 +16,6 @@ import '@/styles/reading.css';
 import '@/styles/preferences.css';
 import '@/styles/arena.css';
 import '@/styles/communities.css';
+import '@/styles/interactions.css';
 export const metadata: Metadata = { icons:{apple:'/hot-180.png',icon:'/hot-192.png'},title:'HotTakes — Pick your side.',description:'A little disagreement. A lot of perspective. Pick your side on HotTakes.' };
 export default function RootLayout({children}:{children:React.ReactNode}) { return <html lang="en"><head><link rel="preload" href="/fonts/IBMPlexSans-Variable.woff2" as="font" type="font/woff2" crossOrigin="anonymous"/></head><body><AppOptions>{children}</AppOptions></body></html> }

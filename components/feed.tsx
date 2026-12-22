@@ -1,5 +1,6 @@
 'use client';
 import {useLabels} from './app-options';
+import {useDiscovery} from './discovery';
 import {Communities} from './communities';
 import {useEffect} from 'react';
 import {useApp} from './app-context';
@@ -11,7 +12,8 @@ import LoadMore from './load-more';
 import type {FeedTab} from '@/lib/types';
 export default function Feed(){const tr=useLabels();const{state,page,setModal,requireAccount,refreshPage,query,setQuery,category,setCategory,tab,setTab,navigate,openTake,openProfile}=useApp();const featured=state.daily;
  const showDaily=!!featured&&page==='feed'&&!query&&category==='All takes'&&tab==='For you';
- const rows=showDaily?state.posts.filter(p=>p.id!==featured.id):state.posts;
+ const discovery=useDiscovery(state.posts,state.user?.id||'guest',page==='feed'&&!query&&tab==='For you'&&category==='All takes',refreshPage,page==='feed');
+ const rows=showDaily?discovery.rows.filter(p=>p.id!==featured.id):discovery.rows;
 
  useEffect(()=>{
   if(!showDaily)return;
@@ -21,7 +23,7 @@ export default function Feed(){const tr=useLabels();const{state,page,setModal,re
  },[showDaily,featured?.endsAt]);
  if(page==='saved')return <><div className="topline"><h1>Saved takes</h1></div>{state.posts.map(p=><TakeCard key={p.id} take={p}/>)}<LoadMore/>{!state.posts.length&&<div className="empty">No saved takes yet.</div>}</>;
  if(page==='explore')return <><div className="topline"><h1>Explore</h1></div><label className="search mobile-search"><Icon name="search"/><input aria-label="Search all takes" placeholder="Search takes or people" maxLength={100} value={query} onChange={e=>setQuery(e.target.value)}/></label>{query?<><PeopleResults key={query} query={query}/>{rows.map(p=><TakeCard key={p.id} take={p}/>)}<LoadMore/>{!rows.length&&<div className="empty">No takes found. Try a different word.</div>}</>:<><Communities/>{state.user&&<button className="secondary topic-settings" onClick={()=>navigate('settings')}><Icon name="settings"/>Manage topics</button>}<h2 className="section-title">Starting conversations</h2>{state.posts.map(p=><TakeCard key={p.id} take={p}/>)}<LoadMore/></>}</>;
- return <><div className="topline feed-heading"><h1>Hot takes.</h1><button className="circle" aria-label="Explore takes" onClick={()=>navigate('explore')}><Icon name="search"/></button></div>{showDaily&&<button className="daily-debate" onClick={()=>openTake(featured.id)}>
+ return <><div className="topline feed-heading"><h1>Hot takes.</h1>{discovery.button}<button className="circle" aria-label="Explore takes" onClick={()=>navigate('explore')}><Icon name="search"/></button></div>{discovery.notice}{showDaily&&<button className="daily-debate" onClick={()=>openTake(featured.id)}>
  <span className="daily-title"><Icon name="flame"/>{tr("Daily debate")}{featured.sample?' · Sample':''}
  <time dateTime={featured.endsAt}>Until {new Date(featured.endsAt).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}</time></span>
  <strong>{featured.text}</strong>
