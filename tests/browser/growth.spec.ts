@@ -9,7 +9,7 @@ test('install manifest, shortcuts and offline fallback without cached user data'
  expect(manifest.icons.map((icon:{sizes:string})=>icon.sizes)).toContain('512x512');
  await page.evaluate(async()=>{await navigator.serviceWorker.ready});
  await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
- const paths=await page.evaluate(async()=>{const keys=await (await caches.open('hottakes-shell-v7')).keys();return keys.map(key=>new URL(key.url).pathname).sort()});
+ const paths=await page.evaluate(async()=>{const keys=await (await caches.open('hottakes-shell-v8')).keys();return keys.map(key=>new URL(key.url).pathname).sort()});
  expect(paths).toEqual(['/fonts/IBMPlexSans-Variable.woff2','/hot-192.png','/hot-512.png','/offline.html']);
  await context.setOffline(true);
  try{

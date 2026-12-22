@@ -8,11 +8,11 @@
       }
       .glow { animation: glow 2.6s ease-in-out infinite; }
       @keyframes flicker {
-        0%, 43%, 78%, 100% { transform: scale(1); stroke: #df5877; }
-        51% { transform: scale(.86); stroke: #c74262; }
-        59% { transform: scale(1.16); stroke: #ffb19c; }
-        65% { transform: scale(.98); stroke: #ec7182; }
-        70% { transform: scale(1.06); stroke: #ff948c; }
+        0%, 43%, 78%, 100% { transform: scale(1); fill: #df5877; }
+        51% { transform: scale(.86); fill: #c74262; }
+        59% { transform: scale(1.10); fill: #ffb19c; }
+        65% { transform: scale(.98); fill: #ec7182; }
+        70% { transform: scale(1.06); fill: #ff948c; }
       }
       @keyframes glow {
         0%, 51%, 78%, 100% { opacity: 0; }
@@ -38,7 +38,10 @@
     <path d="M259 132Q265 113 285 120L362 150Q381 157 373 176L354 222L239 183Z"/>
     <path fill-rule="evenodd" d="M218 133a179 179 0 1 0 0 358a179 179 0 1 0 0-358ZM83 293C91 235 136 189 195 179C218 175 224 210 201 214C157 221 124 255 118 298C115 321 80 316 83 293Z"/>
   </g>
-  <circle class="glow" cx="433" cy="182" r="70" fill="url(#ember)" opacity="0"/>
-  <path class="spark" d="M414 180l-14 23M434 192l5 41M458 170l23 14"
-        fill="none" stroke="#df5877" stroke-width="17" stroke-linecap="round"/>
+  <circle class="glow" cx="443" cy="206" r="61" fill="url(#ember)" opacity="0"/>
+  <g class="spark" fill="#df5877">
+    <path d="M454 158C458 193 463 200 494 207C463 212 458 221 454 256C449 221 444 212 411 207C444 200 449 193 454 158Z"/>
+    <path d="M405 151Q407 171 424 173Q407 176 405 195Q402 176 386 173Q402 171 405 151Z"/>
+    <path d="M418 221Q420 237 434 239Q420 241 418 257Q416 241 402 239Q416 237 418 221Z"/>
+  </g>
 </svg>
