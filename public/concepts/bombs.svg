@@ -1,6 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="title">
   <title id="title">HotTakes — Lit fuses</title>
   <defs>
+    <linearGradient id="sea" gradientUnits="userSpaceOnUse" x1="60" y1="60" x2="288" y2="372">
+      <stop stop-color="#22658c"/>
+      <stop offset=".52" stop-color="#113d64"/>
+      <stop offset="1" stop-color="#081d39"/>
+    </linearGradient>
+    <linearGradient id="cherry" gradientUnits="userSpaceOnUse" x1="452" y1="452" x2="224" y2="140">
+      <stop stop-color="#b33b5c"/>
+      <stop offset=".52" stop-color="#85213f"/>
+      <stop offset="1" stop-color="#500f2c"/>
+    </linearGradient>
     <g id="bomb" fill="currentColor">
       <path d="M28-30C54-60 86-29 67 5" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round"/>
       <rect x="-18" y="-64" width="36" height="28" rx="6" transform="rotate(47)"/>
@@ -8,9 +18,9 @@
       <path d="M62 11L70 22L88 20L78 34L85 49L68 44L55 57L55 38L42 29L57 25Z"/>
     </g>
   </defs>
-  <circle cx="256" cy="256" r="248" fill="#fff"/>
-  <path fill="#000" d="M256 8a248 248 0 0 1 0 496a124 124 0 0 1 0-248a124 124 0 0 0 0-248Z"/>
-  <circle cx="256" cy="256" r="248" fill="none" stroke="#fff" stroke-opacity=".32" stroke-width="6"/>
-  <use href="#bomb" color="#0b3457" transform="translate(256 132) rotate(12)"/>
-  <use href="#bomb" color="#b33758" transform="translate(256 380) rotate(192)"/>
+  <circle cx="256" cy="256" r="248" fill="url(#sea)"/>
+  <path fill="url(#cherry)" d="M256 8a248 248 0 0 1 0 496a124 124 0 0 1 0-248a124 124 0 0 0 0-248Z"/>
+  <circle cx="256" cy="256" r="248" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="3"/>
+  <use href="#bomb" color="#fff" transform="translate(256 132) rotate(12)"/>
+  <use href="#bomb" color="#fff" transform="translate(256 380) rotate(192)"/>
 </svg>
