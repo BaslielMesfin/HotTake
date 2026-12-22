@@ -30,18 +30,13 @@ export default function GlassNav({page,navigate,create}:{page:Page;navigate:(p:P
    {transform:`translateX(${dir*1.5}px) scale(1.035,.98)`,borderRadius:'32px',offset:.87},
    {transform:'translateX(0) scale(1)',borderRadius:'32px'},
   ],{duration:720});
-  motion(lens.querySelector('.lens-glint'),[
-   {opacity:.25,transform:`translateX(${-dir*35}%) rotate(-18deg)`},
-   {opacity:.9,offset:.45},
-   {opacity:.4,transform:`translateX(${dir*35}%) rotate(-18deg)`},
-  ],{duration:720});
   pop(navRef.current?.querySelector('[aria-current="page"] svg'));
  },[slot]);
 
  return <>
   <svg className="glass-filter-defs" aria-hidden="true"><defs><filter id="liquid-refraction" x="-15%" y="-25%" width="130%" height="150%" colorInterpolationFilters="sRGB"><feImage href={navRefraction} width="100%" height="100%" preserveAspectRatio="none" result="lens-map"/><feDisplacementMap in="SourceGraphic" in2="lens-map" scale="18" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
-  <nav ref={navRef} className="mobile-nav" aria-label="Main navigation" style={{'--nav-slot':slot} as CSSProperties} onPointerMove={e=>{const r=e.currentTarget.getBoundingClientRect();e.currentTarget.style.setProperty('--light-x',Math.round((e.clientX-r.left)/r.width*100)+'%')}} onPointerDown={e=>{if((e.target as Element).closest('[data-page]'))motion(lensRef.current,[{filter:'brightness(1)'},{filter:'brightness(1.25)'}],{duration:150})}}>
-   <span ref={lensRef} className="nav-lens" style={{left:'calc(4px + var(--nav-slot) * ((100% - 16px) / 5 + 2px))',width:'calc((100% - 16px) / 5)'}} aria-hidden="true"><span className="lens-glint"/></span>
+  <nav ref={navRef} className="mobile-nav" aria-label="Main navigation" style={{'--nav-slot':slot} as CSSProperties}>
+   <span ref={lensRef} className="nav-lens" style={{left:'calc(4px + var(--nav-slot) * ((100% - 16px) / 5 + 2px))',width:'calc((100% - 16px) / 5)'}} aria-hidden="true"/>
    {navItems.map(([id,icon,label],i)=><NavSlot key={id} index={i} id={id} icon={icon} label={tr(label)} active={active} navigate={navigate} create={create}/>)}
   </nav>
  </>;
