@@ -1,3 +1,6 @@
+import {AppOptions} from '@/components/app-options';
+import '@/styles/growth.css';
+export const viewport={themeColor:'#101112'};
 import type { Metadata } from 'next';
 import '@/styles/style.css';
 import '@/styles/refinements.css';
@@ -13,5 +16,5 @@ import '@/styles/reading.css';
 import '@/styles/preferences.css';
 import '@/styles/arena.css';
 import '@/styles/communities.css';
-export const metadata: Metadata = { title:'HotTakes — Pick your side.',description:'A little disagreement. A lot of perspective. Pick your side on HotTakes.' };
-export default function RootLayout({children}:{children:React.ReactNode}) { return <html lang="en"><head><link rel="preload" href="/fonts/IBMPlexSans-Variable.woff2" as="font" type="font/woff2" crossOrigin="anonymous"/></head><body>{children}</body></html> }
+export const metadata: Metadata = { icons:{apple:'/hot-180.png',icon:'/hot-192.png'},title:'HotTakes — Pick your side.',description:'A little disagreement. A lot of perspective. Pick your side on HotTakes.' };
+export default function RootLayout({children}:{children:React.ReactNode}) { return <html lang="en"><head><link rel="preload" href="/fonts/IBMPlexSans-Variable.woff2" as="font" type="font/woff2" crossOrigin="anonymous"/></head><body><AppOptions>{children}</AppOptions></body></html> }

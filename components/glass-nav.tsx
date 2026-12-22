@@ -1,4 +1,5 @@
 'use client';
+import {useLabels} from './app-options';
 import {useEffect,useRef,type CSSProperties} from 'react';
 import {Icon} from './icons';
 import {motion,pop} from '@/lib/motion';
@@ -10,6 +11,7 @@ export const navItems:[Page,string,string][]=[['feed','home','Home'],['chats','c
 export default function GlassNav({page,navigate,create}:{page:Page;navigate:(p:Page)=>void;create:()=>void}){
  const navRef=useRef<HTMLElement>(null),lensRef=useRef<HTMLSpanElement>(null);
  const previousSlot=useRef<number|null>(null),lastSlot=useRef(0);
+ const tr=useLabels();
  const active=page==='detail'?'feed':page,index=navItems.findIndex(([id])=>id===active);
  if(index>=0)lastSlot.current=index>=2?index+1:index;
  const slot=lastSlot.current;
@@ -40,7 +42,7 @@ export default function GlassNav({page,navigate,create}:{page:Page;navigate:(p:P
   <svg className="glass-filter-defs" aria-hidden="true"><defs><filter id="liquid-refraction" x="-15%" y="-25%" width="130%" height="150%" colorInterpolationFilters="sRGB"><feImage href={navRefraction} width="100%" height="100%" preserveAspectRatio="none" result="lens-map"/><feDisplacementMap in="SourceGraphic" in2="lens-map" scale="18" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
   <nav ref={navRef} className="mobile-nav" aria-label="Main navigation" style={{'--nav-slot':slot} as CSSProperties} onPointerMove={e=>{const r=e.currentTarget.getBoundingClientRect();e.currentTarget.style.setProperty('--light-x',Math.round((e.clientX-r.left)/r.width*100)+'%')}} onPointerDown={e=>{if((e.target as Element).closest('[data-page]'))motion(lensRef.current,[{filter:'brightness(1)'},{filter:'brightness(1.25)'}],{duration:150})}}>
    <span ref={lensRef} className="nav-lens" style={{left:'calc(4px + var(--nav-slot) * ((100% - 16px) / 5 + 2px))',width:'calc((100% - 16px) / 5)'}} aria-hidden="true"><span className="lens-glint"/></span>
-   {navItems.map(([id,icon,label],i)=><NavSlot key={id} index={i} id={id} icon={icon} label={label} active={active} navigate={navigate} create={create}/>)}
+   {navItems.map(([id,icon,label],i)=><NavSlot key={id} index={i} id={id} icon={icon} label={tr(label)} active={active} navigate={navigate} create={create}/>)}
   </nav>
  </>;
 }
