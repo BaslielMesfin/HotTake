@@ -175,7 +175,16 @@ test('For you refresh favors unread takes and supports undo',async({page})=>{
  await page.goto('/');
  await expect(page.locator('.take-card').first()).toContainText('A test debate');
  await page.evaluate(()=>localStorage.setItem('hottakes:discover:00000000-0000-4000-8000-000000000001',JSON.stringify([{id:'loading-fixture',topic:'Life',kind:'read',at:Date.now()}])));
- await page.getByRole('button',{name:'Refresh feed'}).click();
+ let finish!:()=>void;
+ const pending=new Promise<void>(resolve=>{finish=resolve});
+ await page.route('**/api/state?**',async route=>{await pending;await route.fulfill({json:demo})},{times:1});
+ const refresh=page.getByRole('button',{name:'Refresh feed'});
+ await refresh.click();
+ try{
+  await expect(refresh).toBeDisabled();
+  await expect(page.getByRole('status',{name:'Updating content'})).toHaveCSS('clip-path','inset(50%)');
+ }finally{finish()}
+ await expect(refresh).toBeEnabled();
  await expect(page.locator('.take-card').first()).toContainText('Another opinion');
  await page.getByRole('button',{name:'Options for take'}).first().click();
  await page.getByRole('button',{name:'Not interested'}).click();

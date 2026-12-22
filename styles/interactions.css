@@ -8,6 +8,7 @@ nav.account-shortcuts>button .count-badge{position:absolute;left:calc(50% + 6px)
 nav.account-shortcuts>button:last-child:nth-child(4),nav.account-shortcuts>button:last-child:nth-child(6){grid-column:1/-1}
 .feed-heading .refresh-feed{margin-left:auto;color:#d9c9d1;background:none;display:grid;place-items:center;width:40px;height:40px}
 .refresh-feed svg{width:20px;height:20px}
+.layout main:has(.refresh-feed:disabled) .content-updating[aria-label="Updating content"]{clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 @media(min-width:701px){.layout .feed-heading{display:flex;float:right;margin:0;gap:3px}.layout main:has(.feed-heading) .tabs{padding-right:6px}.layout .daily-debate{clear:both}}
 @media(min-width:1181px){.layout .feed-heading button:last-child{display:none}}
 .hide-undo{position:fixed;z-index:60;bottom:calc(80px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:20px;padding:4px 16px;border-radius:30px;background:#29272d;color:white;box-shadow:0 5px 20px #0005;white-space:nowrap;font-size:14px}
