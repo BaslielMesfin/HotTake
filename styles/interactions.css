@@ -39,15 +39,15 @@ nav.account-shortcuts>button:last-child:nth-child(4),nav.account-shortcuts>butto
 .layout .page-back{flex:0 0 40px;width:40px;height:40px;display:grid;place-items:center}
 .layout .page-back svg{width:21px;height:21px}
 .profile-glass>nav.account-shortcuts+.opinion-links{margin:6px auto 16px}
-@media(min-width:701px){
- .layout .feed-heading:has(>.page-back){float:none;margin-bottom:4px}
-}
+.profile-controls .glass-circle:last-child{margin-left:auto}
 @media(max-width:390px){
  .layout .topline:has(>.page-back){gap:5px}
  .layout .topline>.page-back+h1{font-size:23px}
  .layout .topline>.page-back~.secondary{padding:9px;font-size:12px}
 }
-.feed-heading h1 img{vertical-align:middle;margin-right:7px;transform:translateY(-2px)}
-@media(max-width:355px){.layout .feed-heading>.page-back+h1{font-size:20px;letter-spacing:-1px}.feed-heading h1 img{width:24px;height:24px;margin-right:4px}}
+@media(max-width:700px){
+ .layout .feed-heading h1{font-size:clamp(29px,8.5vw,32px);line-height:1.2}
+ .feed-heading h1 img{vertical-align:-.09em;margin-right:6px}
+}
 
 .brand-mark{display:contents}

@@ -15,7 +15,7 @@ test.beforeAll(async()=>{
  expect((await admin.from('follows').insert([{user_id:people[0].id,target_id:people[1].id},{user_id:people[1].id,target_id:people[0].id}])).error).toBeNull();
 });
 test.afterAll(async()=>{for(const p of people){const files=await admin.storage.from('media').list(p.id);if(files.data?.length)await admin.storage.from('media').remove(files.data.map(f=>p.id+'/'+f.name));await admin.auth.admin.deleteUser(p.id)}});
-async function login(page:Page,index:number){const r=await page.request.post('/api/account/login',{data:{identifier:people[index].handle,password}});expect(r.ok(),await r.text()).toBeTruthy();await page.goto('/');await expect(page.getByRole('heading',{name:'Hot takes.',exact:true})).toBeVisible()}
+async function login(page:Page,index:number){const r=await page.request.post('/api/account/login',{data:{identifier:people[index].handle,password}});expect(r.ok(),await r.text()).toBeTruthy();await page.goto('/');await expect(page.getByRole('heading',{name:'Hot takes',exact:true})).toBeVisible()}
 
 test('welcome choice, JPEG posting and personal gradient without policy prompts',async({page},info)=>{
  expect((await admin.from('profiles').update({onboarding_required:true}).eq('id',people[0].id)).error).toBeNull();
@@ -256,11 +256,12 @@ test('reply and edit keep chat context and update the quote',async({page},info)=
 test('back navigation restores profile shortcuts, forward history and the feed',async({page})=>{
  await login(page,0);
  const back=page.getByRole('button',{name:'Back',exact:true});
- await expect(back).toBeVisible();
+ await expect(back).toHaveCount(0);
  await page.getByRole('button',{name:'Profile',exact:true}).click();
  const shortcuts=page.locator('.profile-glass nav.account-shortcuts');
  const wrapped=page.getByRole('button',{name:'My Wrapped'});
  await expect(wrapped).toBeVisible();
+ await expect(back).toHaveCount(0);
  expect((await wrapped.boundingBox())!.y).toBeGreaterThanOrEqual(await shortcuts.evaluate(el=>el.getBoundingClientRect().bottom));
  await shortcuts.getByRole('button',{name:'Activity',exact:true}).click();
  await expect(page.getByRole('heading',{name:'Activity'})).toBeVisible();
@@ -276,7 +277,12 @@ test('back navigation restores profile shortcuts, forward history and the feed',
   await back.click();
   await expect(shortcuts).toBeVisible();
  }
- await back.click();
+ await page.goBack();
  await expect(page.locator('.feed-heading')).toBeVisible();
- await expect(back).toBeVisible();
+ await expect(back).toHaveCount(0);
+ for(const name of ['Explore','Chats']){
+  await page.getByRole('button',{name,exact:true}).click();
+  await expect(page.getByRole('heading',{name,exact:true})).toBeVisible();
+  await expect(back).toHaveCount(0);
+ }
 });

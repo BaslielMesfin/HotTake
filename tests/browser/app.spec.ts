@@ -10,9 +10,9 @@ test.beforeAll(async()=>{
 });
 test.afterAll(async()=>{for(const handle of registered){const p=await admin.from('profiles').select('id').eq('handle',handle).maybeSingle();if(p.data)await admin.auth.admin.deleteUser(p.data.id)}if(authorId)await admin.auth.admin.deleteUser(authorId)});
 test('flat cards, readable heading, signed-out profile and policies',async({page})=>{
- await page.goto('/');await expect(page.getByRole('heading',{name:'Hot takes.',exact:true})).toBeVisible();
+ await page.goto('/');await expect(page.getByRole('heading',{name:'Hot takes',exact:true})).toBeVisible();
  await expect(page.locator('.take-card').first()).toHaveCSS('background-image','none');await expect(page.locator('.vote.agree').first()).toHaveCSS('box-shadow','none');await expect(page.locator('.vote.disagree').first()).toHaveCSS('box-shadow','none');
- await expect(page.getByRole('heading',{name:'Hot takes.',exact:true})).toHaveCSS('background-image',/185, 102, 130/);
+ await expect(page.getByRole('heading',{name:'Hot takes',exact:true})).toHaveCSS('background-image',/185, 102, 130/);
  await page.getByRole('button',{name:'Profile',exact:true}).click();await expect(page.getByRole('heading',{name:'Your profile'})).toBeVisible();await page.locator('.guest-profile').getByRole('button',{name:'Sign in',exact:true}).click();await expect(page.getByRole('heading',{name:'Welcome back'})).toBeVisible();await page.getByRole('button',{name:'Close',exact:true}).click();
  await page.getByRole('link',{name:'Community guidelines',exact:true}).click();await expect(page.getByRole('heading',{name:'Community guidelines',exact:true})).toBeVisible();await expect(page.getByRole('heading',{name:'Report and block'})).toBeVisible();
 });
