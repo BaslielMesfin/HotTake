@@ -50,7 +50,7 @@
 .notification-target .notice-icon{display:grid;place-items:center;border-radius:50%;width:40px;height:40px;flex-shrink:0;color:#efa9bc;background:#38212a}
 .notification-target .notice-icon svg{width:19px;height:19px}
 .notification-target>span:last-child{min-width:0;overflow-wrap:anywhere}
-.notification-row.unread{border-left:3px solid #e294a9}
+.notification-row.unread{background:linear-gradient(100deg,#91294424,transparent)}
 .profile-tile footer span{display:flex;gap:5px;align-items:center}
 .profile-post-tabs button,.profile-stats button{min-height:44px}
 .profile-post-tabs button[aria-pressed=true]{font-weight:600}

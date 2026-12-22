@@ -1,4 +1,4 @@
-.layout .chip.play-split{background:linear-gradient(110deg,#17354b,#60263d);color:#fff;border-color:#683a4b;gap:6px}
+.layout .chip.play-split{background:linear-gradient(110deg,#17354b,#60263d);color:#fff;border:0;gap:6px}
 .chip.play-split svg{color:#ffc3ce}
 .opinion-links,.debate-tools,.match-up,.judges{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
 .opinion-links{justify-content:center;margin:16px auto 20px}

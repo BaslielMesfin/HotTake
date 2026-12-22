@@ -80,7 +80,7 @@ test('private group invite, message, voting and creator controls',async({page,br
  await page.getByRole('button',{name:'Create invite link',exact:true}).click();const invite=await page.getByLabel('Group invite link',{exact:true}).inputValue();expect(invite).toMatch(/\/#join\/[a-f0-9]{64}$/);
  const outsider=await browser.newContext(),joiner=await outsider.newPage();
  try{
-  const r=await joiner.request.post('http://127.0.0.1:4187/api/account/login',{data:{identifier:people[2].handle,password}});expect(r.ok()).toBeTruthy();await joiner.goto(invite);await expect(joiner.getByRole('button',{name:'Join group',exact:true})).toBeEnabled();await expect(joiner.getByText(privateTake,{exact:true})).toHaveCount(0);await joiner.getByRole('button',{name:'Join group',exact:true}).click();await expect(joiner.getByText(privateTake,{exact:true})).toBeVisible();await expect(joiner.locator('.chat-message').filter({hasText:privateTake})).toHaveCSS('flex-direction','row');await joiner.locator('.chat-message').filter({hasText:privateTake}).getByRole('button',{name:'Disagree 0%',exact:true}).click();await expect(joiner.locator('.chat-poll-total')).toContainText('2 votes');
+  const r=await joiner.request.post('http://127.0.0.1:4187/api/account/login',{data:{identifier:people[2].handle,password}});expect(r.ok()).toBeTruthy();await joiner.goto(invite);await expect(joiner.getByRole('button',{name:'Join group',exact:true})).toBeEnabled();await expect(joiner.getByText(privateTake,{exact:true})).toHaveCount(0);await joiner.getByRole('button',{name:'Join group',exact:true}).click();await expect(joiner.getByRole('heading',{name:privateTake,exact:true})).toBeVisible();await expect(joiner.locator('.chat-message').filter({hasText:privateTake})).toHaveCSS('flex-direction','row');await joiner.locator('.chat-message').filter({hasText:privateTake}).getByRole('button',{name:'Disagree 0%',exact:true}).click();await expect(joiner.locator('.chat-poll-total')).toContainText('2 votes');
   const publicState=await(await page.request.get('/api/state?view='+encodeURIComponent(JSON.stringify({scope:'explore',query:privateTake})))).json();expect(publicState.posts).toHaveLength(0);
   await page.getByRole('button',{name:'Remove Jordan Fixture',exact:true}).click();await joiner.evaluate(()=>window.dispatchEvent(new Event('focus')));await expect(joiner.getByText(privateTake,{exact:true})).toHaveCount(0);
  }finally{await outsider.close()}
@@ -251,4 +251,32 @@ test('reply and edit keep chat context and update the quote',async({page},info)=
  await button('Chats').click();
  await expect(page.locator('.chat-quote')).toContainText('Revised thought');
  await page.screenshot({path:'outputs/chat-context-'+info.project.name+'.png'});
+});
+
+test('back navigation restores profile shortcuts, forward history and the feed',async({page})=>{
+ await login(page,0);
+ const back=page.getByRole('button',{name:'Back',exact:true});
+ await expect(back).toBeVisible();
+ await page.getByRole('button',{name:'Profile',exact:true}).click();
+ const shortcuts=page.locator('.profile-glass nav.account-shortcuts');
+ const wrapped=page.getByRole('button',{name:'My Wrapped'});
+ await expect(wrapped).toBeVisible();
+ expect((await wrapped.boundingBox())!.y).toBeGreaterThanOrEqual(await shortcuts.evaluate(el=>el.getBoundingClientRect().bottom));
+ await shortcuts.getByRole('button',{name:'Activity',exact:true}).click();
+ await expect(page.getByRole('heading',{name:'Activity'})).toBeVisible();
+ await page.goBack();
+ await expect(shortcuts).toBeVisible();
+ await page.goForward();
+ await expect(page.getByRole('heading',{name:'Activity'})).toBeVisible();
+ await back.click();
+ await expect(shortcuts).toBeVisible();
+ for(const name of ['People','Challenges','Saved takes','Account']){
+  await shortcuts.getByRole('button',{name,exact:true}).click();
+  await expect(page.getByRole('heading',{name:name==='Account'?'Your account':name,exact:true})).toBeVisible();
+  await back.click();
+  await expect(shortcuts).toBeVisible();
+ }
+ await back.click();
+ await expect(page.locator('.feed-heading')).toBeVisible();
+ await expect(back).toBeVisible();
 });

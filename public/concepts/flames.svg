@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="title">
+  <title id="title">HotTakes — Twin flames</title>
+  <defs>
+    <path id="flame" fill="currentColor" fill-rule="evenodd" d="M-51 31C-75 2-62-45-21-63C-30-48-26-31-17-24C-11-62 31-81 78-52C50-51 40-32 42-12C51-21 61-22 72-19C51-8 63 27 31 47C3 65-32 58-51 31ZM-24 35C-40 17-30-8-10-19C-16-7-10 8-3 9C0-7 13-13 29-14C13 2 35 17 15 35C4 45-14 45-24 35Z"/>
+  </defs>
+  <circle cx="256" cy="256" r="248" fill="#ffdfd9"/>
+  <path fill="#841e40" d="M256 8a248 248 0 0 1 0 496a124 124 0 0 1 0-248a124 124 0 0 0 0-248Z"/>
+  <use href="#flame" color="#841e40" transform="translate(256 132) rotate(15)"/>
+  <use href="#flame" color="#ffdfd9" transform="translate(256 380) rotate(195)"/>
+</svg>
