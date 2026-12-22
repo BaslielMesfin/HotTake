@@ -34,7 +34,23 @@ test('welcome choice, JPEG posting and personal gradient without policy prompts'
  await card.getByRole('button',{name:'Share take',exact:true}).click();const canvas=page.locator('.share-canvas-wrap canvas');await expect(canvas).toHaveAttribute('data-photo-included','true');
  const pixel=await canvas.evaluate((el:HTMLCanvasElement)=>Array.from(el.getContext('2d')!.getImageData(100,600,1,1).data));expect(pixel[0]).toBeGreaterThan(pixel[1]*1.5);
  const download=page.waitForEvent('download');await page.getByRole('button',{name:'Save image',exact:true}).click();const saved=await download;const path=info.outputPath('shared-photo.png');await saved.saveAs(path);expect((await sharp(path).metadata()).width).toBe(1080);
+ // Check each printed module against the intended public URL at export resolution.
+ const {create}=await import('qrcode');
+ const {modules}=create(new URL('/take/'+encodeURIComponent(posted.id),page.url()).href,{errorCorrectionLevel:'M'});
+ const qr=await sharp(path).extract({left:856,top:52,width:148,height:148}).greyscale().raw().toBuffer();
+ const center=(i:number)=>Math.floor((i+4.5)*148/(modules.size+8));
+ let mismatches=0;
+ for(let y=0;y<modules.size;y++)for(let x=0;x<modules.size;x++){
+  if((qr[center(y)*148+center(x)]<128)!==Boolean(modules.get(y,x)))mismatches++;
+ }
+ expect(mismatches).toBe(0);
  await page.getByRole('button',{name:'Story',exact:true}).click();await expect(canvas).toHaveAttribute('height','1920');await expect(canvas).toHaveAttribute('data-photo-included','true');
+ for(const [format,width,height] of [['Portrait',1080,1350],['Wide',1920,1080],['Sticker',1080,1080]] as const){
+  await page.getByRole('button',{name:format,exact:true}).click();
+  await expect(canvas).toHaveAttribute('width',String(width));await expect(canvas).toHaveAttribute('height',String(height));
+  await expect(canvas).toHaveAttribute('data-photo-included','true');
+  await canvas.screenshot({path:'outputs/'+format+'-'+info.project.name+'.png'});
+ }
  const metadata=await page.request.get('/take/'+posted.id,{headers:{'User-Agent':'facebookexternalhit/1.1'}});expect(await metadata.text()).toContain('property="og:image"');const social=await page.request.get('/take/'+posted.id+'/image');expect(social.status()).toBe(200);const socialBytes=await social.body();expect((await sharp(socialBytes).metadata()).width).toBe(1200);const socialPixel=await sharp(socialBytes).extract({left:900,top:300,width:1,height:1}).raw().toBuffer();expect(socialPixel[0]).toBeGreaterThan(socialPixel[1]*1.5);
  const plain=await page.request.get('/take/t1/image');expect(plain.status()).toBe(200);expect((await sharp(await plain.body()).metadata()).height).toBe(630);
  await page.getByRole('button',{name:'Send in chat',exact:true}).click();await expect(page.getByRole('heading',{name:'Chats',exact:true})).toBeVisible();await page.getByRole('button',{name:'Message Robin Fixture',exact:true}).click();await expect(page.locator('.chat-shared-take').filter({hasText:opinion})).toBeVisible();await expect(page.getByAltText('Shared take photo',{exact:true})).toBeVisible();
@@ -78,7 +94,7 @@ test('new messages wait while reading history and keep date separators',async({p
 });
 
 test('profile connections, shorter centered photo and compact safe navigation',async({page},info)=>{
- await login(page,0);const png=await sharp({create:{width:600,height:800,channels:3,background:'#673c54'}}).png().toBuffer();const photo=await page.request.post('/api/media',{multipart:{image:{name:'own-photo.png',mimeType:'image/png',buffer:png}}});expect(photo.ok()).toBeTruthy();const {path}=await photo.json();expect((await page.request.post('/api/action',{data:{type:'profile',name:people[0].name,handle:people[0].handle,avatar:path}})).ok()).toBeTruthy();await page.getByRole('button',{name:'Profile',exact:true}).click();const stats=page.locator('.profile-stats');expect(await stats.locator('button>span').allTextContents()).toEqual(['Takes','Followers','Following']);await expect(page.getByText('Votes received',{exact:true})).toHaveCount(0);await stats.getByRole('button',{name:'View followers',exact:true}).click();await expect(page.getByRole('dialog').getByRole('heading',{name:'Followers',exact:true})).toBeVisible();await expect(page.locator('.connection-person').filter({hasText:'Robin Fixture'})).toBeVisible();await page.locator('.connection-person').filter({hasText:'Robin Fixture'}).click();await expect(page.locator('.profile-name h1')).toHaveText('Robin Fixture');await page.getByRole('button',{name:'Back',exact:true}).click();await expect(page.locator('.profile-name h1')).toHaveText('Alex Fixture');await stats.getByRole('button',{name:'View following',exact:true}).click();await expect(page.getByRole('dialog').getByRole('heading',{name:'Following',exact:true})).toBeVisible();await expect(page.locator('.connection-person').filter({hasText:'Robin Fixture'})).toBeVisible();await page.getByRole('button',{name:'Unfollow Robin Fixture',exact:true}).click();await expect(page.locator('.connection-person').filter({hasText:'Robin Fixture'})).toHaveCount(0);expect((await page.request.post('/api/action',{data:{type:'follow',handle:people[1].handle,enabled:true}})).ok()).toBeTruthy();await page.getByRole('button',{name:'Close',exact:true}).click();
+ await login(page,0);const png=await sharp({create:{width:600,height:800,channels:3,background:'#673c54'}}).png().toBuffer();const photo=await page.request.post('/api/media',{multipart:{image:{name:'own-photo.png',mimeType:'image/png',buffer:png}}});expect(photo.ok()).toBeTruthy();const {path}=await photo.json();expect((await page.request.post('/api/action',{data:{type:'profile',name:people[0].name,handle:people[0].handle,avatar:path}})).ok()).toBeTruthy();await page.getByRole('button',{name:'Profile',exact:true}).click();const stats=page.locator('.profile-stats');await expect(stats.locator('button>span')).toHaveText(['Takes','Followers','Following']);await expect(page.getByText('Votes received',{exact:true})).toHaveCount(0);await stats.getByRole('button',{name:'View followers',exact:true}).click();await expect(page.getByRole('dialog').getByRole('heading',{name:'Followers',exact:true})).toBeVisible();await expect(page.locator('.connection-person').filter({hasText:'Robin Fixture'})).toBeVisible();await page.locator('.connection-person').filter({hasText:'Robin Fixture'}).click();await expect(page.locator('.profile-name h1')).toHaveText('Robin Fixture');await page.getByRole('button',{name:'Back',exact:true}).click();await expect(page.locator('.profile-name h1')).toHaveText('Alex Fixture');await stats.getByRole('button',{name:'View following',exact:true}).click();await expect(page.getByRole('dialog').getByRole('heading',{name:'Following',exact:true})).toBeVisible();await expect(page.locator('.connection-person').filter({hasText:'Robin Fixture'})).toBeVisible();await page.getByRole('button',{name:'Unfollow Robin Fixture',exact:true}).click();await expect(page.locator('.connection-person').filter({hasText:'Robin Fixture'})).toHaveCount(0);expect((await page.request.post('/api/action',{data:{type:'follow',handle:people[1].handle,enabled:true}})).ok()).toBeTruthy();await page.getByRole('button',{name:'Close',exact:true}).click();
  const caption=await page.locator('.profile-photo-caption').boundingBox(),image=await page.locator('.profile-photo').boundingBox(),actions=await page.locator('.profile-actions').boundingBox();expect(Math.abs(image!.y+image!.height-(actions!.y+actions!.height))).toBeLessThan(3);expect(image!.height).toBeLessThan(470);await expect(page.locator('.profile-photo')).toHaveCSS('object-position','50% 50%');if(info.project.name==='mobile'){const nav=await page.locator('.mobile-nav').boundingBox(),height=await page.evaluate(()=>innerHeight);expect(nav!.height).toBe(54);expect(height-nav!.y-nav!.height).toBeGreaterThanOrEqual(5);expect(height-nav!.y-nav!.height).toBeLessThan(15);await page.getByRole('button',{name:'Explore',exact:true}).click();await expect(page.locator('.mobile-nav [data-page=explore]')).toHaveAttribute('aria-current','page');await page.getByRole('button',{name:'Profile',exact:true}).click()}await page.screenshot({path:'outputs/compact-profile-'+info.project.name+'.png',fullPage:true});
 });
 
@@ -113,4 +129,53 @@ test('daily debate and private topic preferences persist and can be reversed',as
  await page.getByLabel('Food preference').selectOption('Default');
  await page.getByRole('button',{name:'Save preferences'}).click();
  await expect(page.getByText('Preferences saved.')).toBeVisible();
+});
+
+test('play a prediction, export Wrapped and publish a linked countertake',async({page},info)=>{
+ await login(page,1);
+ const dialog=page.getByRole('dialog');
+ await page.getByRole('button',{name:'Predict the Split'}).click();
+ const slider=dialog.getByRole('slider');
+ await expect(slider).toBeVisible();
+ const question=await dialog.locator('h3').innerText();
+ await dialog.getByRole('button',{name:'Skip this take'}).click();
+ await expect(dialog.locator('h3')).toBeVisible();await expect(dialog.locator('h3')).not.toHaveText(question);
+ await slider.focus();await slider.press('ArrowRight');
+ await expect(dialog.getByText('51% Agree')).toBeVisible();
+ await page.screenshot({path:'outputs/play-'+info.project.name+'.png'});
+ await dialog.getByRole('button',{name:'Disagree',exact:true}).click();
+ await expect(dialog.getByText('Actual split before you voted')).toBeVisible();
+ await dialog.getByRole('button',{name:'My prediction stats'}).click();
+ await expect(dialog.locator('.stat-grid')).toBeVisible();
+ await page.screenshot({path:'outputs/wrapped-'+info.project.name+'.png'});
+ const download=page.waitForEvent('download');
+ await dialog.getByRole('button',{name:'Save highlights image'}).click();
+ expect((await download).suggestedFilename()).toBe('my-hottakes-wrapped.png');
+ await dialog.getByRole('button',{name:'Close'}).click();
+ await page.locator('.take-title').first().click();
+ const original=await page.locator('.take-card h2').innerText();
+ await page.getByRole('button',{name:'Countertake',exact:true}).click();
+ const title='Opposite view '+suffix+info.project.name;
+ await dialog.getByLabel('Your countertake').fill(title);
+ await dialog.getByRole('button',{name:'Post countertake'}).click();
+ await expect(page.locator('.take-card h2')).toHaveText(title);
+ await expect(page.locator('.counter-parent')).toContainText(original);
+ await page.locator('.counter-parent').click();
+ await expect(page.locator('.take-card h2')).toHaveText(original);
+ await page.locator('.counter-list summary').click();
+ await expect(page.locator('.counter-list')).toContainText(title);
+ await page.getByRole('button',{name:'Debate battles',exact:true}).click();
+ await dialog.getByLabel('Opponent username').fill('@'+people[0].handle);
+ await dialog.getByRole('button',{name:'Send invitation'}).click();
+ await expect(dialog.getByText('Cancel invitation')).toBeVisible();
+ await dialog.getByText('Cancel invitation').click();
+ await expect(dialog.getByText('Cancel invitation')).toHaveCount(0);
+ await dialog.getByRole('button',{name:'Close'}).click();
+ await page.getByRole('button',{name:'Profile',exact:true}).click();
+ await expect(page.getByRole('button',{name:'My Wrapped'})).toBeVisible();
+ await page.getByRole('button',{name:'View followers'}).click();
+ await dialog.getByText('@'+people[0].handle,{exact:true}).click();
+ await page.getByRole('button',{name:'Compare opinions'}).click();
+ await dialog.getByRole('button',{name:'Invite to compare'}).click();
+ await expect(dialog.getByRole('button',{name:'Stop comparing'})).toBeVisible();
 });

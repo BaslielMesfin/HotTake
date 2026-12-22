@@ -163,3 +163,13 @@ Never commit `.env.local`, database exports, Google client secrets, or the Supab
 - The first feed request each UTC day selects a reviewed public debate. The selection rotates away from recent picks, prefers real authors and can fall back to labeled sample content. Votes stay open on the original post.
 - Activity alerts control future notifications. Push is optional per browser, requires HTTPS or localhost, and uses a generic lock-screen message. A service-only database record stores the automatically generated VAPID key pair. Keep the pair stable across restores.
 - Delivery runs after app actions. It is best effort, with no durable retry on transport failure. The Activity inbox is authoritative. To test on a physical device, opt in on a test account, follow it from a second test account, then open the notification and confirm Activity opens. Disable push afterward.
+
+### Debate features
+
+- **Predict the Split** in Home lets a signed-in player estimate agreement on a public take they have not voted on. The recorded score is 100 minus the absolute percentage-point error using the split immediately before that vote. Skip changes neither the vote nor the score. The normal feed still shows percentages.
+- **My Wrapped** on your profile summarizes current visible votes, arguments, predictions, credited persuasion and recent side changes. Only credited changes can be reconstructed from before the migration. The downloadable image excludes the private timeline.
+- **Compare opinions** on a mutual follower’s profile requires both people to agree. Food, Music and Tech count, with a minimum of five common votes. Either user can revoke consent. Blocking or unfollowing removes it.
+- **Countertake** publishes a linked response. **Debate battles** invites a mutual follower to exchange openings, rebuttals and closings. Arguments remain public replies. Other signed-in viewers can judge after six turns. Open Challenges to find battles and use Refresh battles for updates.
+- Share cards link to the public take by QR code. Exports use the origin of the current app, so use the production domain for public links.
+
+Run the dedicated four-user integration locally with `node --import tsx --test tests/arena.test.ts`. The test creates and removes local accounts. It checks permissions, privacy, duplicate predictions, judging, hidden content and credit for changing a vote.
