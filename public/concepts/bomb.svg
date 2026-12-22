@@ -3,14 +3,22 @@
   <style>
     @media (prefers-reduced-motion: no-preference) {
       .spark {
-        transform-origin: 439px 215px;
+        transform-origin: 431px 152px;
         animation: flicker 2.6s ease-in-out infinite;
       }
+      .glow { animation: glow 2.6s ease-in-out infinite; }
       @keyframes flicker {
-        0%, 42%, 76%, 100% { transform: scale(1); opacity: 1; }
-        52% { transform: scale(.91) rotate(-5deg); opacity: .82; }
-        61% { transform: scale(1.10) rotate(5deg); opacity: 1; }
-        69% { transform: scale(.97); opacity: .91; }
+        0%, 43%, 78%, 100% { transform: scale(1); stroke: #df5877; }
+        51% { transform: scale(.86); stroke: #c74262; }
+        59% { transform: scale(1.16); stroke: #ffb19c; }
+        65% { transform: scale(.98); stroke: #ec7182; }
+        70% { transform: scale(1.06); stroke: #ff948c; }
+      }
+      @keyframes glow {
+        0%, 51%, 78%, 100% { opacity: 0; }
+        59% { opacity: .53; }
+        65% { opacity: .09; }
+        70% { opacity: .27; }
       }
     }
   </style>
@@ -20,11 +28,17 @@
       <stop offset=".5" stop-color="#bf3d61"/>
       <stop offset="1" stop-color="#852142"/>
     </linearGradient>
+    <radialGradient id="ember">
+      <stop stop-color="#ff9982"/>
+      <stop offset="1" stop-color="#ff5978" stop-opacity="0"/>
+    </radialGradient>
   </defs>
   <path d="M319 141C333 37 432 56 431 137" fill="none" stroke="url(#burgundy)" stroke-width="30" stroke-linecap="round"/>
   <g fill="url(#burgundy)">
     <path d="M259 132Q265 113 285 120L362 150Q381 157 373 176L354 222L239 183Z"/>
     <path fill-rule="evenodd" d="M218 133a179 179 0 1 0 0 358a179 179 0 1 0 0-358ZM83 293C91 235 136 189 195 179C218 175 224 210 201 214C157 221 124 255 118 298C115 321 80 316 83 293Z"/>
-    <path class="spark" d="M438 165L456 194L492 198L467 225L473 260L439 244L407 261L412 225L386 200L422 194Z"/>
   </g>
+  <circle class="glow" cx="433" cy="182" r="70" fill="url(#ember)" opacity="0"/>
+  <path class="spark" d="M414 180l-14 23M434 192l5 41M458 170l23 14"
+        fill="none" stroke="#df5877" stroke-width="17" stroke-linecap="round"/>
 </svg>
