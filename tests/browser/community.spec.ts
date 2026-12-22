@@ -66,7 +66,17 @@ test('private group invite, message, voting and creator controls',async({page,br
  const groupName='Private '+suffix+' '+info.project.name;await page.getByLabel('Group name',{exact:true}).fill(groupName);await page.locator('.chat-member-choice').filter({hasText:'Robin Fixture'}).getByRole('checkbox').check();await page.getByRole('button',{name:'Create private group',exact:true}).click();await expect(page.getByRole('heading',{name:groupName,exact:true})).toBeVisible();
  const privateTake='Private opinion '+suffix+' '+info.project.name;await page.getByRole('button',{name:'Private take',exact:true}).click();await page.getByLabel('Private group take',{exact:true}).fill(privateTake);await page.getByRole('button',{name:'Post private take',exact:true}).click();const poll=page.locator('.chat-message').filter({hasText:privateTake});await expect(poll).toBeVisible();await expect(poll).toHaveCSS('flex-direction','row-reverse');await poll.getByRole('button',{name:'Agree 0%',exact:true}).click();await expect(poll.getByRole('button',{name:'Agree 100%',exact:true})).toHaveAttribute('aria-pressed','true');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();await page.screenshot({path:'outputs/group-'+info.project.name+'.png',fullPage:true});
- await page.getByRole('button',{name:'Group settings'}).click();await page.getByRole('button',{name:'Make admin Robin Fixture',exact:true}).click();await expect(page.getByRole('button',{name:'Remove admin from Robin Fixture',exact:true})).toBeVisible();
+ await poll.getByRole('button',{name:'Pin',exact:true}).click();
+ await expect(page.locator('.board summary')).toContainText(privateTake);
+ await page.getByRole('button',{name:'Search messages'}).click();
+ await page.getByLabel('Search loaded messages').fill('No matching text here');
+ await expect(poll).toHaveCount(0);
+ await page.getByRole('button',{name:'Search messages'}).click();
+ await expect(poll).toBeVisible();
+ await page.getByRole('button',{name:'Group settings'}).click();
+ await page.getByLabel('Group rules').fill('Be kind');
+ await page.getByRole('button',{name:'Save rules'}).click();
+ await expect(page.getByRole('button',{name:'Save rules'})).toBeDisabled();await page.getByRole('button',{name:'Make admin Robin Fixture',exact:true}).click();await expect(page.getByRole('button',{name:'Remove admin from Robin Fixture',exact:true})).toBeVisible();
  await page.getByRole('button',{name:'Create invite link',exact:true}).click();const invite=await page.getByLabel('Group invite link',{exact:true}).inputValue();expect(invite).toMatch(/\/#join\/[a-f0-9]{64}$/);
  const outsider=await browser.newContext(),joiner=await outsider.newPage();
  try{
@@ -178,4 +188,44 @@ test('play a prediction, export Wrapped and publish a linked countertake',async(
  await page.getByRole('button',{name:'Compare opinions'}).click();
  await dialog.getByRole('button',{name:'Invite to compare'}).click();
  await expect(dialog.getByRole('button',{name:'Stop comparing'})).toBeVisible();
+});
+
+test('topic membership, public spotlight and creator feature',async({page},info)=>{
+ const id=crypto.randomUUID(),text='A featured take '+suffix;
+ expect((await admin.from('posts').insert({id,text,user_id:people[0].id,category:'Music'})).error).toBeNull();
+ await login(page,0);
+ const button=(name:string)=>page.getByRole('button',{name,exact:true});
+ await button('Explore').click();
+ await button('Music community').click();
+ await button('Join').click();
+ await page.locator('.club-detail select').selectOption(id);
+ await expect(page.locator('.club-post')).toContainText(text);
+ await page.screenshot({path:'outputs/communities-'+info.project.name+'.png'});
+ await button('Leave').click();
+ await expect(button('Join')).toBeVisible();
+ await button('Profile').click();
+ await button('Feature a take').click();
+ await page.getByLabel('Featured take',{exact:true}).selectOption(id);
+ await expect(page.locator('.creator-strip .club-post')).toContainText(text);
+ await page.locator('.creator-strip .club-post').click();
+ await expect(page.getByRole('heading',{name:text})).toBeVisible();
+});
+
+test('pin, archive and restore a conversation',async({page})=>{
+ await login(page,0);
+ const r=await page.request.post('/api/conversations',{data:{type:'start-direct',userId:people[1].id}});
+ expect(r.ok(),await r.text()).toBeTruthy();
+ await page.getByRole('button',{name:'Chats',exact:true}).click();
+ const select=page.getByLabel('Organize Robin Fixture');
+ await select.selectOption('pinned');
+ await expect(select).toHaveValue('pinned');
+ await select.selectOption('archived');
+ await expect(select).toHaveCount(0);
+ await page.getByRole('button',{name:'Archived',exact:true}).click();
+ await expect(select).toHaveValue('archived');
+ await select.selectOption('clear');
+ await expect(select).toHaveCount(0);
+ await page.getByRole('button',{name:'All',exact:true}).click();
+ await expect(select).toHaveValue('clear');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
 });

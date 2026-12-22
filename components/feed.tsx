@@ -1,4 +1,5 @@
 'use client';
+import {Communities} from './communities';
 import {useEffect} from 'react';
 import {useApp} from './app-context';
 import {PeopleResults} from './people-search';
@@ -18,7 +19,7 @@ export default function Feed(){const{state,page,setModal,requireAccount,refreshP
   const timer=setTimeout(refreshPage,ms+1000);return()=>clearTimeout(timer)
  },[showDaily,featured?.endsAt]);
  if(page==='saved')return <><div className="topline"><h1>Saved takes</h1></div>{state.posts.map(p=><TakeCard key={p.id} take={p}/>)}<LoadMore/>{!state.posts.length&&<div className="empty">No saved takes yet.</div>}</>;
- if(page==='explore')return <><div className="topline"><h1>Explore</h1></div><label className="search mobile-search"><Icon name="search"/><input aria-label="Search all takes" placeholder="Search takes or people" maxLength={100} value={query} onChange={e=>setQuery(e.target.value)}/></label>{query?<><PeopleResults key={query} query={query}/>{rows.map(p=><TakeCard key={p.id} take={p}/>)}<LoadMore/>{!rows.length&&<div className="empty">No takes found. Try a different word.</div>}</>:<><div className="category-grid">{categories.slice(1).filter(c=>!state.preferences?.muted.includes(c)).map(c=><button key={c} className="category-tile" onClick={()=>{navigate('feed');setCategory(c)}}><span><Icon name={categoryIcons[c]}/></span>{c}</button>)}</div>{state.user&&<button className="secondary topic-settings" onClick={()=>navigate('settings')}><Icon name="settings"/>Manage topics</button>}<h2 className="section-title">Starting conversations</h2>{state.posts.map(p=><TakeCard key={p.id} take={p}/>)}<LoadMore/></>}</>;
+ if(page==='explore')return <><div className="topline"><h1>Explore</h1></div><label className="search mobile-search"><Icon name="search"/><input aria-label="Search all takes" placeholder="Search takes or people" maxLength={100} value={query} onChange={e=>setQuery(e.target.value)}/></label>{query?<><PeopleResults key={query} query={query}/>{rows.map(p=><TakeCard key={p.id} take={p}/>)}<LoadMore/>{!rows.length&&<div className="empty">No takes found. Try a different word.</div>}</>:<><Communities/>{state.user&&<button className="secondary topic-settings" onClick={()=>navigate('settings')}><Icon name="settings"/>Manage topics</button>}<h2 className="section-title">Starting conversations</h2>{state.posts.map(p=><TakeCard key={p.id} take={p}/>)}<LoadMore/></>}</>;
  return <><div className="topline feed-heading"><h1>Hot takes.</h1><button className="circle" aria-label="Explore takes" onClick={()=>navigate('explore')}><Icon name="search"/></button></div>{showDaily&&<button className="daily-debate" onClick={()=>openTake(featured.id)}>
  <span className="daily-title"><Icon name="flame"/>Daily debate{featured.sample?' · Sample':''}
  <time dateTime={featured.endsAt}>Until {new Date(featured.endsAt).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}</time></span>

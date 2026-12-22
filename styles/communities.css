@@ -1,0 +1,28 @@
+.clubs,.creator-strip{margin:18px 0;text-align:left}
+.club-line,.thread-open>.chat-thread-meta,.room-tools{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.club-line h2,.club-line h3{font-size:19px;letter-spacing:-.5px;margin:0}
+.club-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.club-grid button{display:grid;justify-items:start;gap:4px;padding:14px;border-radius:18px;background:#ffffff08;color:inherit;border:1px solid #ffffff0c}
+.club-grid svg{width:21px;height:21px;color:#ef9dac;margin-bottom:7px}
+.club-grid button:is(:hover,[aria-pressed=true]){background:linear-gradient(130deg,#79304a,#4b2036);border-color:#ffbac735}
+.club-grid button[aria-pressed=true] small{color:#fff}
+.clubs small,.creator-strip small{font-size:12px;color:#bdb6c1;display:block}
+.club-detail,.creator-strip{border-bottom:1px solid #ffffff16;padding:12px 0}
+.club-detail label{display:block;font-size:14px;margin:12px 0}
+.club-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#ffabbc;padding:8px 0;font-weight:600}
+.club-link svg{width:16px;height:16px}
+.club-post{display:block;width:100%;text-align:left;overflow-wrap:anywhere;padding:14px 0;border-top:1px solid #ffffff12;font-weight:600;font-size:17px;color:inherit}
+.club-post small{margin-bottom:6px;color:#f9adbd;font-weight:500}
+.community-search,.room-tools select,.club-detail select,.creator-strip select,.chat-editor textarea{background:#212126;color:#faf4f7;font:inherit;font-size:16px;padding:11px 12px;border:1px solid #ffffff19;border-radius:14px;width:100%;min-width:0;margin:7px 0}
+.room-tools select{flex:0 0 94px;font-size:13px;padding:10px 6px}
+.room-tools .chat-room{min-width:0;flex:1}
+.room-tools .chat-room-copy strong small{display:inline;color:#ffafc3}
+.thread-open>.chat-thread-meta{padding:4px 0}
+.thread-open>.chat-thread-meta .circle{height:36px;width:36px;flex-shrink:0}
+.thread-open>.community-search{flex-shrink:0}
+.board{padding:9px 12px;background:#8d395327;border-left:3px solid #db7994;flex-shrink:0;max-height:22dvh;overflow:auto;font-size:14px}
+.board summary{cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#ffc1cd}
+.board p{white-space:pre-wrap;overflow-wrap:anywhere}
+.chat-message-byline .club-link{font-size:12px;padding:4px}
+.chat-editor textarea{resize:vertical;min-height:78px}
+@media(max-width:370px){.club-grid button{padding:10px}.club-grid strong{font-size:14px}.room-tools select{flex-basis:82px}}
