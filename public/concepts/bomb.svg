@@ -2,10 +2,13 @@
   <title id="title">HotTakes - Lit fuse</title>
   <style>
     @media (prefers-reduced-motion: no-preference) {
-      .spark {
-        transform-origin: 431px 152px;
+      .spark path {
+        transform-box: fill-box;
+        transform-origin: center;
         animation: flicker 2.6s ease-in-out infinite;
       }
+      .spark path:nth-child(2) { animation-delay: -130ms; }
+      .spark path:nth-child(3) { animation-delay: 160ms; }
       .glow { animation: glow 2.6s ease-in-out infinite; }
       @keyframes flicker {
         0%, 43%, 78%, 100% { transform: scale(1); fill: #df5877; }
@@ -41,7 +44,7 @@
   <circle class="glow" cx="443" cy="206" r="61" fill="url(#ember)" opacity="0"/>
   <g class="spark" fill="#df5877">
     <path d="M454 158C458 193 463 200 494 207C463 212 458 221 454 256C449 221 444 212 411 207C444 200 449 193 454 158Z"/>
-    <path d="M405 151Q407 171 424 173Q407 176 405 195Q402 176 386 173Q402 171 405 151Z"/>
+    <path d="M405 159Q407 179 424 181Q407 184 405 203Q402 184 386 181Q402 179 405 159Z"/>
     <path d="M418 221Q420 237 434 239Q420 241 418 257Q416 241 402 239Q416 237 418 221Z"/>
   </g>
 </svg>
