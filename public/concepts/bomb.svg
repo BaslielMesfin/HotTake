@@ -1,16 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="title">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="12 12 492 492" width="512" height="512" role="img" aria-labelledby="title">
   <title id="title">HotTakes - Lit fuse</title>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .spark {
+        transform-origin: 439px 215px;
+        animation: flicker 2.6s ease-in-out infinite;
+      }
+      @keyframes flicker {
+        0%, 42%, 76%, 100% { transform: scale(1); opacity: 1; }
+        52% { transform: scale(.91) rotate(-5deg); opacity: .82; }
+        61% { transform: scale(1.10) rotate(5deg); opacity: 1; }
+        69% { transform: scale(.97); opacity: .91; }
+      }
+    }
+  </style>
   <defs>
     <linearGradient id="burgundy" gradientUnits="userSpaceOnUse" x1="130" y1="80" x2="332" y2="470">
-      <stop stop-color="#d65775"/>
-      <stop offset=".5" stop-color="#a2254a"/>
-      <stop offset="1" stop-color="#660e32"/>
+      <stop stop-color="#ed7890"/>
+      <stop offset=".5" stop-color="#bf3d61"/>
+      <stop offset="1" stop-color="#852142"/>
     </linearGradient>
   </defs>
   <path d="M319 141C333 37 432 56 431 137" fill="none" stroke="url(#burgundy)" stroke-width="30" stroke-linecap="round"/>
   <g fill="url(#burgundy)">
     <path d="M259 132Q265 113 285 120L362 150Q381 157 373 176L354 222L239 183Z"/>
     <path fill-rule="evenodd" d="M218 133a179 179 0 1 0 0 358a179 179 0 1 0 0-358ZM83 293C91 235 136 189 195 179C218 175 224 210 201 214C157 221 124 255 118 298C115 321 80 316 83 293Z"/>
-    <path d="M438 165L456 194L492 198L467 225L473 260L439 244L407 261L412 225L386 200L422 194Z"/>
+    <path class="spark" d="M438 165L456 194L492 198L467 225L473 260L439 244L407 261L412 225L386 200L422 194Z"/>
   </g>
 </svg>

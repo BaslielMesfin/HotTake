@@ -48,4 +48,6 @@ nav.account-shortcuts>button:last-child:nth-child(4),nav.account-shortcuts>butto
  .layout .topline>.page-back~.secondary{padding:9px;font-size:12px}
 }
 .feed-heading h1 img{vertical-align:middle;margin-right:7px;transform:translateY(-2px)}
-@media(max-width:355px){.layout .feed-heading>.page-back+h1{font-size:20px;letter-spacing:-1px}.feed-heading h1 img{width:22px;height:22px;margin-right:4px}}
+@media(max-width:355px){.layout .feed-heading>.page-back+h1{font-size:20px;letter-spacing:-1px}.feed-heading h1 img{width:24px;height:24px;margin-right:4px}}
+
+.brand-mark{display:contents}

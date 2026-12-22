@@ -9,7 +9,7 @@ self.addEventListener('notificationclick',event=>{
 });
 
 // Never store account pages, API responses, messages, or uploaded media.
-const shell='hottakes-shell-v5';
+const shell='hottakes-shell-v6';
 const assets=['/offline.html','/hot-192.png','/hot-512.png','/fonts/IBMPlexSans-Variable.woff2'];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(shell).then(cache=>cache.addAll(assets)));
