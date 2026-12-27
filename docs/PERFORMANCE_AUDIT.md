@@ -165,3 +165,28 @@ Deployment status: the chat and private-membership batch above is tested locally
 Both production migrations (202612120001 and 202612120002) were applied after local verification. Search now uses a separate paginated query for public profile fields, with visibility filters. Conversation muting hides the inbox badge for the current account. Older inbox pages use a timestamp and ID cursor. Local tests include 53 rooms, per-member mute isolation, blocked and suspended profiles, and removal from a private group.
 
 The home document starts one uncached feed request during parsing and hands it to the client. Votes show immediately and request a detail snapshot per take. Failed votes revert, and separate takes can settle out of order. The browser performance entry first-take measures navigation to the first frame callback after posts render. With NEXT_PUBLIC_ERROR_REPORTING=true, a 10% sample sends only duration and mobile layout flag to diagnostics. This is a lab and operational indicator, not field LCP or INP.
+
+## Phase 7 - mobile performance, feed quality and reliability
+
+Compared dfa99f4 with a3c7c47 on the public deployment. Each sample opened a fresh signed-out Edge context with a 390 by 844 viewport, no service worker, 4x CPU slowdown, 120 ms latency, 200,000 bytes/s down and 90,000 bytes/s up. Repeat with PLAYWRIGHT_CHANNEL set to msedge and run `node scripts/mobile-audit.mjs https://hot-take-cyan.vercel.app/`.
+
+| Lab measurement | Before | After |
+| --- | --- | --- |
+| First take, three completed visits (ms) | 6901, 6749, 6491 | 5701, 5151, 5197 |
+| Median first take | 6749 ms | 5197 ms |
+| Feed request duration (ms) | 620, 537, 459 | 588, 386, 419 |
+| Feed reads per completed Home visit | 1 | 1 |
+| Resource transfer excluding HTML | 534 KiB | 373 KiB |
+| Font transfer | 225 KiB | 62 KiB |
+| Script transfer | 254 KiB | 255 KiB |
+
+One additional post-deploy visit timed out waiting 30 seconds for a take. Its cause is unknown. A separate unthrottled check returned 19 cards, then three consecutive throttled visits each returned 19 with no uncaught page errors. The small sample does not establish field performance or tail reliability. First take uses the app's performance measure, not LCP. Resource totals include late scripts through 1.8 seconds after the card appeared. Deferring realtime moves script work off the initial render path. Different network response times also affect the result.
+
+### Behavior and checks
+
+- The Latin font retains variable weights, with the complete original WOFF2 for other scripts. Tested Latin, Greek and Cyrillic widths at four weights. The Amharic UI still relies on system coverage.
+- A direct Explore visit skips the Home request. Failed refreshes keep feed order. Saved items get a repeat penalty while their topic can boost unread items. Hidden takes no longer add positive interest. History is per account on the current device. This tunes candidates already returned by the server. No cross-device model or database change was made.
+- Room events during a pending action queue a catch-up read. New edits invalidate stale chat snapshots. With a 4x CPU slowdown and a simulated 1200 ms failing response, three local click-to-frame samples were 41/39/38 ms for a vote and 300/233/223 ms for a queued outgoing text. These measure UI feedback only. Measure actual delivery between two devices separately.
+- TypeScript and production build passed. The isolated loading and chat browser suites passed 31 checks, with the mobile-only glass check skipped on desktop. Live signed-out checks verified Explore, Chats and offline fallback at 390 and 1440 pixels. The worker cached only two icons, the Latin font and the offline page.
+- 24 Node tests passed. Six database tests and the original two database-backed install checks could not connect locally. Docker Desktop failed before starting the Linux engine while renaming its sailor-ingest socket. The isolated offline test and live signed-out checks above ran separately. No production accounts or data were used for mutation tests.
+- After local Supabase recovers, run npm test, npm run test:privacy, npm run test:conversations, npm run test:chat-http, npm run test:readiness and the browser suite. Confirm private membership isolation and removed-member behavior, compare real two-phone delivery, investigate cold-start timeouts and inspect ranking query plans with representative load before expanding the beta.
