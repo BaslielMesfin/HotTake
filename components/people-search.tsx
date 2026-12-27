@@ -1,12 +1,13 @@
 'use client';
 import {useEffect,useState} from 'react';
+import {SearchField} from './feedback';
 import {Avatar} from './take-card';
 import {useApp} from './app-context';
 import type {User} from '@/lib/types';
 
 export function Directory({children}:{children:React.ReactNode}){
  const [value,setValue]=useState('');
- return <><label className="search"><input placeholder="Search people" aria-label="Search people" maxLength={100} value={value} onChange={e=>setValue(e.target.value)}/></label>
+ return <><SearchField people value={value} onChange={setValue}/>
  {value.trim()?<PeopleResults key={value.trim()} query={value.trim()} standalone/>:children}</>
 }
 export function PeopleResults({query,standalone=false}:{query:string;standalone?:boolean}){

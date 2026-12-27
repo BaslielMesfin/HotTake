@@ -76,3 +76,42 @@ test('room events during a pending mute trigger a catch-up read',async({page})=>
  }finally{release()}
  await expect.poll(live.reads).toBeGreaterThan(before);
 });
+
+test('chat grows for multiline drafts and supports keyboard sending and swipe replies',async({page,isMobile})=>{
+ const sent:any[]=[];
+ const live=await setup(page,async body=>{sent.push(body);return {json:ack(body)}});
+ const input=page.getByRole('textbox',{name:'Message',exact:true});
+ const initial=(await input.boundingBox())!.height;
+ await input.fill('Line one');
+ await input.press('Shift+Enter');
+ await input.pressSequentially('Line two');
+ expect((await input.boundingBox())!.height).toBeGreaterThan(initial);
+ expect(sent).toHaveLength(0);
+ const record={id:'30000000-0000-4000-8000-000000000009',conversation_id:cid,user_id:other.id,kind:'text',body:'Swipe to answer',deleted:false,created_at:new Date().toISOString()};
+ live.emit('conversation_messages','INSERT',record);
+ const text=page.getByText(record.body,{exact:true});
+ await expect(text).toBeVisible();
+ if(isMobile){
+  const rect=(await text.boundingBox())!;
+  const x=rect.x+12,y=rect.y+6;
+  const client=await page.context().newCDPSession(page);
+  const swipe=async(dx:number,dy:number)=>{
+   await client.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
+   await client.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x+dx,y:y+dy}]});
+   await client.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+  };
+  await swipe(3,54);
+  await expect(page.locator('.reply-bar')).toHaveCount(0);
+  await swipe(68,1);
+  await expect(page.locator('.reply-bar')).toContainText(record.body);
+  await input.press('Escape');
+  await expect(page.locator('.reply-bar')).toHaveCount(0);
+  await input.press('Enter');
+  expect(sent).toHaveLength(0);
+  await input.press('Control+Enter');
+ }else await input.press('Enter');
+ await expect.poll(()=>sent.length).toBe(1);
+ expect(sent[0].text).toBe('Line one\nLine two');
+ await expect(input).toHaveValue('');
+ await expect.poll(async()=>(await input.boundingBox())!.height).toBe(initial);
+});

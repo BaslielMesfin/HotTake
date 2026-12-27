@@ -58,6 +58,7 @@ test('glass lens stays aligned on navigation and resize without an entrance anim
  await realtime(page);await page.route('**/api/state?**',route=>route.fulfill({json:snapshot}));
  await page.goto('/');await expect(page.locator('.take-card')).toHaveCount(1);
  const lens=page.locator('.nav-lens');
+ await expect(page.locator('.mobile-nav')).toHaveCSS('backdrop-filter','blur(7px)');
  expect(await lens.evaluate(el=>el.getAnimations().length)).toBe(0);
  for(const label of ['Home','Chats','Explore','Profile']){
   await page.getByRole('button',{name:label,exact:true}).click();
@@ -241,4 +242,30 @@ test('offline shell uses the small font and stores no private responses with fix
   await page.goto('/take/t1');
   await expect(page.getByRole('heading',{name:'You\u2019re offline'})).toBeVisible();
  }finally{await context.setOffline(false)}
+});
+
+test('Explore search clears from keyboard and touch while retaining focus',async({page})=>{
+ await realtime(page);
+ await page.route('**/api/state?**',route=>route.fulfill({json:snapshot}));
+ await page.route('**/api/people?**',route=>route.fulfill({json:{people:[],hasMore:false}}));
+ await page.goto('/#explore');
+ const input=page.getByRole('textbox',{name:'Search all takes'});
+ await input.fill('jazz');
+ await input.press('Escape');
+ await expect(input).toHaveValue('');
+ await input.fill('text');
+ await page.getByRole('button',{name:'Clear search',exact:true}).click();
+ await expect(input).toBeFocused();
+ await expect(input).toHaveValue('');
+});
+
+test('failed take photos can be retried without losing the post',async({page})=>{
+ await realtime(page);
+ await page.route('**/api/state?**',route=>route.fulfill({json:{...snapshot,posts:[{...take,background:'demo.jpg'}]}}));
+ let requests=0;
+ await page.route('**/media/demo.jpg',route=>++requests===1?route.abort():route.fulfill({path:'public/hot-192.png',contentType:'image/png'}));
+ await page.goto('/');
+ await page.getByRole('button',{name:'Retry photo'}).click({timeout:6000});
+ await expect.poll(()=>page.locator('.take-cover').evaluate((el:HTMLImageElement)=>el.naturalWidth)).toBe(192);
+ await expect(page.locator('.take-title')).toHaveText(take.text);
 });
