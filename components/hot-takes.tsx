@@ -3,7 +3,6 @@ import {signal} from '@/lib/discovery';
 import {useLabels} from './app-options';
 import {useCallback,useEffect,useLayoutEffect,useRef,useState,useMemo} from 'react';
 import dynamic from 'next/dynamic';
-import {createBrowserClient} from '@supabase/ssr';
 import {emptyState,type AppState,type Action,type Page,type FeedTab,type Side,type Reply,type Take} from '@/lib/types';
 import {AppContext,type ModalState} from './app-context';
 import {Icon} from './icons';
@@ -57,22 +56,25 @@ export default function HotTakes({initialTake}:{initialTake?:string}){
  const fetchPage=useCallback(async(showLoading=false)=>{const generation=++requestGeneration.current;const currentView=viewRef.current;pageAbort.current?.abort();const controller=new AbortController();pageAbort.current=controller;
   // Background updates retain every loaded page; explicit navigation starts at page one.
   const pages=showLoading?restorePages.current:Math.max(1,Math.ceil(stateRef.current.posts.length/20));restorePages.current=1;
-  if(showLoading)setFetching(true);setFeedError('');try{let next=await request('state',undefined,currentView,controller.signal);for(let i=1;i<pages&&next.pageInfo?.hasMore&&next.pageInfo.nextCursor;i++){if(generation!==requestGeneration.current)return;const extra=await request('state',undefined,{...currentView,cursor:next.pageInfo.nextCursor},controller.signal);next={...extra,posts:[...next.posts,...extra.posts.filter(p=>!next.posts.some(old=>old.id===p.id))],votes:{...next.votes,...extra.votes},likes:[...new Set([...next.likes,...extra.likes])]}}if(generation===requestGeneration.current){setFreshFeed('');
-   renderedViewKey.current=JSON.stringify(currentView);setState(next);setLoaded(true);setError('')}}catch(e){if(!controller.signal.aborted&&generation===requestGeneration.current){const message=(e as Error).message;if(stateRef.current.posts.length||stateRef.current.user)setFeedError(message);else setError(message)}}finally{if(pageAbort.current===controller)pageAbort.current=null;if(generation===requestGeneration.current)setFetching(false)}},[]);
+  if(showLoading)setFetching(true);setFeedError('');try{let next=await request('state',undefined,currentView,controller.signal);for(let i=1;i<pages&&next.pageInfo?.hasMore&&next.pageInfo.nextCursor;i++){if(generation!==requestGeneration.current)return false;const extra=await request('state',undefined,{...currentView,cursor:next.pageInfo.nextCursor},controller.signal);next={...extra,posts:[...next.posts,...extra.posts.filter(p=>!next.posts.some(old=>old.id===p.id))],votes:{...next.votes,...extra.votes},likes:[...new Set([...next.likes,...extra.likes])]}}if(generation===requestGeneration.current){setFreshFeed('');
+   renderedViewKey.current=JSON.stringify(currentView);setState(next);setLoaded(true);setError('');return true}return false}catch(e){if(!controller.signal.aborted&&generation===requestGeneration.current){const message=(e as Error).message;if(stateRef.current.posts.length||stateRef.current.user)setFeedError(message);else setError(message)}return false}finally{if(pageAbort.current===controller)pageAbort.current=null;if(generation===requestGeneration.current)setFetching(false)}},[]);
  const [freshFeed,setFreshFeed]=useState('');
+ const [routeReady,setRouteReady]=useState(false);
 
  useEffect(()=>{setFreshFeed('')},[viewKey,state.user?.id]);
  const refresh=useCallback(async()=>{if(['chats','settings'].includes(activePage.current)||pageAbort.current||morePending.current||interaction.current.modal||interaction.current.busy||document.activeElement?.matches('input,textarea,select'))return;await fetchPage(false)},[fetchPage]);
- useEffect(()=>{if(loaded&&['chats','settings'].includes(page)){pageAbort.current?.abort();pageAbort.current=null;setFetching(false);return}const timer=setTimeout(()=>void fetchPage(true),0);return()=>{clearTimeout(timer);pageAbort.current?.abort();pageAbort.current=null;requestGeneration.current++}},[page,viewKey,fetchPage]);
+ useEffect(()=>{if(!routeReady)return;if(loaded&&['chats','settings'].includes(page)){pageAbort.current?.abort();pageAbort.current=null;setFetching(false);return}const timer=setTimeout(()=>void fetchPage(true),0);return()=>{clearTimeout(timer);pageAbort.current?.abort();pageAbort.current=null;requestGeneration.current++}},[routeReady,page,viewKey,fetchPage]);
  useEffect(()=>{const update=()=>setOffline(!navigator.onLine);update();window.addEventListener('online',update);window.addEventListener('offline',update);return()=>{window.removeEventListener('online',update);window.removeEventListener('offline',update)}},[]);
- const loadMore=async()=>{const current=stateRef.current;if(query!==searchQuery||renderedViewKey.current!==viewKey||morePending.current||!current.pageInfo?.hasMore||!current.pageInfo.nextCursor)return;morePending.current=true;setLoadingMore(true);const generation=++requestGeneration.current;try{const next=await request('state',undefined,{...viewRef.current,cursor:current.pageInfo.nextCursor});if(generation===requestGeneration.current)setState(prev=>({...next,posts:[...prev.posts,...next.posts.filter(p=>!prev.posts.some(old=>old.id===p.id))],votes:{...prev.votes,...next.votes},likes:[...new Set([...prev.likes,...next.likes])]}))}catch(e){toast((e as Error).message)}finally{morePending.current=false;setLoadingMore(false)}};
+ const loadMore=async()=>{const current=stateRef.current;if(pageAbort.current||query!==searchQuery||renderedViewKey.current!==viewKey||morePending.current||!current.pageInfo?.hasMore||!current.pageInfo.nextCursor)return;morePending.current=true;setLoadingMore(true);const generation=++requestGeneration.current;try{const next=await request('state',undefined,{...viewRef.current,cursor:current.pageInfo.nextCursor});if(generation===requestGeneration.current)setState(prev=>({...next,posts:[...prev.posts,...next.posts.filter(p=>!prev.posts.some(old=>old.id===p.id))],votes:{...prev.votes,...next.votes},likes:[...new Set([...prev.likes,...next.likes])]}))}catch(e){toast((e as Error).message)}finally{morePending.current=false;setLoadingMore(false)}};
  const appendReplies=(id:string,replies:Reply[],liked:string[])=>setState(prev=>({...prev,likes:[...new Set([...prev.likes,...liked])],posts:prev.posts.map(p=>p.id===id?{...p,replies:[...p.replies,...replies.filter(r=>!p.replies.some(old=>old.id===r.id))]}:p)}));
  useEffect(()=>{const url=new URL(location.href),authError=url.searchParams.get('auth_error');if(authError){toast(authMessages[authError]||authMessages.google_failed);setModal({type:'login',error:authMessages[authError]||authMessages.google_failed});url.searchParams.delete('auth_error');history.replaceState(null,'',url.pathname+url.search+url.hash)}const hash=()=>{if(location.hash==='#explore')setPage('explore');else if(location.hash==='#chats')setPage('chats');else if(location.hash==='#activity')setPage('activity');else if(location.hash.startsWith('#take/')){try{setSelected(decodeURIComponent(location.hash.slice(6)));setPage('detail')}catch{setSelected('');setPage('detail')}}else if(/^#join\/[a-f0-9]{64}$/.test(location.hash)){setInviteToken(location.hash.slice(6));setPage('chats')}else if(!initialTake)setPage('feed')};
-  hash();history.replaceState({ht:entry.current},'',location.href);
+  hash();setRouteReady(true);history.replaceState({ht:entry.current},'',location.href);
   const changed=()=>{if(history.state?.ht==null)hash()};
   const old=history.scrollRestoration;history.scrollRestoration='manual';
   window.addEventListener('hashchange',changed);return()=>{history.scrollRestoration=old;window.removeEventListener('hashchange',changed);if(toastTimer.current)clearTimeout(toastTimer.current)}},[initialTake]);
- useEffect(()=>{if(!loaded)return;const url=process.env.NEXT_PUBLIC_SUPABASE_URL,key=process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;if(!url||!key)return;const db=createBrowserClient(url,key,{isSingleton:false,cookieOptions:{secure:window.location.protocol==='https:',sameSite:'lax',path:'/'}});let timer:ReturnType<typeof setTimeout>,cancelled=false,connectedBefore=false;const update=(event?:{table:string;eventType:string;new:Record<string,unknown>})=>{
+ useEffect(()=>{if(!loaded)return;const url=process.env.NEXT_PUBLIC_SUPABASE_URL,key=process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;if(!url||!key)return;
+  let dispose:(()=>void)|undefined,retry:ReturnType<typeof setTimeout>;
+  let timer:ReturnType<typeof setTimeout>,cancelled=false,connectedBefore=false;const update=(event?:{table:string;eventType:string;new:Record<string,unknown>})=>{
   clearTimeout(timer);
   const view=viewRef.current;
   if(activePage.current==='feed'&&window.scrollY>180&&event?.table==='posts'&&event.eventType==='INSERT'&&
@@ -80,7 +82,35 @@ export default function HotTakes({initialTake}:{initialTake?:string}){
    setFreshFeed(JSON.stringify(view));return;
   }
   timer=setTimeout(()=>void refresh(),160)
- };const channel=db.channel('hottakes-'+(state.user?.id||'guest'));for(const table of ['posts','replies','notifications','challenges','profiles','reposts'])channel.on('postgres_changes',{event:'*',schema:'public',table},update);void(async()=>{const{data:{session}}=await db.auth.getSession();if(session)await db.realtime.setAuth(session.access_token);if(!cancelled)channel.subscribe(status=>{if(status==='SUBSCRIBED'){if(connectedBefore)update();connectedBefore=true}})})();const focus=()=>void refresh();window.addEventListener('focus',focus);return()=>{cancelled=true;clearTimeout(timer);void db.removeChannel(channel);window.removeEventListener('focus',focus)}},[loaded,state.user?.id,refresh]);
+ };
+ // The initial feed does not need the realtime client to render.
+ async function connect(){
+  try{
+   const {createBrowserClient}=await import('@supabase/ssr');
+   if(cancelled)return;
+   const db=createBrowserClient(url!,key!,{isSingleton:false,cookieOptions:{secure:location.protocol==='https:',sameSite:'lax',path:'/'}});
+   const {data:{session}}=await db.auth.getSession();
+   if(cancelled)return;
+   if(session)await db.realtime.setAuth(session.access_token);
+   if(cancelled)return;
+   const channel=db.channel('hottakes-'+(state.user?.id||'guest'));
+   dispose=()=>{void db.removeChannel(channel)};
+   for(const table of ['posts','replies','notifications','challenges','profiles','reposts']){
+    channel.on('postgres_changes',{event:'*',schema:'public',table},update);
+   }
+   channel.subscribe(status=>{
+    if(!cancelled&&status==='SUBSCRIBED'){if(connectedBefore)update();connectedBefore=true}
+   });
+  }catch{
+   dispose?.();dispose=undefined;
+   if(!cancelled)retry=setTimeout(connect,15000);
+  }
+ }
+ void connect();
+ const focus=()=>void refresh();
+ window.addEventListener('focus',focus);
+ return()=>{cancelled=true;clearTimeout(timer);clearTimeout(retry);dispose?.();window.removeEventListener('focus',focus)}
+ },[loaded,state.user?.id,refresh]);
  const previousModal=useRef(modal);useEffect(()=>{if(previousModal.current&&!modal&&loaded)void refresh();previousModal.current=modal},[modal,loaded,refresh]);
  const requireAccount=()=>{if(state.user)return true;setModal({type:'login'});return false};
  const navigate=(p:Page)=>{if(p===page){if(page==='feed'){if(window.scrollY>50)window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});else window.dispatchEvent(new Event('ht:refresh'))}return}remember();setPage(p);setSelected('');setProfile('me');setProfileMode('takes');setCategory('All takes');setQuery('');window.scrollTo(0,0)};

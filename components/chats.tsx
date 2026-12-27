@@ -46,6 +46,7 @@ export default function Chats(){
   finally{if(serial===generation.current){setLoading(false);setOlder(false)}}
  },[toast]);
  useEffect(()=>{if(state.user)void load(selected);return()=>{generation.current++}},[selected,state.user?.id,load]);
+ const deferredRefresh=useRef<(()=>void)|null>(null);
  const perform=async(type:string,extra:Record<string,unknown>={}):Promise<ChatResult|undefined>=>{
   if(pending.current)return;pending.current=true;setBusy(true);setError('');
   try{
@@ -53,7 +54,7 @@ export default function Chats(){
    const cid=result.conversationId||'';setSelected(cid);
    setData(prev=>mergeChatHistory(prev,result.snapshot));
    return result;
-  }catch(e){setError((e as Error).message);return undefined}finally{pending.current=false;setBusy(false);setLoading(false)}
+  }catch(e){setError((e as Error).message);return undefined}finally{pending.current=false;setBusy(false);setLoading(false);setOlder(false);deferredRefresh.current?.();deferredRefresh.current=null}
  };
  useEffect(()=>{
   if(!state.user||busy||sending.current)return;
@@ -82,7 +83,14 @@ export default function Chats(){
  useEffect(()=>{
   if(!state.user)return;const url=process.env.NEXT_PUBLIC_SUPABASE_URL,key=process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;if(!url||!key)return;
   const db=createBrowserClient(url,key,{isSingleton:false,cookieOptions:{secure:location.protocol==='https:',sameSite:'lax',path:'/'}});let timer:ReturnType<typeof setTimeout>;let cancelled=false,connected=false,joinedBefore=false;
-  const refresh=()=>{clearTimeout(timer);timer=setTimeout(()=>{if(!pending.current)void load(selectedRef.current)},80)};
+  const refresh=()=>{
+   clearTimeout(timer);
+   timer=setTimeout(()=>{
+    if(cancelled)return;
+    if(pending.current){deferredRefresh.current=refresh;return}
+    void load(selectedRef.current);
+   },80);
+  };
   const channel=db.channel('private-chats-'+state.user.id);
   channel.on('postgres_changes',{event:'INSERT',schema:'public',table:'conversation_messages'},event=>{
    const row=event.new,id=String(row.id);if(seenMessages.current.has(id))return;
@@ -97,6 +105,7 @@ export default function Chats(){
   });
   channel.on('postgres_changes',{event:'UPDATE',schema:'public',table:'conversation_messages'},event=>{
    const row=event.new;
+   messageRevision.current++;
    setData(prev=>prev.selected?.id===row.conversation_id&&prev.selected?{...prev,selected:{...prev.selected,messages:prev.selected.messages.map(m=>m.id===row.id?{...m,text:row.deleted?'':row.body,editedAt:row.edited_at,deleted:row.deleted}:m)}}:prev);
    refresh();
   });
@@ -107,7 +116,7 @@ export default function Chats(){
   channel.on('postgres_changes',{event:'*',schema:'public',table:'conversation_events',filter:'user_id=eq.'+state.user.id},refresh);
   void(async()=>{const {data:{session}}=await db.auth.getSession();if(session)await db.realtime.setAuth(session.access_token);if(!cancelled)channel.subscribe(status=>{connected=status==='SUBSCRIBED';if(connected){if(joinedBefore)refresh();joinedBefore=true}})})();
   const interval=setInterval(()=>{if(!connected&&document.visibilityState==='visible'&&!pending.current)void load(selectedRef.current)},15000);window.addEventListener('focus',refresh);
-  return()=>{cancelled=true;clearTimeout(timer);clearInterval(interval);window.removeEventListener('focus',refresh);void db.removeChannel(channel)};
+  return()=>{cancelled=true;deferredRefresh.current=null;clearTimeout(timer);clearInterval(interval);window.removeEventListener('focus',refresh);void db.removeChannel(channel)};
  },[state.user?.id,load]);
  const lastMessage=data.selected?.messages.at(-1)?.id;const lastObserved=useRef('');useEffect(()=>{if(lastMessage&&lastObserved.current&&lastMessage!==lastObserved.current&&!nearBottom.current&&data.selected?.messages.at(-1)?.userId!==state.user?.id)setNewMessages(n=>n+1);lastObserved.current=lastMessage||''},[lastMessage,state.user?.id,data.selected]);
  useEffect(()=>{if(messagesRef.current&&nearBottom.current)messagesRef.current.scrollTop=messagesRef.current.scrollHeight},[lastMessage,selected,outbox.length]);

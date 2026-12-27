@@ -17,3 +17,15 @@ test('diversity preserves every item, with another author between repeated posts
  const items=['a','a','b'].map((handle,i)=>({handle,id:String(i),category:'Life'} as Take));
  assert.deepEqual(rankPage(items,[]).map(p=>p.id),['0','2','1']);
 });
+
+test('saving promotes related unread content without immediately repeating the saved take',()=>{
+ const now=Date.now();
+ const items=['Music','Tech','Music','Life'].map((category,i)=>({category,id:String(i),handle:'creator'+i} as Take));
+ const saved={id:'0',topic:'Music',at:now,kind:'save' as const};
+ const ranked=rankPage(items,[saved],now);
+ assert.equal(ranked[0].id,'2');
+ assert.equal(ranked.at(-1)?.id,'0');
+ assert.equal(rankPage(items,[saved,{...saved,kind:'hide'}],now)[0].id,'1');
+ assert.ok(!rankPage(items,[saved,{...saved,kind:'hide'}],now).some(p=>p.id==='0'));
+ assert.deepEqual(rankPage(items,[],now),items);
+});

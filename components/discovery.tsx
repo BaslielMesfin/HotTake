@@ -6,7 +6,7 @@ import {Icon} from './icons';
 
 // Retain order through navigation, never the take contents.
 let session:{user:string;ids:string[];time:number}|undefined;
-export function useDiscovery(posts:Take[],user:string,active:boolean,refresh:()=>void,home:boolean){
+export function useDiscovery(posts:Take[],user:string,active:boolean,refresh:()=>Promise<boolean>,home:boolean){
  const [revision,update]=useState(0),[undo,setUndo]=useState<Take>(),[busy,setBusy]=useState(false);
  const pending=useRef(false);
  const rows=useMemo(()=>{
@@ -16,12 +16,15 @@ export function useDiscovery(posts:Take[],user:string,active:boolean,refresh:()=
   const result=posts.filter(p=>!hidden.has(p.id));
   if(session?.user===user&&Date.now()-session.time<1800000){
    const order=new Map(session.ids.map((id,i)=>[id,i]));
-   const known=result.filter(p=>order.has(p.id)).sort((a,b)=>order.get(a.id)!-order.get(b.id)!);
-   const fresh=result.filter(p=>!order.has(p.id));
-   if(known.length){
-    const first=posts.findIndex(p=>order.has(p.id));
-    const arriving=fresh.filter(p=>posts.indexOf(p)<first);
-    return [...arriving,...known,...rankPage(fresh.filter(p=>!arriving.includes(p)),history)];
+   // Keep already-rendered items in place during voting and pagination.
+   const known=new Map<string,Take>(),arriving:Take[]=[],fresh:Take[]=[];
+   for(const post of result){
+    if(order.has(post.id))known.set(post.id,post);
+    else (known.size?fresh:arriving).push(post);
+   }
+   if(known.size){
+    const stable=session.ids.flatMap(id=>known.get(id)??[]);
+    return [...rankPage(arriving,history),...stable,...rankPage(fresh,history)];
    }
   }
   return rankPage(result,history);
@@ -29,6 +32,7 @@ export function useDiscovery(posts:Take[],user:string,active:boolean,refresh:()=
  useEffect(()=>{
   if(!active||!rows.length)return;
   session={user,ids:rows.map(p=>p.id),time:Date.now()};
+  const byId=new Map(rows.map(p=>[p.id,p]));
   const timers=new Map<Element,ReturnType<typeof setTimeout>>();
   const observer=new IntersectionObserver(entries=>{
    for(const entry of entries){
@@ -37,7 +41,7 @@ export function useDiscovery(posts:Take[],user:string,active:boolean,refresh:()=
     if(entry.intersectionRatio<.52)continue;
     timers.set(el,setTimeout(()=>{
      if(document.visibilityState!=='visible'||document.querySelector('[role="dialog"]'))return;
-     const p=rows.find(t=>t.id===el.getAttribute('data-take-id'));
+     const p=byId.get(el.getAttribute('data-take-id')||'');
      if(p){signal(user,p,'read');observer.unobserve(el)}
     },1600));
    }
@@ -48,7 +52,7 @@ export function useDiscovery(posts:Take[],user:string,active:boolean,refresh:()=
  async function reload(){
   if(pending.current)return;
   pending.current=true;setBusy(true);
-  try{await refresh();if(active)session=undefined;update(n=>n+1)}
+  try{if(await refresh()&&active){session=undefined;update(n=>n+1)}}
   finally{pending.current=false;setBusy(false)}
  }
  useEffect(()=>{

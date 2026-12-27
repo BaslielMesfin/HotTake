@@ -75,6 +75,9 @@ test('WOFF2 preserves the original font metrics across weights and scripts',asyn
  await page.goto('/');await expect(page.locator('.take-card')).toHaveCount(1);
  const metrics=await page.evaluate(async()=>{
   await document.fonts.ready;
+  const fonts=performance.getEntriesByType('resource').filter(e=>e.name.endsWith('.woff2'));
+  if(!fonts.some(e=>e.name.includes('HotTakesUI-Latin'))||fonts.some(e=>e.name.includes('IBMPlexSans-Variable')))throw Error('Unexpected initial font download');
+  await document.fonts.load("400 32px 'IBM Plex Sans'",'Ελληνικά Привет');
   const original=new FontFace('AuditOriginal',"url('/fonts/IBMPlexSans-Variable.ttf')",{weight:'100 700',stretch:'75% 100%'});
   document.fonts.add(await original.load());
   const ctx=document.createElement('canvas').getContext('2d')!;
@@ -191,4 +194,51 @@ test('For you refresh favors unread takes and supports undo',async({page})=>{
  await expect(page.locator('.take-card')).toHaveCount(1);
  await page.getByRole('button',{name:'Undo',exact:true}).click();
  await expect(page.locator('.take-card')).toHaveCount(2);
+});
+
+test('failed refresh keeps the visible For you order until a successful retry',async({page})=>{
+ await realtime(page);
+ const demo={...snapshot,user:person,posts:[take,{...take,id:'second',text:'Second take'}]};
+ let fail=false;
+ await page.route('**/api/state?**',route=>fail?route.fulfill({status:503,json:{error:'Refresh unavailable'}}):route.fulfill({json:demo}));
+ await page.goto('/');
+ const first=page.locator('.take-card').first();
+ await expect(first).toContainText(take.text);
+ await page.evaluate(id=>localStorage.setItem('hottakes:discover:'+id,JSON.stringify([{id:'loading-fixture',topic:'Life',kind:'save',at:Date.now()}])),person.id);
+ fail=true;
+ const refresh=page.getByRole('button',{name:'Refresh feed'});
+ await refresh.click();
+ await expect(page.getByText('Refresh unavailable')).toBeVisible();
+ await expect(first).toContainText(take.text);
+ fail=false;
+ await refresh.click();
+ await expect(first).toContainText('Second take');
+});
+
+test('Explore shortcut skips the speculative home request',async({page})=>{
+ await realtime(page);
+ const scopes:string[]=[];
+ await page.route('**/api/state?**',route=>{
+  scopes.push(JSON.parse(new URL(route.request().url()).searchParams.get('view')!).scope);
+  return route.fulfill({json:snapshot});
+ });
+ await page.goto('/#explore');
+ await expect(page.getByRole('heading',{name:'Explore',exact:true})).toBeVisible();
+ expect(scopes).toEqual(['explore']);
+});
+
+test('offline shell uses the small font and stores no private responses with fixture data',async({page,context})=>{
+ await realtime(page);
+ await page.route('**/api/state?**',route=>route.fulfill({json:{...snapshot,user:person}}));
+ await page.goto('/');
+ await expect(page.locator('.take-card')).toHaveCount(1);
+ await page.evaluate(async()=>{await navigator.serviceWorker.ready});
+ await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
+ const urls=await page.evaluate(async()=>{const cache=await caches.open('hottakes-shell-v10');return (await cache.keys()).map(r=>new URL(r.url).pathname).sort()});
+ expect(urls).toEqual(['/fonts/HotTakesUI-Latin.woff2','/hot-192.png','/hot-512.png','/offline.html']);
+ await context.setOffline(true);
+ try{
+  await page.goto('/take/t1');
+  await expect(page.getByRole('heading',{name:'You\u2019re offline'})).toBeVisible();
+ }finally{await context.setOffline(false)}
 });

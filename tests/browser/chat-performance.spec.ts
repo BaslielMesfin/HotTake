@@ -57,3 +57,22 @@ test('failed sends keep their text and retry with the same id',async({page})=>{
  expect(sent.length).toBe(2);expect(sent[0].clientId).toBe(sent[1].clientId);await expect(page.getByText('Retry this text',{exact:true})).toHaveCount(1);
  await expect(page.locator('.chat-error')).toHaveCount(0);
 });
+
+test('room events during a pending mute trigger a catch-up read',async({page})=>{
+ const live=await setup(page,async body=>({json:ack(body)}));
+ let release!:()=>void;
+ const gate=new Promise<void>(resolve=>{release=resolve});
+ await page.route('**/api/conversations**',async route=>{
+  if(route.request().method()!=='POST'||route.request().postDataJSON().type!=='mute')return route.fallback();
+  await gate;
+  await route.fulfill({json:{conversationId:cid,snapshot:{rooms:[{...room,muted:true}],mutuals:[],selected:{...thread,muted:true}}}});
+ });
+ const before=live.reads();
+ await page.getByRole('button',{name:'Mute conversation',exact:true}).click();
+ try{
+  live.emit('conversation_events','INSERT',{user_id:me.id});
+  await page.waitForTimeout(230);
+  expect(live.reads()).toBe(before);
+ }finally{release()}
+ await expect.poll(live.reads).toBeGreaterThan(before);
+});
